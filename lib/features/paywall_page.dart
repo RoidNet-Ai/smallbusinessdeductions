@@ -1,0 +1,265 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' show Package;
+
+import '../core/ads/ad_config.dart';
+import '../core/app_config.dart';
+import '../widgets.dart';
+import '../core/billing.dart';
+import '../core/iap_config.dart';
+import '../core/store.dart';
+import '../core/strings.dart';
+
+/// The offer. It opens on what Pro unlocks, not on a countdown: nobody buys
+/// contract software because a timer said so.
+Future<void> showPaywall(
+  BuildContext context,
+  Store store, {
+  bool once = false,
+}) {
+  return Navigator.of(context).push(
+    MaterialPageRoute(
+      fullscreenDialog: true,
+      builder: (_) => PaywallPage(store: store, dismissible: true),
+    ),
+  );
+}
+
+class PaywallPage extends StatefulWidget {
+  const PaywallPage({super.key, required this.store, this.dismissible = true});
+
+  final Store store;
+  final bool dismissible;
+
+  @override
+  State<PaywallPage> createState() => _PaywallPageState();
+}
+
+class _PaywallPageState extends State<PaywallPage> {
+  List<Package> _packages = const [];
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final packages = await Billing.packages();
+    if (!mounted) return;
+    setState(() {
+      _packages = packages;
+      _loading = false;
+    });
+  }
+
+  String _price(Package package) => package.storeProduct.priceString;
+
+  Future<void> _buy(Package package) async {
+    final ok = await Billing.purchase(widget.store, package);
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+      return;
+    }
+    toast(context, s['paywallUnavailable']);
+  }
+
+  Future<void> _restore() async {
+    final ok = await Billing.restore(widget.store);
+    if (!mounted) return;
+    if (ok) {
+      Navigator.of(context).pop();
+    } else {
+      toast(context, s['paywallUnavailable']);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final rows = [
+      (Icons.description_outlined, s['homeTemplates'], '11'),
+      (Icons.rule_folder_outlined, s['homeClauses'], '29'),
+      (Icons.mail_outline, s['homeLetters'], '14'),
+      (Icons.calculate_outlined, s['homeTools'], '4'),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: [
+          if (widget.dismissible)
+            IconButton(
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(Icons.close),
+              tooltip: s['paywallClose'],
+            ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+        children: [
+          Text(s['paywallTitle'], style: theme.textTheme.displaySmall),
+          const SizedBox(height: 10),
+          Text(
+            s['paywallPro'],
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: const Color(0xFF4A443A),
+            ),
+          ),
+          const SizedBox(height: 20),
+          for (final (icon, label, count) in rows)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 38,
+                    height: 38,
+                    decoration: BoxDecoration(
+                      color: AppConfig.seed.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(icon, size: 20, color: AppConfig.seed),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(label, style: theme.textTheme.titleMedium),
+                  ),
+                  Text(
+                    count,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppConfig.accent,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          if (AdConfig.isConfigured)
+            Text(
+              s['adsOff'],
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: const Color(0xFF6B6255),
+              ),
+            ),
+          const SizedBox(height: 18),
+          if (_loading)
+            const Center(child: CircularProgressIndicator())
+          else if (_packages.isEmpty)
+            NoteBox(
+              s['paywallUnavailable'],
+              icon: Icons.info_outline,
+            )
+          else
+            for (final package in _packages)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: _PlanCard(
+                  title: package.storeProduct.identifier == IapConfig.lifetime
+                      ? s['paywallLifetime']
+                      : s['paywallYearly'],
+                  price: _price(package),
+                  highlight:
+                      package.storeProduct.identifier == IapConfig.lifetime,
+                  onTap: () => _buy(package),
+                ),
+              ),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: _restore,
+            child: Text(s['paywallRestore']),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            s['disclaimer'],
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: const Color(0xFF7A7266),
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({
+    required this.title,
+    required this.price,
+    required this.highlight,
+    required this.onTap,
+  });
+
+  final String title;
+  final String price;
+  final bool highlight;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: BoxDecoration(
+          color: highlight ? AppConfig.seed : Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: highlight ? AppConfig.seed : const Color(0xFFE0D6C6),
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: highlight ? Colors.white : AppConfig.seed,
+                        ),
+                      ),
+                      if (highlight) ...[
+                        const SizedBox(width: 8),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppConfig.accent,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            s['paywallBest'],
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              price,
+              style: theme.textTheme.titleLarge?.copyWith(
+                color: highlight ? Colors.white : AppConfig.seed,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

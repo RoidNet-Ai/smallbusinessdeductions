@@ -1,0 +1,26 @@
+{
+  "brand": {"top": "#1E1230", "bottom": "#402A55", "accent": "#F2C55C", "glow": "#7C5AA8"},
+  "pill": {"en": "Tax Deductions", "ar": "خصومات ضريبية"},
+  "frames": [
+    {"file": "01-deductions", "en": {"headline": "Every write-off, *explained*", "subline": "64 deductions in 14 families, with the rule and the proof for each."}, "ar": {"headline": "كل خصم *مشروح*", "subline": "64 خصماً في 14 عائلة، مع الحد والإثبات لكل منها."}},
+    {"file": "02-deduction", "en": {"headline": "What it covers, *what to keep*", "subline": "The rule that limits it and the record that defends it."}, "ar": {"headline": "ما يغطيه *وما تحفظه*", "subline": "الحد الذي يقيّده والسجل الذي يدافع عنه."}},
+    {"file": "03-guide", "en": {"headline": "Five reads that *pay for themselves*", "subline": "How deductions work, mileage, home office, quarterly tax, records."}, "ar": {"headline": "خمسة أدلة *تسدد ثمنها*", "subline": "كيف يعمل الخصم، والمسافات، والمكتب، والضرائب، والسجلات."}},
+    {"file": "04-tools", "en": {"headline": "The numbers, *worked out*", "subline": "Mileage at the published rate, the room at 5 dollars a foot."}, "ar": {"headline": "الأرقام *محسوبة*", "subline": "المسافات بالسعر المنشور، والغرفة بخمسة دولارات للقدم."}},
+    {"file": "05-mileage", "en": {"headline": "76 cents a mile, *to the mile*", "subline": "The 2026 rate built in, with every year back to 2023."}, "ar": {"headline": "76 سنتاً للميل *بالضبط*", "subline": "سعر 2026 مدمج، مع كل سنة حتى 2023."}},
+    {"file": "06-quarterly", "en": {"headline": "Know what to *set aside*", "subline": "Self-employment tax and income tax on the quarter's profit."}, "ar": {"headline": "اعرف ما *تجنبه*", "subline": "ضريبة العمل الحر وضريبة الدخل على ربح الربع."}},
+    {"file": "07-log", "en": {"headline": "Log it the day *you spend it*", "subline": "One tap, a running total, and a CSV for your accountant."}, "ar": {"headline": "سجّلها يوم *تنفقها*", "subline": "لمسة واحدة وإجمالي جارٍ وملف CSV لمحاسبك."}},
+    {"file": "08-pro", "en": {"headline": "The whole library, *unlocked*", "subline": "No ads. One payment and it is yours to keep."}, "ar": {"headline": "المكتبة كاملة *مفتوحة*", "subline": "بلا إعلانات. دفعة واحدة تبقى لك."}}
+  ],
+  "header": {
+    "en": {"title": "Small Business *Tax Deductions*", "subline": "64 write-offs, the rules that limit them, and the tools to claim them."},
+    "ar": {"title": "خصومات *المشاريع الصغيرة*", "subline": "64 خصماً وحدودها وأدوات المطالبة بها."}
+  },
+  "search": {
+    "en": {"title": "Small Business *Tax Deductions*", "subline": "Every write-off, explained, with a log and calculators."},
+    "ar": {"title": "خصومات *المشاريع الصغيرة*", "subline": "كل خصم مشروحاً، مع سجل وحاسبات."}
+  },
+  "feature": {
+    "en": {"headline": "Every write-off, *explained*", "subline": "64 deductions, rules and proof"},
+    "ar": {"headline": "كل خصم *مشروح*", "subline": "64 خصماً بحدودها وإثباتها"}
+  }
+}

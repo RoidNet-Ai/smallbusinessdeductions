@@ -1,0 +1,115 @@
+import '../models.dart';
+
+/// Five short reads. Each one is the answer to a question the deduction list
+/// raises the moment someone reads it.
+const List<Guide> guides = [
+  Guide(
+    'g-how-it-works',
+    'How a deduction actually works',
+    'كيف يعمل الخصم فعلاً',
+    'A deduction lowers the profit you are taxed on, not the tax itself.',
+    'الخصم يخفض الربح الذي تُفرض عليه الضريبة، لا الضريبة نفسها.',
+    '''A deduction is a business cost you subtract from income before tax is worked out. If you earn 40,000 and deduct 10,000 of real business costs, you are taxed on 30,000. At a 25% rate that saves 2,500, not 10,000: the saving is the tax on the money, not the money.
+
+Two tests decide almost everything. The cost must be ordinary and necessary for your business, and it must be a business cost rather than a personal one. A laptop used only for work passes both. A laptop used half for gaming passes only half.
+
+The third test is proof. A deduction with no record is a claim you cannot defend, and the burden sits with you, not with the tax office. Keep the receipt, note what it was for, and keep it for the period your country requires, usually between four and seven years.
+
+If you are unsure about a large item, the cheap move is to ask an accountant before you claim it. The expensive move is to find out during an audit.''',
+    '''الخصم تكلفة تشغيل تطرحها من الإيراد قبل حساب الضريبة. إذا ربحت 40,000 وخصمت 10,000 تكاليف حقيقية، تُفرض الضريبة على 30,000. وبنسبة 25% توفر 2500 لا 10,000: التوفير هو الضريبة على المبلغ لا المبلغ نفسه.
+
+هناك اختباران يحسمان معظم الحالات: أن تكون التكلفة عادية وضرورية لنشاطك، وأن تكون تكلفة نشاط لا تكلفة شخصية. حاسوب للعمل فقط يجتاز الاختبارين، وحاسوب نصفه للترفيه يُخصم نصفه فقط.
+
+والاختبار الثالث هو الإثبات. الخصم بلا سجل مطالبة لا تستطيع الدفاع عنها، والعبء عليك لا على مصلحة الضرائب. احفظ الإيصال، واكتب الغرض منه، واحفظه للمدة التي يطلبها بلدك، وعادة بين أربع وسبع سنوات.
+
+وإذا شككت في بند كبير، فالخطوة الرخيصة أن تسأل محاسباً قبل المطالبة، والخطوة المكلفة أن تعرف الجواب في التدقيق.''',
+  ),
+  Guide(
+    'g-mileage',
+    'Mileage: the rate or the real costs',
+    'المسافات: السعر المعتمد أم التكاليف الفعلية',
+    'Two methods, and you cannot use both for the same mile.',
+    'طريقتان، ولا يمكنك استخدامهما معاً لنفس الميل.',
+    '''The standard rate is the simple path: multiply business miles by the published figure for the year and claim that. It covers fuel, wear, insurance and repairs in one number, so you do not need every receipt. Parking and tolls are claimed on top.
+
+Actual costs are the other path: add up fuel, insurance, repairs, tyres and the business share of the loan interest, then claim the business percentage. This usually wins when the car is expensive to run or mostly used for work.
+
+The rate changes. In the United States the business rate was 65.5 cents a mile in 2023, 67 in 2024, 70 in 2025, 72.5 for the first half of 2026 and 76 from July 2026. Other countries publish their own figure, and some use a per-kilometre rate instead.
+
+Whichever you use, the log is what makes it real: date, destination, purpose, distance. Written when you drive, not reconstructed at the end of the year. An app on the phone is enough, as long as it records the purpose and not only the route.''',
+    '''السعر المعتمد هو الطريق الأسهل: اضرب الأميال التجارية في الرقم المنشور لتلك السنة وطالب به. ويغطي الوقود والتآكل والتأمين والإصلاحات في رقم واحد، فلا تحتاج كل إيصال. أما المواقف والرسوم فتُطالب بها إضافة.
+
+التكاليف الفعلية هي الطريق الآخر: اجمع الوقود والتأمين والإصلاحات والإطارات وحصة النشاط من فوائد القرض، ثم طالب بنسبة الاستخدام التجاري. وهذا يفوز عادةً حين تكون السيارة مكلفة التشغيل أو معظم استخدامها للعمل.
+
+والسعر يتغير. في الولايات المتحدة كان 65.5 سنتاً للميل في 2023، و67 في 2024، و70 في 2025، و72.5 للنصف الأول من 2026، و76 من يوليو 2026. ولكل بلد رقمه، وبعضها يستخدم سعراً للكيلومتر.
+
+وأياً كانت الطريقة، السجل هو ما يجعلها حقيقية: التاريخ والجهة والغرض والمسافة، يُكتب وقت القيادة لا في نهاية السنة. وتطبيق على الهاتف يكفي، بشرط أن يسجل الغرض لا المسار فقط.''',
+  ),
+  Guide(
+    'g-home-office',
+    'Home office: simplified or actual',
+    'المكتب المنزلي: المبسط أم الفعلي',
+    'The room has to be used regularly and only for work.',
+    'يجب أن تُستخدم الغرفة بانتظام وللعمل فقط.',
+    '''Both methods require the same thing first: a space used regularly and exclusively for business. A desk in the corner of the bedroom usually fails the exclusive test. A converted spare room passes it.
+
+The simplified method is a flat rate. In the United States it is 5 dollars per square foot, capped at 300 square feet, so the most you can claim is 1,500 a year. It needs almost no recordkeeping beyond the area and the exclusivity.
+
+The actual method adds up the business share of rent or mortgage interest, utilities, insurance and repairs, using the office area divided by the home area. It can be worth much more in an expensive city, and it comes with more paperwork and, in some countries, a clawback when you sell the home.
+
+Pick one method and stay with it for the year. Switching back and forth to get the best of both is the kind of thing that turns a small deduction into a long conversation.''',
+    '''كلتا الطريقتين تشترطان الشيء نفسه أولاً: مساحة تُستخدم بانتظام وحصرياً للعمل. مكتب في زاوية غرفة النوم يفشل في اختبار الحصرية عادة، وغرفة ضيوف محوّلة تنجح.
+
+الطريقة المبسطة مبلغ ثابت: في الولايات المتحدة 5 دولارات للقدم المربع بحد أقصى 300 قدم، أي 1500 دولار سنوياً في أقصى حال. ولا تحتاج سجلات تُذكر سوى المساحة والحصرية.
+
+أما الطريقة الفعلية فتجمع حصة النشاط من الإيجار أو فوائد الرهن والمرافق والتأمين والإصلاحات، بنسبة مساحة المكتب إلى مساحة المنزل. وقد تساوي أكثر بكثير في مدينة غالية، لكنها تحتاج أوراقاً أكثر، وفي بعض الدول تُسترد عند بيع المنزل.
+
+اختر طريقة واحدة والتزم بها للسنة كلها. والتنقل بينهما لتحصيل الأفضل من كل واحدة هو ما يحوّل خصماً صغيراً إلى نقاش طويل.''',
+  ),
+  Guide(
+    'g-quarterly',
+    'Quarterly taxes without the panic',
+    'الضرائب الربع سنوية بلا ذعر',
+    'Work out the share of each payment that was never yours.',
+    'احسب حصة كل دفعة لم تكن لك أصلاً.',
+    '''When you are self-employed nobody withholds tax for you, so you pay it in instalments during the year. The figure is an estimate: profit so far, annualised, with tax on top.
+
+Start with net profit for the quarter, meaning what came in minus real business costs. Self-employment tax comes first in most systems: in the United States it is 15.3% on 92.35% of net profit, which is Social Security at 12.4% and Medicare at 2.9%. Then income tax applies at your own marginal rate on the same profit.
+
+A practical habit: every time a client pays, move a fixed share, often 25% to 30%, into a separate account. When the instalment is due the money is already there, and the calculation only tells you whether the share was right.
+
+Keep the estimate honest. Underpaying by a lot can bring a penalty; overpaying just means a refund. If profit swings hard, recalculate each quarter rather than holding to a January guess.''',
+    '''حين تعمل مستقلاً لا أحد يحجز الضريبة لك، فتدفعها أقساطاً خلال السنة. والرقم تقديري: الربح حتى الآن، مُسنَّماً على السنة، مع الضريبة فوقه.
+
+ابدأ بصافي ربح الربع، أي ما دخل ناقص تكاليف التشغيل الحقيقية. وتأتي ضريبة العمل الحر أولاً في معظم الأنظمة: في الولايات المتحدة 15.3% على 92.35% من صافي الربح، وهي الضمان الاجتماعي 12.4% والرعاية الصحية 2.9%. ثم تُطبق ضريبة الدخل بنسبتك الحدية على الربح نفسه.
+
+وعادة عملية: كلما دفع عميل، انقل حصة ثابتة، غالباً 25% إلى 30%، إلى حساب منفصل. وعند موعد القسط يكون المال موجوداً، والحساب يخبرك فقط إن كانت الحصة صحيحة.
+
+وأبقِ التقدير صادقاً. النقص الكبير قد يجلب غرامة، والزيادة تعني استرداداً. وإذا تقلب الربح بشدة، أعد الحساب كل ربع بدل التمسك بتقدير كانون الثاني.''',
+  ),
+  Guide(
+    'g-records',
+    'What to keep, and for how long',
+    'ماذا تحفظ، ولكم مدة',
+    'The receipt is the deduction. Without it you have a story.',
+    'الإيصال هو الخصم. وبدونه لديك حكاية فقط.',
+    '''Keep four things for every expense: the receipt, the date, the amount and the business reason. The reason is the part people skip, and it is the part a reviewer asks about first.
+
+Digital is fine. A photo of a paper receipt, a forwarded email invoice and a card statement all count, as long as they show what was bought and when. Photograph paper receipts the same day: thermal paper fades to nothing in a year.
+
+Keep records for the period your country sets, usually four to seven years from the filing date. Keep payroll, asset purchases and anything involving property longer.
+
+Separate the accounts. A dedicated business account and card make the year-end work minutes instead of days, and they make the business share of a mixed cost obvious.
+
+The log in this app is deliberately simple: date, family, amount, note. Export it as CSV at the end of the year and send it to whoever files for you.''',
+    '''احفظ أربعة أشياء لكل مصروف: الإيصال والتاريخ والمبلغ وسبب العمل. والسبب هو ما يتخطاه الناس، وهو أول ما يسأل عنه المراجع.
+
+الرقمي مقبول. صورة لإيصال ورقي أو فاتورة بريد محوّلة أو كشف بطاقة كلها تُحتسب، بشرط أن تُظهر ما اشتُري ومتى. وصوّر الإيصالات الورقية في اليوم نفسه: الورق الحراري يتلاشى خلال سنة.
+
+احفظ السجلات للمدة التي يحددها بلدك، وعادة من أربع إلى سبع سنوات من تاريخ التقديم. واحفظ كشوف الرواتب وشراء الأصول وكل ما يتعلق بالعقار لمدة أطول.
+
+وافصل الحسابات. حساب وبطاقة مخصصان للنشاط يجعلان عمل نهاية السنة دقائق لا أيام، ويجعلان حصة النشاط من تكلفة مختلطة واضحة.
+
+والسجل في هذا التطبيق بسيط عن قصد: التاريخ والعائلة والمبلغ والملاحظة. صدّره CSV نهاية السنة وأرسله لمن يقدّم إقرارك.''',
+  ),
+];

@@ -1,0 +1,355 @@
+#!/usr/bin/env python3
+"""Compose the RoidNet store art from this app's own captured screens.
+
+The pattern is the approved one: brand gradient with two soft glows, an
+uppercase keyword pill, an ExtraBold headline with one accent word, a Bold
+subline with air under it, and the app's own screen bleeding off the bottom.
+
+    python3 store/art.py            # every locale, every size
+    python3 store/art.py --only en  # one locale
+
+Reads store/art_config.json and store/frames/<lang>/*.png, writes:
+  fastlane/screenshots/<locale>/designed/               1320x2868
+  fastlane/screenshots/<locale>/designed-1179x2556/     1179x2556
+  fastlane/screenshots/<locale>/ipad13/                 2064x2752
+  store/ios/header/header_<lang>.png                    3840x1646
+  store/ios/search/search_<lang>.png                    3840x2560
+  fastlane/metadata/android/<locale>/images/featureGraphic.png  1024x500
+"""
+import argparse
+import json
+import os
+import sys
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONT_DIR = os.path.join(ROOT, "assets", "fonts")
+LOCALE_DIR = {"en": "en-US", "ar": "ar"}
+
+
+def font(name, size):
+    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
+
+
+def hex_rgb(value):
+    value = value.lstrip("#")
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def gradient(size, top, bottom):
+    w, h = size
+    top, bottom = hex_rgb(top), hex_rgb(bottom)
+    img = Image.new("RGB", (1, h))
+    px = img.load()
+    for y in range(h):
+        t = y / max(1, h - 1)
+        px[0, y] = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
+    return img.resize(size, Image.BILINEAR)
+
+
+def glow(img, cx, cy, radius, color, alpha):
+    """A soft radial light, added with a screen-style blend so it reads as
+    light on the gradient rather than a grey circle."""
+    layer = Image.new("L", img.size, 0)
+    draw = ImageDraw.Draw(layer)
+    steps = 28
+    for i in range(steps, 0, -1):
+        r = radius * i / steps
+        a = int(alpha * (1 - i / steps) ** 1.6)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=a)
+    layer = layer.filter(ImageFilter.GaussianBlur(radius * 0.12))
+    rgb = img.convert("RGB")
+    light = Image.new("RGB", rgb.size, hex_rgb(color))
+    return Image.composite(Image.blend(rgb, light, 0.85), rgb, layer).convert(
+        img.mode)
+
+
+def text_width(draw, text, f, is_ar):
+    if not text:
+        return 0
+    return draw.textlength(text, font=f, direction="rtl" if is_ar else "ltr",
+                           language="ar" if is_ar else "en")
+
+
+def wrap(draw, text, f, max_w, is_ar):
+    """Wraps on words, keeping *accent* markers attached to their word."""
+    words = []
+    accent_open = False
+    for chunk in text.split(" "):
+        starts = chunk.startswith("*")
+        ends = chunk.endswith("*") and len(chunk) > 1
+        if starts:
+            accent_open = True
+        accent = accent_open
+        words.append((chunk.strip("*"), accent))
+        if ends:
+            accent_open = False
+    lines, current, width = [], [], 0
+    space = text_width(draw, " ", f, is_ar)
+    for word, accent in words:
+        w = text_width(draw, word, f, is_ar)
+        extra = w if not current else w + space
+        if current and width + extra > max_w:
+            lines.append(current)
+            current, width = [(word, accent)], w
+        else:
+            current.append((word, accent))
+            width += extra
+    if current:
+        lines.append(current)
+    return lines
+
+
+def draw_lines(draw, lines, f, cx, y, line_h, color, accent_color, is_ar):
+    """Each line is laid out word by word so one word can carry the accent
+    colour. Arabic words are placed right to left, in logical order."""
+    direction = "rtl" if is_ar else "ltr"
+    language = "ar" if is_ar else "en"
+    space = draw.textlength(" ", font=f, direction=direction, language=language)
+    for line in lines:
+        order = list(reversed(line)) if is_ar else list(line)
+        widths = [
+            draw.textlength(word, font=f, direction=direction, language=language)
+            for word, _ in order
+        ]
+        total = sum(widths) + space * (len(order) - 1)
+        left = cx - total / 2
+        for (word, accent), w in zip(order, widths):
+            draw.text(
+                (left, y),
+                word,
+                font=f,
+                fill=accent_color if accent else color,
+                anchor="la",
+                direction=direction,
+                language=language,
+            )
+            left += w + space
+        y += line_h
+    return y
+
+
+def pill(img, draw, text, cx, y, f, color, is_ar, pad_x=34, pad_y=16, alpha=42):
+    w = text_width(draw, text, f, is_ar)
+    h = f.size + pad_y * 2
+    box = [cx - w / 2 - pad_x, y, cx + w / 2 + pad_x, y + h]
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay)
+    odraw.rounded_rectangle(box, radius=h / 2, fill=(255, 255, 255, alpha),
+                            outline=(255, 255, 255, 90), width=2)
+    img.alpha_composite(overlay) if img.mode == "RGBA" else img.paste(
+        Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB"), (0, 0))
+    draw.text((cx, y + h / 2), text, font=f, fill=color, anchor="mm",
+              direction="rtl" if is_ar else "ltr",
+              language="ar" if is_ar else "en")
+    return y + h
+
+
+def phone(base, screen_path, left, top, width, bezel=16, radius=None):
+    """The captured screen inside a phone bezel, sized so it bleeds off the
+    bottom edge of the canvas."""
+    screen = Image.open(screen_path).convert("RGB")
+    inner_w = int(width - bezel * 2)
+    inner_h = int(screen.height * inner_w / screen.width)
+    screen = screen.resize((inner_w, inner_h), Image.LANCZOS)
+    radius = radius if radius is not None else int(width * 0.095)
+    body = Image.new("RGBA", (int(width), int(inner_h + bezel * 2)), (0, 0, 0, 0))
+    bdraw = ImageDraw.Draw(body)
+    bdraw.rounded_rectangle(
+        [0, 0, body.width - 1, body.height - 1],
+        radius=radius,
+        fill=(255, 255, 255, 255),
+    )
+    bdraw.rounded_rectangle(
+        [bezel, bezel, bezel + inner_w - 1, bezel + inner_h - 1],
+        radius=int(radius * 0.86),
+        fill=(12, 12, 14, 255),
+    )
+    mask = Image.new("L", (inner_w, inner_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, inner_w - 1, inner_h - 1], radius=int(radius * 0.86), fill=255)
+    body.paste(screen, (bezel, bezel), mask)
+    # Dynamic island: the one detail that says "phone" at a glance.
+    island_w, island_h = int(width * 0.24), int(width * 0.055)
+    ImageDraw.Draw(body).rounded_rectangle(
+        [(body.width - island_w) / 2, bezel + island_h * 0.45,
+         (body.width + island_w) / 2, bezel + island_h * 1.45],
+        radius=island_h / 2,
+        fill=(8, 8, 10, 255),
+    )
+    shadow = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    sdraw.rounded_rectangle(
+        [left + 6, top + 26, left + body.width + 6, top + body.height + 26],
+        radius=radius,
+        fill=(0, 0, 0, 110),
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(38))
+    base.alpha_composite(shadow)
+    base.alpha_composite(body, (int(left), int(top)))
+
+
+def compose(size, cfg, screen_path, lang, headline, subline, title=None):
+    is_ar = lang == "ar"
+    brand = cfg["brand"]
+    img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
+    w, h = size
+    img = glow(img, w * 0.86, h * 0.06, w * 0.55, brand["glow"], 70)
+    img = glow(img, w * 0.08, h * 0.46, w * 0.5, brand["glow"], 46)
+    draw = ImageDraw.Draw(img)
+
+    pill_text = cfg["pill"][lang]
+    pill_font = font("Almarai-ExtraBold.ttf", int(w * 0.030))
+    if not is_ar:
+        pill_text = " ".join(pill_text.upper())
+    y = pill(img, draw, pill_text, w / 2, int(h * 0.042), pill_font,
+             (255, 255, 255), is_ar)
+
+    head_font = font("Almarai-ExtraBold.ttf", int(w * 0.079))
+    lines = wrap(draw, headline, head_font, int(w * 0.88), is_ar)
+    y += int(h * 0.016)
+    y = draw_lines(draw, lines, head_font, w / 2, y, int(head_font.size * 1.16),
+                   (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
+
+    sub_font = font("Almarai-Bold.ttf", int(w * 0.034))
+    sub_lines = wrap(draw, subline, sub_font, int(w * 0.84), is_ar)
+    y += int(h * 0.022)
+    y = draw_lines(draw, sub_lines, sub_font, w / 2, y, int(sub_font.size * 1.34),
+                   (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
+
+    if title:
+        # Header/search art: the phone sits on the right, text on the left.
+        pass
+    phone_w = int(w * 0.80)
+    top = max(y + int(h * 0.035), int(h * 0.30))
+    phone(img, screen_path, (w - phone_w) / 2, top, phone_w)
+    return img.convert("RGB")
+
+
+def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
+    is_ar = lang == "ar"
+    brand = cfg["brand"]
+    img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
+    w, h = size
+    img = glow(img, w * 0.72, h * 0.1, w * 0.5, brand["glow"], 66)
+    img = glow(img, w * 0.12, h * 0.85, w * 0.42, brand["glow"], 40)
+    draw = ImageDraw.Draw(img)
+
+    text_cx = w * (0.72 if is_ar else 0.28)
+    head_font = font("Almarai-ExtraBold.ttf", int(h * 0.155))
+    lines = wrap(draw, title, head_font, int(w * 0.46), is_ar)
+    total_h = len(lines) * head_font.size * 1.16
+    sub_font = font("Almarai-Bold.ttf", int(h * 0.062))
+    sub_lines = wrap(draw, subline, sub_font, int(w * 0.44), is_ar)
+    block = total_h + int(h * 0.05) + len(sub_lines) * sub_font.size * 1.32
+    y = (h - block) / 2
+    y = draw_lines(draw, lines, head_font, text_cx, y, int(head_font.size * 1.16),
+                   (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
+    y += int(h * 0.05)
+    draw_lines(draw, sub_lines, sub_font, text_cx, y, int(sub_font.size * 1.32),
+               (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
+
+    phone_w = int(h * 0.86)
+    left = w * (0.06 if is_ar else 0.58) if phone_side == "right" else w * 0.06
+    phone(img, screen_path, left, int(h * 0.10), phone_w)
+    return img.convert("RGB")
+
+
+def compose_feature(size, cfg, lang, headline, subline):
+    is_ar = lang == "ar"
+    brand = cfg["brand"]
+    img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
+    w, h = size
+    img = glow(img, w * 0.9, h * 0.1, w * 0.5, brand["glow"], 60)
+    draw = ImageDraw.Draw(img)
+    pill_text = cfg["pill"][lang]
+    pill_font = font("Almarai-ExtraBold.ttf", int(h * 0.055))
+    if not is_ar:
+        pill_text = " ".join(pill_text.upper())
+    pill(img, draw, pill_text, w / 2, int(h * 0.10), pill_font, (255, 255, 255), is_ar)
+    head_font = font("Almarai-ExtraBold.ttf", int(h * 0.155))
+    lines = wrap(draw, headline, head_font, int(w * 0.86), is_ar)
+    y = int(h * 0.28)
+    y = draw_lines(draw, lines, head_font, w / 2, y, int(head_font.size * 1.14),
+                   (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
+    sub_font = font("Almarai-Bold.ttf", int(h * 0.068))
+    sub_lines = wrap(draw, subline, sub_font, int(w * 0.84), is_ar)
+    draw_lines(draw, sub_lines, sub_font, w / 2, y + int(h * 0.03),
+               int(sub_font.size * 1.3), (255, 255, 255),
+               hex_rgb(brand["accent"]), is_ar)
+    return img.convert("RGB")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", default=None, help="en or ar")
+    args = parser.parse_args()
+
+    with open(os.path.join(ROOT, "store", "art_config.json")) as fh:
+        cfg = json.load(fh)
+
+    langs = [args.only] if args.only else ["en", "ar"]
+    for lang in langs:
+        locale = LOCALE_DIR[lang]
+        frames_dir = os.path.join(ROOT, "store", "frames", lang)
+        out_phone = os.path.join(ROOT, "fastlane", "screenshots", locale, "designed")
+        out_1179 = os.path.join(ROOT, "fastlane", "screenshots", locale,
+                                "designed-1179x2556")
+        out_ipad = os.path.join(ROOT, "fastlane", "screenshots", locale, "ipad13")
+        for d in (out_phone, out_1179, out_ipad):
+            os.makedirs(d, exist_ok=True)
+            for old in os.listdir(d):
+                os.remove(os.path.join(d, old))
+
+        for index, frame in enumerate(cfg["frames"], start=1):
+            screen = os.path.join(frames_dir, f"{frame['file']}.png")
+            if not os.path.exists(screen):
+                sys.exit(f"missing capture: {screen}")
+            copy = frame[lang]
+            name = f"{index:02d}.png"
+            compose((1320, 2868), cfg, screen, lang, copy["headline"],
+                    copy["subline"]).save(os.path.join(out_phone, name))
+            compose((1179, 2556), cfg, screen, lang, copy["headline"],
+                    copy["subline"]).save(os.path.join(out_1179, name))
+            compose((2064, 2752), cfg, screen, lang, copy["headline"],
+                    copy["subline"]).save(os.path.join(out_ipad, name))
+            print("frame", locale, name, copy["headline"].replace("*", ""))
+
+        header_dir = os.path.join(ROOT, "store", "ios", "header")
+        search_dir = os.path.join(ROOT, "store", "ios", "search")
+        os.makedirs(header_dir, exist_ok=True)
+        os.makedirs(search_dir, exist_ok=True)
+        hero = os.path.join(frames_dir, f"{cfg['frames'][0]['file']}.png")
+        compose_wide((3840, 1646), cfg, hero, lang, cfg["header"][lang]["title"],
+                     cfg["header"][lang]["subline"], "right").save(
+            os.path.join(header_dir, f"header_{lang}.png"))
+        compose_wide((3840, 2560), cfg, hero, lang, cfg["search"][lang]["title"],
+                     cfg["search"][lang]["subline"], "right").save(
+            os.path.join(search_dir, f"search_{lang}.png"))
+        # Play rejects anything longer than 2:1, and the designed frame is
+        # 2.17:1, so each one is set on a brand canvas at 1080x1920.
+        play_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
+                                locale, "images", "phoneScreenshots")
+        os.makedirs(play_dir, exist_ok=True)
+        for old in os.listdir(play_dir):
+            os.remove(os.path.join(play_dir, old))
+        for index in range(1, len(cfg["frames"]) + 1):
+            shot = Image.open(os.path.join(out_phone, f"{index:02d}.png"))
+            canvas = gradient((1080, 1920), cfg["brand"]["top"],
+                              cfg["brand"]["bottom"])
+            scaled = shot.resize((int(shot.width * 1920 / shot.height), 1920),
+                                 Image.LANCZOS)
+            canvas.paste(scaled, ((1080 - scaled.width) // 2, 0))
+            canvas.save(os.path.join(play_dir, f"{index:02d}.png"))
+        feature_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
+                                   locale, "images")
+        os.makedirs(feature_dir, exist_ok=True)
+        compose_feature((1024, 500), cfg, lang, cfg["feature"][lang]["headline"],
+                        cfg["feature"][lang]["subline"]).save(
+            os.path.join(feature_dir, "featureGraphic.png"))
+        print("wide art", lang)
+
+
+if __name__ == "__main__":
+    main()

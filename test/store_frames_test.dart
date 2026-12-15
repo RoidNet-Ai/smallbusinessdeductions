@@ -1,0 +1,133 @@
+// Renders this app's own screens at phone size so the store art is built from
+// the real UI.
+//   STORE_FRAMES=1 FRAME_LANG=en flutter test test/store_frames_test.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:smallbusinessdeductions/content/deductions.dart';
+import 'package:smallbusinessdeductions/content/guides.dart';
+import 'package:smallbusinessdeductions/core/store.dart';
+import 'package:smallbusinessdeductions/core/strings.dart';
+import 'package:smallbusinessdeductions/features/deduction_page.dart';
+import 'package:smallbusinessdeductions/features/deductions_tab.dart';
+import 'package:smallbusinessdeductions/features/guide_page.dart';
+import 'package:smallbusinessdeductions/features/log_page.dart';
+import 'package:smallbusinessdeductions/features/paywall_page.dart';
+import 'package:smallbusinessdeductions/features/tools_page.dart';
+import 'package:smallbusinessdeductions/main.dart';
+
+Future<void> _fonts() async {
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root == null) {
+    fail('FLUTTER_ROOT is not set; without it every icon is a box');
+  }
+  for (final (family, path) in [
+    ('Almarai', 'assets/fonts/Almarai-Regular.ttf'),
+    ('Almarai', 'assets/fonts/Almarai-Bold.ttf'),
+    ('Almarai', 'assets/fonts/Almarai-ExtraBold.ttf'),
+    ('MaterialIcons',
+        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf'),
+  ]) {
+    final loader = FontLoader(family)
+      ..addFont(
+        Future.value(ByteData.sublistView(File(path).readAsBytesSync())),
+      );
+    await loader.load();
+  }
+}
+
+Future<void> _write(WidgetTester tester, GlobalKey key, String lang,
+    String name) async {
+  await tester.runAsync(() async {
+    final boundary =
+        key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(pixelRatio: 3);
+    final data = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+    final dir = Directory('store/frames/$lang')..createSync(recursive: true);
+    final bytes = data.buffer.asUint8List();
+    File('${dir.path}/$name.png').writeAsBytesSync(bytes);
+    image.dispose();
+    // ignore: avoid_print
+    print('wrote store/frames/$lang/$name.png (${bytes.length} bytes)');
+  });
+}
+
+void main() {
+  testWidgets('store frames', (tester) async {
+    if (Platform.environment['STORE_FRAMES'] != '1') {
+      markTestSkipped('needs STORE_FRAMES=1; the frames are taken locally');
+      return;
+    }
+    final lang = Platform.environment['FRAME_LANG'] ?? 'en';
+    appLocale.value = lang;
+    SharedPreferences.setMockInitialValues({
+      'locale': lang,
+      'onboarding': true,
+      'paywall': true,
+      'expenses': [
+        '{"id":"e1","groupId":"vehicle","cents":8640,"note":"Client site visit","date":"2026-03-02T09:00:00.000"}',
+        '{"id":"e2","groupId":"software","cents":4900,"note":"Invoicing software","date":"2026-03-04T09:00:00.000"}',
+        '{"id":"e3","groupId":"meals","cents":3250,"note":"Client lunch","date":"2026-03-06T09:00:00.000"}',
+        '{"id":"e4","groupId":"home","cents":15000,"note":"Internet, business share","date":"2026-03-08T09:00:00.000"}',
+      ],
+    });
+    await _fonts();
+    tester.view.physicalSize = const Size(1320, 2868);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final store = await Store.open();
+    final key = GlobalKey();
+
+    Future<void> shot(String name, Widget page) async {
+      await tester.pumpWidget(
+        DeductionsApp(
+          store: store,
+          home: RepaintBoundary(
+            key: key,
+            child: MediaQuery(
+              data: const MediaQueryData(
+                size: Size(440, 956),
+                padding: EdgeInsets.only(top: 54, bottom: 30),
+                viewPadding: EdgeInsets.only(top: 54, bottom: 30),
+              ),
+              child: page,
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 220));
+      }
+      await _write(tester, key, lang, name);
+    }
+
+    await shot('01-deductions', DeductionsTab(store: store));
+    await shot(
+      '02-deduction',
+      DeductionPage(
+        deduction: deductions.first,
+        store: store,
+        locked: false,
+      ),
+    );
+    await shot('03-guide', GuidePage(guide: guides.first));
+    await shot('04-tools', ToolsPage(store: store));
+    await shot(
+      '05-mileage',
+      CalculatorPage(kind: 0, title: s['toolMileage']),
+    );
+    await shot(
+      '06-quarterly',
+      CalculatorPage(kind: 2, title: s['toolQuarterly']),
+    );
+    await shot('07-log', LogPage(store: store));
+    await shot('08-pro', PaywallPage(store: store));
+  });
+}
