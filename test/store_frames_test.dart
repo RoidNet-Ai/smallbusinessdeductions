@@ -91,13 +91,16 @@ void main() {
           store: store,
           home: RepaintBoundary(
             key: key,
-            child: MediaQuery(
+            child: KeyedSubtree(
+              key: ValueKey(name),
+              child: MediaQuery(
               data: const MediaQueryData(
                 size: Size(440, 956),
                 padding: EdgeInsets.only(top: 54, bottom: 30),
                 viewPadding: EdgeInsets.only(top: 54, bottom: 30),
               ),
-              child: page,
+                child: page,
+              ),
             ),
           ),
         ),
@@ -128,6 +131,37 @@ void main() {
       CalculatorPage(kind: 2, title: s['toolQuarterly']),
     );
     await shot('07-log', LogPage(store: store));
+    await shot(
+      '09-home-office',
+      const CalculatorPage(kind: 1, title: 'Home office'),
+    );
+    // A search in progress: the list filtered down to one family.
+    await tester.pumpWidget(
+      DeductionsApp(
+        store: store,
+        home: RepaintBoundary(
+          key: key,
+          child: MediaQuery(
+            data: const MediaQueryData(
+              size: Size(440, 956),
+              padding: EdgeInsets.only(top: 54, bottom: 30),
+              viewPadding: EdgeInsets.only(top: 54, bottom: 30),
+            ),
+            child: KeyedSubtree(
+              key: const ValueKey('search'),
+              child: DeductionsTab(store: store),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.enterText(
+      find.byType(TextField).first,
+      lang == 'ar' ? 'المسافات' : 'mileage',
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+    await _write(tester, key, lang, '10-search');
     await shot('08-pro', PaywallPage(store: store));
   });
 }

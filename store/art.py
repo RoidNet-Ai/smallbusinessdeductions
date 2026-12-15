@@ -146,10 +146,36 @@ def pill(img, draw, text, cx, y, f, color, is_ar, pad_x=34, pad_y=16, alpha=42):
     return y + h
 
 
+def trim_to_content(screen):
+    """Crops the empty band under a screen whose content ends early.
+
+    A capture is a full phone viewport; when the page under it is shorter than
+    the viewport, the bottom is a flat strip of the page background. Inside a
+    phone bezel that reads as an unfinished screen, so the frame carries only
+    the part that has something in it.
+    """
+    w, h = screen.size
+    px = screen.load()
+    step = max(1, w // 48)
+    columns = range(0, w, step)
+
+    def signature(y):
+        return tuple(px[x, y] for x in columns)
+
+    bottom = signature(h - 1)
+    last = h - 1
+    floor = int(h * 0.45)
+    while last > floor and signature(last) == bottom:
+        last -= 1
+    if last >= h - 2:
+        return screen
+    return screen.crop((0, 0, w, last + 1))
+
+
 def phone(base, screen_path, left, top, width, bezel=16, radius=None):
-    """The captured screen inside a phone bezel, sized so it bleeds off the
-    bottom edge of the canvas."""
-    screen = Image.open(screen_path).convert("RGB")
+    """The captured screen inside a phone bezel: the app's own pixels, trimmed
+    to the content, bleeding off the bottom edge of the canvas."""
+    screen = trim_to_content(Image.open(screen_path).convert("RGB"))
     inner_w = int(width - bezel * 2)
     inner_h = int(screen.height * inner_w / screen.width)
     screen = screen.resize((inner_w, inner_h), Image.LANCZOS)
@@ -199,12 +225,9 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None):
     img = glow(img, w * 0.08, h * 0.46, w * 0.5, brand["glow"], 46)
     draw = ImageDraw.Draw(img)
 
-    pill_text = cfg["pill"][lang]
-    pill_font = font("Almarai-ExtraBold.ttf", int(w * 0.030))
-    if not is_ar:
-        pill_text = " ".join(pill_text.upper())
-    y = pill(img, draw, pill_text, w / 2, int(h * 0.042), pill_font,
-             (255, 255, 255), is_ar)
+    # No brand pill: the app's own title is inside the screen right below it,
+    # and the listing already carries the brand once.
+    y = int(h * 0.052)
 
     head_font = font("Almarai-ExtraBold.ttf", int(w * 0.079))
     lines = wrap(draw, headline, head_font, int(w * 0.88), is_ar)
@@ -263,14 +286,9 @@ def compose_feature(size, cfg, lang, headline, subline):
     w, h = size
     img = glow(img, w * 0.9, h * 0.1, w * 0.5, brand["glow"], 60)
     draw = ImageDraw.Draw(img)
-    pill_text = cfg["pill"][lang]
-    pill_font = font("Almarai-ExtraBold.ttf", int(h * 0.055))
-    if not is_ar:
-        pill_text = " ".join(pill_text.upper())
-    pill(img, draw, pill_text, w / 2, int(h * 0.10), pill_font, (255, 255, 255), is_ar)
     head_font = font("Almarai-ExtraBold.ttf", int(h * 0.155))
     lines = wrap(draw, headline, head_font, int(w * 0.86), is_ar)
-    y = int(h * 0.28)
+    y = int(h * 0.24)
     y = draw_lines(draw, lines, head_font, w / 2, y, int(head_font.size * 1.14),
                    (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
     sub_font = font("Almarai-Bold.ttf", int(h * 0.068))
