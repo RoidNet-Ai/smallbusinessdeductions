@@ -26,7 +26,7 @@ class AppStrings {
     'english': ['English', 'الإنجليزية'],
     'arabic': ['Arabic', 'العربية'],
     'search': ['Search', 'بحث'],
-    'searchHint': ['Search 64 deductions', 'ابحث في 64 خصماً'],
+    'searchHint': ['Search 72 deductions', 'ابحث في 72 خصماً'],
     'noResults': ['Nothing matches that search.', 'لا يوجد ما يطابق هذا البحث.'],
     'copy': ['Copy', 'نسخ'],
     'copied': ['Copied', 'تم النسخ'],
@@ -117,8 +117,8 @@ class AppStrings {
     'deleteSaved': ['Delete this contract?', 'حذف هذا العقد؟'],
     'onboardingTitle1': ['Stop leaving money on the table', 'توقف عن ترك أموالك على الطاولة'],
     'onboardingBody1': [
-      'Sixty-four write-offs in fourteen families, each with the rule that limits it and the proof that survives a question.',
-      'أربعة وستون خصماً في أربعة عشر عائلة، كل منها بحدّه الذي يقيّده وإثباته الذي يصمد أمام السؤال.',
+      'Seventy-two write-offs in sixteen families, each with the rule that limits it and the proof that survives a question, and a worked example for every family.',
+      'اثنان وسبعون خصماً في ست عشرة عائلة، كل منها بحدّه الذي يقيّده وإثباته الذي يصمد أمام السؤال، ومثال محلول لكل عائلة.',
     ],
     'onboardingTitle2': ['The numbers, already worked out', 'الأرقام محسوبة لك'],
     'onboardingBody2': [
@@ -152,8 +152,8 @@ class AppStrings {
       'عائلتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens all 64 write-offs with their rules and proof, and removes ads.',
-      'يفتح Pro كل الخصومات الـ64 مع حدودها وإثباتاتها، ويزيل الإعلانات.',
+      'Pro opens all 72 write-offs with their rules and proof, and removes ads.',
+      'يفتح Pro كل الخصومات الـ72 مع حدودها وإثباتاتها، ويزيل الإعلانات.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -205,6 +205,7 @@ class AppStrings {
     'calcMiles': ['Business miles', 'الأميال التجارية'],
     'calcDeduction': ['Deduction', 'الخصم'],
     'calcMileRate': ['Rate per mile', 'سعر الميل'],
+    'workedExample': ['A worked example', 'مثال محلول'],
     'calcSquareFeet': ['Square feet used for work', 'القدم المربعة المستخدمة للعمل'],
     'calcRatePerFoot': ['Rate per square foot', 'سعر القدم المربعة'],
     'calcCapped': ['Capped at 300 sq ft', 'محدود بـ300 قدم'],

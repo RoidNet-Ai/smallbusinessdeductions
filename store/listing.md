@@ -9,6 +9,6 @@
 
 Art: store/frames holds this app's own screens at 1320x2868 in both
 languages; store/art.py composes them on the approved pattern at 1320x2868,
-1179x2556 and 2064x2752, plus header (3840x1646), search (3840x2560) and the
+1179x2556 and 2072x2752, plus header (3840x1726), search (3840x2560) and the
 Play feature graphic (1024x500). Play phone shots sit on a 1080x1920 canvas
 because Play rejects a ratio above 2:1.

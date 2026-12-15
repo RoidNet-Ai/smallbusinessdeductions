@@ -3,20 +3,86 @@ import '../models.dart';
 /// The deduction library: fourteen families, fifty-two write-offs. Each one
 /// says what it covers, the rule that limits it, and what to keep as proof.
 const List<Group> deductionGroups = [
-  Group('vehicle', 'Vehicle and mileage', 'السيارة والمسافات'),
-  Group('home', 'Home office', 'المكتب المنزلي'),
-  Group('equipment', 'Equipment and supplies', 'المعدات واللوازم'),
-  Group('software', 'Software and tools', 'البرامج والأدوات'),
-  Group('marketing', 'Marketing', 'التسويق'),
-  Group('professional', 'Professional fees', 'الأتعاب المهنية'),
-  Group('travel', 'Business travel', 'سفر العمل'),
-  Group('meals', 'Meals', 'الوجبات'),
-  Group('education', 'Education', 'التعليم والتدريب'),
-  Group('insurance', 'Insurance', 'التأمين'),
-  Group('retirement', 'Retirement and health', 'التقاعد والصحة'),
-  Group('financial', 'Bank and finance', 'البنك والتمويل'),
-  Group('startup', 'Start-up costs', 'تكاليف التأسيس'),
-  Group('contractors', 'Contractors', 'المتعاقدون'),
+  Group('vehicle', 'Vehicle and mileage', 'السيارة والمسافات',
+    exampleEn:
+        'A courier drives 1,240 business miles in the second half of 2026 at 76 cents: 942.40. Parking and tolls of 88.00 are claimed on top, because they are separate from the mileage rate.',
+    exampleAr:
+        'سائق توصيل يقطع 1240 ميلاً تجارياً في النصف الثاني من 2026 بسعر 76 سنتاً: 942.40. وتُضاف المواقف والرسوم 88.00 لأنها منفصلة عن سعر الميل.'),
+  Group('home', 'Home office', 'المكتب المنزلي',
+    exampleEn:
+        'An office of 140 square feet at 5 dollars is 700 a year under the simplified method. The same room under actual costs, with 1,400 of monthly rent, is 140/1,200 of it: 196 a month, or 2,352 a year.',
+    exampleAr:
+        'مكتب مساحته 140 قدماً مربعاً بخمسة دولارات يساوي 700 سنوياً بالطريقة المبسطة. والغرفة نفسها بالتكاليف الفعلية، بإيجار شهري 1400، تساوي 140/1200 منه: 196 شهرياً أي 2352 سنوياً.'),
+  Group('equipment', 'Equipment and supplies', 'المعدات واللوازم',
+    exampleEn:
+        'A laptop at 1,800 and a monitor at 320 are expensed in the year they are bought under a 2,500 de minimis policy. A 6,000 camera rig is depreciated instead, because it is above the threshold.',
+    exampleAr:
+        'حاسوب بـ1800 وشاشة بـ320 يُخصمان في سنة الشراء ضمن سياسة 2500 للمشتريات البسيطة. أما معدات تصوير بـ6000 فتُستهلك على سنوات لأنها تتجاوز الحد.'),
+  Group('software', 'Software and tools', 'البرامج والأدوات',
+    exampleEn:
+        'Design software at 55 a month, invoicing at 30 and hosting at 12 come to 97 a month, or 1,164 a year, all of it deductible as running cost.',
+    exampleAr:
+        'برنامج تصميم بـ55 شهرياً وفوترة بـ30 واستضافة بـ12 تساوي 97 شهرياً أي 1164 سنوياً، وكلها تُخصم كتكلفة تشغيل.'),
+  Group('marketing', 'Marketing', 'التسويق',
+    exampleEn:
+        'Spending 400 a month on search ads for a year is 4,800, deductible in full. A 3,000 website rebuild with lasting value is spread over three years instead.',
+    exampleAr:
+        'إنفاق 400 شهرياً على إعلانات البحث لسنة يساوي 4800 تُخصم كاملة. أما إعادة بناء موقع بـ3000 ذات قيمة ممتدة فتُوزع على ثلاث سنوات.'),
+  Group('professional', 'Professional fees', 'الأتعاب المهنية',
+    exampleEn:
+        'An accountant charging 900 for the year-end and 75 a month for bookkeeping is 1,800, deductible in full, including the part that covers the personal return.',
+    exampleAr:
+        'محاسب يتقاضى 900 لإقفال السنة و75 شهرياً لمسك الدفاتر يساوي 1800 تُخصم كاملة، بما فيها جزء الإقرار الشخصي.'),
+  Group('travel', 'Business travel', 'سفر العمل',
+    exampleEn:
+        'Two nights at 180 and a 420 return train for a client visit is 780. Meals on the trip are counted separately at 50 percent.',
+    exampleAr:
+        'ليلتان بـ180 وقطار ذهاب وعودة بـ420 لزيارة عميل تساوي 780. وتُحسب وجبات الرحلة منفصلة بنسبة 50 بالمئة.'),
+  Group('meals', 'Meals', 'الوجبات',
+    exampleEn:
+        'A 96 client lunch is 48 deductible, and the note that week records who attended and what was discussed. Coffee for the office at 40 a month is a different line.',
+    exampleAr:
+        'غداء مع عميل بـ96 يُخصم منه 48، وملاحظة ذلك الأسبوع تذكر من حضر وماذا نوقش. أما قهوة المكتب بـ40 شهرياً فبند آخر.'),
+  Group('education', 'Education', 'التعليم والتدريب',
+    exampleEn:
+        'A 600 certification and its 120 study guide are deductible in the year paid, because both sharpen the skill the business already sells.',
+    exampleAr:
+        'شهادة بـ600 ودليل دراسي بـ120 يُخصمان في سنة الدفع، لأن كليهما يصقل مهارة يبيعها النشاط بالفعل.'),
+  Group('insurance', 'Insurance', 'التأمين',
+    exampleEn:
+        'Liability cover at 480 a year and indemnity at 720 are 1,200 deductible in full, paid monthly or yearly, it makes no difference.',
+    exampleAr:
+        'تأمين مسؤولية بـ480 سنوياً وتأمين مهني بـ720 يساوي 1200 تُخصم كاملة، سواء دُفعت شهرياً أو سنوياً.'),
+  Group('retirement', 'Retirement and health', 'التقاعد والصحة',
+    exampleEn:
+        'Profit of 40,000 with a 20 percent SEP contribution is 8,000 set aside and deducted, subject to the annual cap for that year.',
+    exampleAr:
+        'ربح 40,000 بمساهمة SEP نسبتها 20 بالمئة يعني 8000 تُجنب وتُخصم، ضمن السقف السنوي لتلك السنة.'),
+  Group('financial', 'Bank and finance', 'البنك والتمويل',
+    exampleEn:
+        'Card processing at 2.4 percent on 80,000 of sales is 1,920 a year, deductible, and usually the largest cost a small business never looks at.',
+    exampleAr:
+        'رسوم معالجة البطاقات بنسبة 2.4 بالمئة على مبيعات 80,000 تساوي 1920 سنوياً، وتُخصم، وهي غالباً أكبر تكلفة لا ينظر إليها المشروع الصغير.'),
+  Group('startup', 'Start-up costs', 'تكاليف التأسيس',
+    exampleEn:
+        'Research at 1,200, registration at 300 and a logo at 900 come to 2,400 of start-up cost, all within the 5,000 first-year allowance.',
+    exampleAr:
+        'بحث بـ1200 وتسجيل بـ300 وشعار بـ900 تساوي 2400 من تكاليف التأسيس، وكلها داخل حد 5000 للسنة الأولى.'),
+  Group('contractors', 'Contractors', 'المتعاقدون',
+    exampleEn:
+        'A designer invoicing 1,500 a month for a year is 18,000 of contractor cost, reportable above the threshold, with their tax details collected first.',
+    exampleAr:
+        'مصمم يفوتر 1500 شهرياً لسنة يساوي 18000 من تكاليف المتعاقدين، تُبلَّغ عند تجاوز الحد، مع جمع بياناته الضريبية أولاً.'),
+  Group('premises', 'Business premises', 'مقر العمل',
+    exampleEn:
+        'A small workshop at 1,100 rent, 260 electricity, 90 water and 150 cleaning is 1,600 a month, all of it a business cost of the premises.',
+    exampleAr:
+        'ورشة صغيرة بإيجار 1100 وكهرباء 260 وماء 90 وتنظيف 150 تساوي 1600 شهرياً، وكلها تكلفة تشغيل للمقر.'),
+  Group('payroll', 'Employees and payroll', 'الموظفون والرواتب',
+    exampleEn:
+        'One employee on 2,600 a month costs the employer 2,600 plus the employer share of payroll taxes and any pension contribution; both parts are deductible.',
+    exampleAr:
+        'موظف واحد بـ2600 شهرياً يكلف صاحب العمل 2600 إضافة إلى حصة صاحب العمل من ضرائب الرواتب وأي مساهمة تقاعد، والجزآن يُخصمان.'),
 ];
 
 const List<Deduction> deductions = [
@@ -468,4 +534,60 @@ const List<Deduction> deductions = [
       'تُخصم عند وجود أساس مكتوب للنسبة والدفع.',
       'The agreement, the invoice and the client it relates to.',
       'الاتفاقية والفاتورة والعميل المتعلق بها.'),
+  Deduction('d-premises-rent', 'premises', 'Rent for the premises', 'إيجار المقر',
+      'The rent on a workshop, shop, studio or office that is not your home.',
+      'إيجار ورشة أو متجر أو استوديو أو مكتب ليس منزلك.',
+      'Deductible in full as a business cost; a deposit held by the landlord is not a cost until it is kept.',
+      'يُخصم كاملاً كتكلفة تشغيل؛ أما مبلغ الضمان المحتجز لدى المالك فليس تكلفة حتى يُحتجز فعلاً.',
+      'The lease and twelve months of rent receipts or bank transfers.',
+      'عقد الإيجار وإيصالات أو تحويلات اثني عشر شهراً.'),
+  Deduction('d-premises-utilities', 'premises', 'Utilities at the premises', 'مرافق المقر',
+      'Electricity, water, gas and waste collection for the business address.',
+      'الكهرباء والماء والغاز وجمع النفايات لعنوان النشاط.',
+      'Deductible in full when the meter is in the business name; a shared meter is split on a reasonable basis.',
+      'تُخصم كاملة إذا كان العداد باسم النشاط؛ والعداد المشترك يُقسَّم على أساس معقول.',
+      'Bills in the business name, and the split calculation where it is shared.',
+      'فواتير باسم النشاط وحساب التقسيم إن كان مشتركاً.'),
+  Deduction('d-premises-cleaning', 'premises', 'Cleaning and waste', 'التنظيف والنفايات',
+      'Cleaning services, supplies and commercial waste removal.',
+      'خدمات التنظيف ولوازمه وإزالة النفايات التجارية.',
+      'Deductible as a running cost of the premises.',
+      'تُخصم كتكلفة جارية للمقر.',
+      'The cleaner invoices or the supplies receipts, monthly.',
+      'فواتير شركة التنظيف أو إيصالات اللوازم شهرياً.'),
+  Deduction('d-premises-repairs', 'premises', 'Repairs to the premises', 'إصلاحات المقر',
+      'Fixing what is broken: plumbing, wiring, paint, the door that no longer closes.',
+      'إصلاح ما تعطل: السباكة والكهرباء والدهان والباب الذي لم يعد يُغلق.',
+      'Repairs are expensed; a fit-out or an extension that adds value is capitalised and spread.',
+      'الإصلاحات تُخصم، أما التجهيز أو التوسعة التي تزيد القيمة فتُرسمل وتُوزع.',
+      'The invoice with the address and the work described.',
+      'الفاتورة مع العنوان ووصف العمل.'),
+  Deduction('d-payroll-wages', 'payroll', 'Salaries and wages', 'الرواتب والأجور',
+      'Pay to employees, including overtime, bonuses and paid leave.',
+      'ما يُدفع للموظفين، بما فيه العمل الإضافي والمكافآت والإجازة المدفوعة.',
+      'Deductible as a payroll cost in the period it relates to, not when the transfer cleared.',
+      'تُخصم كتكلفة رواتب في الفترة التي تخصها لا حين تم التحويل.',
+      'Payroll records and the bank file, kept together by month.',
+      'سجلات الرواتب وملف البنك محفوظة معاً شهرياً.'),
+  Deduction('d-payroll-taxes', 'payroll', 'Employer payroll taxes', 'ضرائب الرواتب على صاحب العمل',
+      'The employer share of social security, unemployment and similar contributions.',
+      'حصة صاحب العمل من الضمان الاجتماعي والتعطل والمساهمات المشابهة.',
+      'Deductible as a payroll cost. The employee share is withheld, not a cost of yours.',
+      'تُخصم كتكلفة رواتب. أما حصة الموظف فتُحجز من أجره وليست تكلفة عليك.',
+      'The periodic return filed with the tax authority and proof of payment.',
+      'الإقرار الدوري المقدَّم للجهة الضريبية وإثبات الدفع.'),
+  Deduction('d-payroll-pension', 'payroll', 'Employer pension contributions', 'مساهمات التقاعد لصاحب العمل',
+      'What the business pays into an employee retirement plan on top of salary.',
+      'ما يدفعه النشاط في خطة تقاعد الموظفين إضافة إلى الراتب.',
+      'Deductible up to the limits that apply to the plan in your country.',
+      'تُخصم ضمن الحدود التي تنطبق على الخطة في بلدك.',
+      'The plan statement and the contribution schedule.',
+      'كشف الخطة وجدول المساهمات.'),
+  Deduction('d-payroll-recruitment', 'payroll', 'Recruitment costs', 'تكاليف التوظيف',
+      'Job ads, agency fees, interviews and the onboarding of a new hire.',
+      'إعلانات الوظائف وأتعاب الوكالات والمقابلات وتأهيل الموظف الجديد.',
+      'Deductible when it is for a role in the business; hiring help for your home is personal.',
+      'تُخصم إذا كانت لوظيفة في النشاط؛ أما توظيف مساعدة للمنزل فشخصي.',
+      'Agency invoices, ad receipts and the offer letter of the hire.',
+      'فواتير الوكالة وإيصالات الإعلان وخطاب عرض الموظف.'),
 ];

@@ -1,10 +1,24 @@
 /// One named group of deductions, in both languages.
 class Group {
-  const Group(this.id, this.en, this.ar);
+  const Group(
+    this.id,
+    this.en,
+    this.ar, {
+    this.exampleEn = '',
+    this.exampleAr = '',
+  });
+
   final String id;
   final String en;
   final String ar;
+
+  /// One worked example for the whole family: a real-looking case with the
+  /// arithmetic shown, so the reader sees how the entries add up.
+  final String exampleEn;
+  final String exampleAr;
+
   String name(bool isAr) => isAr ? ar : en;
+  String example(bool isAr) => isAr ? exampleAr : exampleEn;
 }
 
 /// A single write-off: what it covers, the rule that limits it, and what to

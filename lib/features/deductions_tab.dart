@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../content/deductions.dart';
 import '../content/guides.dart';
+import '../models.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
@@ -86,6 +87,16 @@ class _DeductionsTabState extends State<DeductionsTab> {
                     onSelected: (id) => setState(() => _group = id),
                   ),
                 ),
+                if (_group != 'all')
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                      child: _FamilyExample(
+                        group: deductionGroups.firstWhere((g) => g.id == _group),
+                        isAr: isAr,
+                      ),
+                    ),
+                  ),
                 if (visible.isEmpty)
                   SliverToBoxAdapter(
                     child: Padding(
@@ -189,6 +200,48 @@ class _GuidesStrip extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+
+/// One worked example for the family that is currently filtered.
+class _FamilyExample extends StatelessWidget {
+  const _FamilyExample({required this.group, required this.isAr});
+
+  final Group group;
+  final bool isAr;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF2B1B3D),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            s['workedExample'],
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppConfig.accent,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            group.example(isAr),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: Colors.white,
+              height: 1.55,
+            ),
+          ),
+        ],
       ),
     );
   }

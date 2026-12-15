@@ -14,11 +14,11 @@
       "file": "01-deductions",
       "en": {
         "headline": "Every write-off, *explained*",
-        "subline": "64 deductions in 14 families, with the rule and the proof for each."
+        "subline": "72 deductions in 16 families, with the rule, the proof and a worked example."
       },
       "ar": {
         "headline": "كل خصم *مشروح*",
-        "subline": "64 خصماً في 14 عائلة، مع الحد والإثبات لكل منها."
+        "subline": "72 خصماً في 16 عائلة، مع الحد والإثبات ومثال محلول."
       }
     },
     {
@@ -112,11 +112,11 @@
     {
       "file": "10-search",
       "en": {
-        "headline": "Search *all 64*",
+        "headline": "Search *all 72*",
         "subline": "Find the write-off by name, then read the rule and the proof."
       },
       "ar": {
-        "headline": "ابحث في *الـ64*",
+        "headline": "ابحث في *الـ72*",
         "subline": "اعثر على الخصم بالاسم، ثم اقرأ الحد والإثبات."
       }
     }
@@ -124,11 +124,11 @@
   "header": {
     "en": {
       "title": "Small Business *Tax Deductions*",
-      "subline": "64 write-offs, the rules that limit them, and the tools to claim them."
+      "subline": "72 write-offs, the rules that limit them, and the tools to claim them."
     },
     "ar": {
       "title": "خصومات *المشاريع الصغيرة*",
-      "subline": "64 خصماً وحدودها وأدوات المطالبة بها."
+      "subline": "72 خصماً وحدودها وأدوات المطالبة بها."
     }
   },
   "search": {

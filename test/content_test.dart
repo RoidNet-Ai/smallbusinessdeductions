@@ -26,6 +26,16 @@ void main() {
     }
   });
 
+  test('every family carries a worked example in both languages', () {
+    for (final group in deductionGroups) {
+      expect(group.exampleEn.trim().length, greaterThan(80), reason: group.id);
+      expect(group.exampleAr.trim().length, greaterThan(60), reason: group.id);
+      // A worked example is only worked if it carries numbers.
+      expect(RegExp(r'[0-9]').hasMatch(group.exampleEn), isTrue,
+          reason: group.id);
+    }
+  });
+
   test('every family has deductions in it', () {
     for (final group in deductionGroups) {
       final count = deductions.where((d) => d.groupId == group.id).length;

@@ -7,7 +7,7 @@ Arabic. Nothing is published: this repo holds the build, the art and the copy.
 
 ## What is in it
 
-- 64 deductions in 14 families (vehicle, home office, equipment, software,
+- 72 deductions in 16 families (vehicle, home office, equipment, software,
   marketing, professional fees, travel, meals, education, insurance,
   retirement, bank and finance, start-up, contractors). Each one: what it
   covers, the rule that limits it, what to keep as proof.
