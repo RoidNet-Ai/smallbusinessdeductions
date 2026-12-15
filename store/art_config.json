@@ -14,110 +14,130 @@
       "file": "01-deductions",
       "en": {
         "headline": "Every write-off, *explained*",
-        "subline": "72 deductions in 16 families, with the rule, the proof and a worked example."
+        "subline": "72 deductions in 16 families, with the rule, the proof and a worked example.",
+        "keyword": "DEDUCTIONS"
       },
       "ar": {
         "headline": "كل خصم *مشروح*",
-        "subline": "72 خصماً في 16 عائلة، مع الحد والإثبات ومثال محلول."
+        "subline": "72 خصماً في 16 عائلة، مع الحد والإثبات ومثال محلول.",
+        "keyword": "الخصومات"
       }
     },
     {
       "file": "02-deduction",
       "en": {
         "headline": "What it covers, *what to keep*",
-        "subline": "The rule that limits it and the record that defends it."
+        "subline": "The rule that limits it and the record that defends it.",
+        "keyword": "WHAT TO KEEP"
       },
       "ar": {
         "headline": "ما يغطيه *وما تحفظه*",
-        "subline": "الحد الذي يقيّده والسجل الذي يدافع عنه."
+        "subline": "الحد الذي يقيّده والسجل الذي يدافع عنه.",
+        "keyword": "ما تحتفظ به"
       }
     },
     {
       "file": "03-guide",
       "en": {
         "headline": "Five reads that *pay for themselves*",
-        "subline": "How deductions work, mileage, home office, quarterly tax, records."
+        "subline": "How deductions work, mileage, home office, quarterly tax, records.",
+        "keyword": "GUIDES"
       },
       "ar": {
         "headline": "خمسة أدلة *تسدد ثمنها*",
-        "subline": "كيف يعمل الخصم، والمسافات، والمكتب، والضرائب، والسجلات."
+        "subline": "كيف يعمل الخصم، والمسافات، والمكتب، والضرائب، والسجلات.",
+        "keyword": "الأدلة"
       }
     },
     {
       "file": "04-tools",
       "en": {
         "headline": "The numbers, *worked out*",
-        "subline": "Mileage at the published rate, the room at 5 dollars a foot."
+        "subline": "Mileage at the published rate, the room at 5 dollars a foot.",
+        "keyword": "CALCULATORS"
       },
       "ar": {
         "headline": "الأرقام *محسوبة*",
-        "subline": "المسافات بالسعر المنشور، والغرفة بخمسة دولارات للقدم."
+        "subline": "المسافات بالسعر المنشور، والغرفة بخمسة دولارات للقدم.",
+        "keyword": "الحاسبات"
       }
     },
     {
       "file": "05-mileage",
       "en": {
         "headline": "76 cents a mile, *to the mile*",
-        "subline": "The 2026 rate built in, with every year back to 2023."
+        "subline": "The 2026 rate built in, with every year back to 2023.",
+        "keyword": "MILEAGE"
       },
       "ar": {
         "headline": "76 سنتاً للميل *بالضبط*",
-        "subline": "سعر 2026 مدمج، مع كل سنة حتى 2023."
+        "subline": "سعر 2026 مدمج، مع كل سنة حتى 2023.",
+        "keyword": "المسافة"
       }
     },
     {
       "file": "06-quarterly",
       "en": {
         "headline": "Know what to *set aside*",
-        "subline": "Self-employment tax and income tax on the quarter's profit."
+        "subline": "Self-employment tax and income tax on the quarter's profit.",
+        "keyword": "QUARTERLY"
       },
       "ar": {
         "headline": "اعرف ما *تجنبه*",
-        "subline": "ضريبة العمل الحر وضريبة الدخل على ربح الربع."
+        "subline": "ضريبة العمل الحر وضريبة الدخل على ربح الربع.",
+        "keyword": "الربع"
       }
     },
     {
       "file": "07-log",
       "en": {
         "headline": "Log it the day *you spend it*",
-        "subline": "One tap, a running total, and a CSV for your accountant."
+        "subline": "One tap, a running total, and a CSV for your accountant.",
+        "keyword": "EXPENSE LOG"
       },
       "ar": {
         "headline": "سجّلها يوم *تنفقها*",
-        "subline": "لمسة واحدة وإجمالي جارٍ وملف CSV لمحاسبك."
+        "subline": "لمسة واحدة وإجمالي جارٍ وملف CSV لمحاسبك.",
+        "keyword": "سجل المصروف"
       }
     },
     {
       "file": "08-pro",
       "en": {
         "headline": "The whole library, *unlocked*",
-        "subline": "No ads. One payment and it is yours to keep."
+        "subline": "No ads. One payment and it is yours to keep.",
+        "keyword": "PRO"
       },
       "ar": {
         "headline": "المكتبة كاملة *مفتوحة*",
-        "subline": "بلا إعلانات. دفعة واحدة تبقى لك."
+        "subline": "بلا إعلانات. دفعة واحدة تبقى لك.",
+        "keyword": "برو"
       }
     },
     {
       "file": "09-home-office",
       "en": {
         "headline": "The room, *worked out*",
-        "subline": "5 dollars a square foot, capped at 300, on the area you really use."
+        "subline": "5 dollars a square foot, capped at 300, on the area you really use.",
+        "keyword": "HOME OFFICE"
       },
       "ar": {
         "headline": "الغرفة *محسوبة*",
-        "subline": "5 دولارات للقدم بحد أقصى 300، على المساحة التي تستخدمها فعلاً."
+        "subline": "5 دولارات للقدم بحد أقصى 300، على المساحة التي تستخدمها فعلاً.",
+        "keyword": "المكتب المنزلي"
       }
     },
     {
       "file": "10-search",
       "en": {
         "headline": "Search *all 72*",
-        "subline": "Find the write-off by name, then read the rule and the proof."
+        "subline": "Find the write-off by name, then read the rule and the proof.",
+        "keyword": "SEARCH"
       },
       "ar": {
         "headline": "ابحث في *الـ72*",
-        "subline": "اعثر على الخصم بالاسم، ثم اقرأ الحد والإثبات."
+        "subline": "اعثر على الخصم بالاسم، ثم اقرأ الحد والإثبات.",
+        "keyword": "البحث"
       }
     }
   ],

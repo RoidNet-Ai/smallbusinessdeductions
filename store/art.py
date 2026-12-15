@@ -216,7 +216,8 @@ def phone(base, screen_path, left, top, width, bezel=16, radius=None):
     base.alpha_composite(body, (int(left), int(top)))
 
 
-def compose(size, cfg, screen_path, lang, headline, subline, title=None):
+def compose(size, cfg, screen_path, lang, headline, subline, title=None,
+            keyword=None):
     is_ar = lang == "ar"
     brand = cfg["brand"]
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
@@ -225,9 +226,16 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None):
     img = glow(img, w * 0.08, h * 0.46, w * 0.5, brand["glow"], 46)
     draw = ImageDraw.Draw(img)
 
-    # No brand pill: the app's own title is inside the screen right below it,
-    # and the listing already carries the brand once.
-    y = int(h * 0.052)
+    # Uppercase keyword pill in the accent colour, one per frame, above the
+    # headline. It is what makes the ten listings read as one family.
+    y = int(h * 0.040)
+    if keyword:
+        kw_font = font("Almarai-ExtraBold.ttf", int(w * 0.0408))
+        y = pill(img, draw, keyword, w / 2, y, kw_font,
+                 hex_rgb(brand["accent"]), is_ar)
+        y += int(h * 0.016)
+    else:
+        y = int(h * 0.052)
 
     head_font = font("Almarai-ExtraBold.ttf", int(w * 0.079))
     lines = wrap(draw, headline, head_font, int(w * 0.88), is_ar)
@@ -327,11 +335,11 @@ def main():
             copy = frame[lang]
             name = f"{index:02d}.png"
             compose((1320, 2868), cfg, screen, lang, copy["headline"],
-                    copy["subline"]).save(os.path.join(out_phone, name))
+                    copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_phone, name))
             compose((1179, 2556), cfg, screen, lang, copy["headline"],
-                    copy["subline"]).save(os.path.join(out_1179, name))
+                    copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_1179, name))
             compose((2064, 2752), cfg, screen, lang, copy["headline"],
-                    copy["subline"]).save(os.path.join(out_ipad, name))
+                    copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_ipad, name))
             print("frame", locale, name, copy["headline"].replace("*", ""))
 
         header_dir = os.path.join(ROOT, "store", "ios", "header")
