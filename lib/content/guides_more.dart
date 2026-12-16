@@ -200,4 +200,81 @@ One habit makes the whole sequence cheap: the log on the day you spend. Everythi
 
 وعادة واحدة تجعل السلسلة كلها رخيصة: السجل يوم الإنفاق. وكل ما فوق يصبح مراجعة لا تذكراً.''',
   ),
+  Guide(
+    'g-product-return',
+    'A product business, line by line',
+    'نشاط منتج، بنداً ببند',
+    '114,000 of sales, 8,346 of profit, and the two lines people forget.',
+    'مبيعات 114,000 وربح 8,346 وبندان ينساهما الناس.',
+    '''A second year, a different shape. This one sells a physical product: candles, poured in a rented workshop, sold online and at markets. The point of walking it is that the big numbers at the top are not the ones that decide the tax.
+
+Gross receipts are 118,000. Returns and damaged parcels come to 4,000, so the line reads 114,000. Then the first line most people get wrong.
+
+Cost of goods sold. Stock at the start of the year was 6,200. Purchases of wax, jars, wicks and fragrance were 41,000. Stock at the end, counted on 31 December, was 9,400. Opening plus purchases minus closing is 37,800, and that is what the candles you actually sold cost you. The 9,400 still on the shelf is not an expense this year, and claiming the full 41,000 is the mistake that inflates a deduction and then collapses in an audit.
+
+Advertising, 3,600: market fees, two craft-fair stalls and the ads that ran in November.
+
+Car and truck, 2,304: 1,500 business miles from January to June at 0.725 is 1,087.50, and 1,600 from July to December at 0.76 is 1,216.
+
+Commissions and fees, 6,840: the marketplace takes 6% of sales before it pays out.
+
+Contract labor, 8,400: two people paid per market day, both over 600 for the year, so both get a 1099-NEC.
+
+Depreciation, 3,200: a wax melter and a pouring table, expensed this year under the de minimis rule because each item is under 2,500.
+
+Insurance, 2,100: product liability cover and workshop contents.
+
+Office expense, 900. Rent, 14,400 for the workshop. Repairs, 1,150 for a leaking sink and a new thermostat.
+
+Supplies, 3,300: moulds, gloves, cleaning, and the small things that never get their own line.
+
+Taxes and licences, 780: the city licence and the county property tax on the equipment.
+
+Meals, 800: half of 1,600 spent on market days and a wholesale meeting.
+
+Utilities, 2,900: power for the melter and water for the workshop.
+
+Other expenses, 17,180: the shop subscription and email tool at 1,080, packaging at 5,600, shipping and labels at 9,800, and 700 of samples sent to shops.
+
+Add the lines and they come to 105,654. Against 114,000 of sales that leaves 8,346 of profit. The two families that did most of that work are the ones a list of deductions usually leaves out: cost of goods sold at 37,800 and shipping at 9,800. Together they are 45% of the total cost, and neither appears in a typical "top 50 write-offs" article.
+
+Self-employment tax on 8,346 is 1,179: 92.35% of the profit, times 15.3%. Half of it, 590, is deducted above the line, which leaves 7,756 of qualified business income and a 20% deduction of 1,551. Income tax is then small, and this is the year a retirement contribution is worth almost nothing, because there is almost nothing to shelter.
+
+The lesson is not the tax. It is that 114,000 of sales and 8,346 of profit are two different businesses to a lender, and the only way to see the second one is to count the stock.''',
+    '''سنة ثانية وشكل مختلف. هذا النشاط يبيع منتجاً مادياً: شموع تُصب في ورشة مستأجرة وتُباع عبر الإنترنت وفي الأسواق. والفائدة من المرور عليها أن الأرقام الكبيرة في الأعلى ليست التي تحدد الضريبة.
+
+الإيراد الإجمالي 118,000. والمرتجعات والطرود التالفة 4,000، فيصبح البند 114,000. ثم أول بند يخطئ فيه معظم الناس.
+
+تكلفة البضاعة المباعة. مخزون أول السنة 6,200. ومشتريات الشمع والبرطمانات والفتائل والعطور 41,000. ومخزون آخر السنة، مجروداً في 31 ديسمبر، 9,400. الأول زائد المشتريات ناقص الآخر = 37,800، وهذه تكلفة الشموع التي بعتها فعلاً. أما الـ9,400 الباقية على الرف فليست مصروفاً هذه السنة، والمطالبة بالـ41,000 كاملة هي الخطأ الذي يضخم الخصم ثم يسقط في التدقيق.
+
+الإعلان 3,600: رسوم أسواق ومنصتين وحملات نوفمبر.
+
+السيارة 2,304: 1500 ميل تجاري من يناير إلى يونيو بسعر 0.725 = 1087.50، و1600 من يوليو إلى ديسمبر بسعر 0.76 = 1216.
+
+العمولات والرسوم 6,840: السوق يأخذ 6% من المبيعات قبل أن يدفع.
+
+العمل المتعاقد 8,400: شخصان يُدفع لهما لكل يوم سوق، وكلاهما تجاوز 600 في السنة، فكلاهما يأخذ 1099-NEC.
+
+الاستهلاك 3,200: قدر صهر وطاولة صب، حُمّلا هذه السنة بقاعدة المشتريات الصغيرة لأن كل صنف أقل من 2500.
+
+التأمين 2,100: مسؤولية المنتج ومحتويات الورشة.
+
+مصروف المكتب 900. الإيجار 14,400 للورشة. الإصلاحات 1,150 لمغسلة تالفة ومنظم حرارة جديد.
+
+المستلزمات 3,300: قوالب وقفازات وتنظيف وأشياء صغيرة لا تُفرد ببند.
+
+الضرائب والتراخيص 780: رخصة المدينة وضريبة المقاطعة على المعدات.
+
+الوجبات 800: نصف الـ1600 المصروفة على أيام السوق واجتماع بيع بالجملة.
+
+المرافق 2,900: كهرباء الصهر وماء الورشة.
+
+مصروفات أخرى 17,180: اشتراك المتجر وأداة البريد 1,080، والتغليف 5,600، والشحن والملصقات 9,800، و700 عينات أُرسلت للمحلات.
+
+بجمع البنود تصل 105,654. ومقابل مبيعات 114,000 يبقى ربح 8,346. والعائلتان التي أنجزتا معظم هذا العمل هما ما تُغفله قائمة الخصومات عادة: تكلفة البضاعة المباعة 37,800 والشحن 9,800. معاً 45% من إجمالي التكلفة، ولا تظهر أي منهما في مقال «أفضل 50 خصماً».
+
+ضريبة العمل الحر على 8,346 تساوي 1,179: 92.35% من الربح × 15.3%. ونصفها 590 يُخصم فوق الخط، فيبقى دخل مؤهل 7,756 وخصم 20% قدره 1,551. ثم تكون ضريبة الدخل صغيرة، وهذه هي السنة التي لا تساوي فيها مساهمة التقاعد شيئاً تقريباً، لأنه لا شيء تقريباً تحتمي به.
+
+والدرس ليس الضريبة، بل أن 114,000 مبيعات و8,346 ربحاً هما نشاطان مختلفان في عين المُقرض، والطريقة الوحيدة لرؤية الثاني هي جرد المخزون.''',
+  ),
 ];

@@ -90,14 +90,19 @@ Expanded(
       // a big drawing rather than a page with a hole at the bottom.
       final chars = step.body.length + step.footer.join(' ').length;
       final textH = (chars / 34).ceil() * 29.0;
-      final artH = (box.maxHeight - textH - 190).clamp(140.0, 560.0);
+      // A step that is short on words leads with the words and lets the
+      // picture sit under them; a longer one opens with the picture.
+      final wordsFirst = chars < 180;
+      final artH = (box.maxHeight - textH - (wordsFirst ? 230 : 190))
+          .clamp(140.0, wordsFirst ? 360.0 : 560.0);
       return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: box.maxHeight - 40),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment:
+              wordsFirst ? MainAxisAlignment.center : MainAxisAlignment.start,
           children: [
               Text(
                 d.name(isAr),
@@ -105,8 +110,10 @@ Expanded(
                     color: AppConfig.muted, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 10),
-              SceneArt(step.scene, height: artH, radius: 20),
-              const SizedBox(height: 18),
+              if (!wordsFirst) ...[
+                SceneArt(step.scene, height: artH, radius: 20),
+                const SizedBox(height: 18),
+              ],
               Text(
                 step.title,
                 style: theme.textTheme.displaySmall?.copyWith(fontSize: 26),
@@ -121,6 +128,10 @@ Expanded(
                   color: step.mono ? AppConfig.seed : AppConfig.ink,
                 ),
               ),
+              if (wordsFirst) ...[
+                const SizedBox(height: 20),
+                SceneArt(step.scene, height: artH, radius: 20),
+              ],
               if (step.footer.isNotEmpty) ...[
                 const SizedBox(height: 18),
                 for (var i = 0; i < step.footer.length; i++)
