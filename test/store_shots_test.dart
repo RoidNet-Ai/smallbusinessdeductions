@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smallbusinessdeductions/content/guides_extra.dart';
 import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/core/store.dart';
@@ -137,6 +138,11 @@ void main() {
       await openStore();
       await frame(tester, lang, '09-home-office',
           CalculatorPage(kind: 1, title: s['toolHomeOffice']));
+    });
+    testWidgets('guide mileage $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '11-guide-mileage',
+          GuidePage(guide: extraGuides.first));
     });
     testWidgets('flow inventory $lang', (tester) async {
       await openStore();
