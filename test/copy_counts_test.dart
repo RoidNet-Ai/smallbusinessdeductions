@@ -1,20 +1,21 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smallbusinessdeductions/content/deductions.dart';
 import 'package:smallbusinessdeductions/content/guides.dart';
+import 'package:smallbusinessdeductions/content/guides_more.dart';
+import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
 import 'package:smallbusinessdeductions/core/billing.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
   final counts = <String, int>{
-    'deduction': deductions.length,
-    'deductions': deductions.length,
-    'family': deductionGroups.length,
-    'families': deductionGroups.length,
-    'guide': guides.length,
-    'guides': guides.length,
+    'deduction': allDeductions.length,
+    'deductions': allDeductions.length,
+    'family': allGroups.length,
+    'families': allGroups.length,
+    'guide': guides.length + moreGuides.length,
+    'guides': guides.length + moreGuides.length,
     'claim': notDeductible.length,
     'claims': notDeductible.length,
   };
