@@ -15,6 +15,7 @@ import 'package:smallbusinessdeductions/features/deduction_flow.dart';
 import 'package:smallbusinessdeductions/features/guide_page.dart';
 import 'package:smallbusinessdeductions/features/log_page.dart';
 import 'package:smallbusinessdeductions/features/paywall_page.dart';
+import 'package:smallbusinessdeductions/features/settings_tab.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
 
 /// The store frames: this app's own screens at the size the art composer
@@ -128,6 +129,20 @@ void main() {
     testWidgets('log $lang', (tester) async {
       final store = await openStore();
       await frame(tester, lang, '07-log', LogPage(store: store));
+    });
+    testWidgets('settings tab $lang', (tester) async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+        const MethodChannel('dev.fluttercommunity.plus/package_info'),
+        (call) async => {
+          'appName': 'Small Business Tax Deductions',
+          'packageName': 'com.roidnet.smallbusinessdeductions',
+          'version': '1.0.0',
+          'buildNumber': '1',
+        },
+      );
+      final store = await openStore();
+      await frame(tester, lang, '16-settings', SettingsTab(store: store));
     });
     testWidgets('pro $lang', (tester) async {
       final store = await openStore();

@@ -58,6 +58,17 @@ class _SettingsTabState extends State<SettingsTab> {
                 color: AppConfig.seed,
               ),
             ),
+            const SizedBox(height: 2),
+            // The app names itself here, where the developer name used to sit
+            // on the other apps. The store name, not the studio wordmark.
+            Text(
+              _version.isEmpty
+                  ? s.appName
+                  : '${s.appName} · \u2068$_version\u2069',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppConfig.muted,
+              ),
+            ),
             SectionTitle(s['settingsGeneral']),
             Card(
               child: Column(
