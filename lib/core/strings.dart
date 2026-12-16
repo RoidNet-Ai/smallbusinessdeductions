@@ -238,6 +238,13 @@ class AppStrings {
     ],
     'insteadLabel': ['Instead', 'البديل'],
     'workedExample2': ['A second case', 'حالة ثانية'],
+    'flowCovers': ['What it covers', 'ما يغطيه'],
+    'flowLimit': ['The rule that limits it', 'الحد الذي يقيّده'],
+    'flowKeep': ['What to keep', 'ما تحتفظ به'],
+    'flowMistake': ['The mistake to avoid', 'الخطأ الذي تتجنبه'],
+    'flowNoMistake': ['Keep the receipt, the date and the business reason. That is what answers the question.',
+      'احفظ الإيصال والتاريخ وسبب العمل. هذا ما يجيب عن السؤال.'],
+    'flowStep': ['Step {n} of {total}', 'الخطوة {n} من {total}'],
   };
 
   static const List<String> locales = ['en', 'ar'];

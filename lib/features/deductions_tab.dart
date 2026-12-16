@@ -9,7 +9,7 @@ import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
-import 'deduction_page.dart';
+import 'deduction_flow.dart';
 import 'guide_page.dart';
 
 class DeductionsTab extends StatefulWidget {
@@ -122,11 +122,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                           locked: locked,
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) => DeductionPage(
-                                deduction: deduction,
-                                store: widget.store,
-                                locked: locked,
-                              ),
+                              builder: (_) => DeductionFlow(deduction: deduction),
                             ),
                           ),
                         );
