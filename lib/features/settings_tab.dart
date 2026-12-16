@@ -9,6 +9,7 @@ import '../core/billing.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 import 'paywall_page.dart';
 
 class SettingsTab extends StatefulWidget {
@@ -49,6 +50,8 @@ class _SettingsTabState extends State<SettingsTab> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           children: [
+            SceneArt(Scene.settings, height: 120, radius: 18),
+            const SizedBox(height: 14),
             Text(
               s['settings'],
               style: theme.textTheme.headlineSmall?.copyWith(

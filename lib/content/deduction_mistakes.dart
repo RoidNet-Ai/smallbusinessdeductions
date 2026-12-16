@@ -249,4 +249,356 @@ const Map<String, List<String>> deductionMistakes = {
     'The mistake: claiming pallets you billed to the customer as your own cost. The fix: if the customer paid for it, it is not your expense.',
     'الخطأ: خصم طبليات حمّلتها على العميل كتكلفة عليك. الصواب: ما دفعه العميل ليس مصروفاً عليك.',
   ],
+  'd-parking': [
+    'The mistake: claiming a parking ticket. The fix: parking at a client and tolls on a business trip are deductible; a fine is not, in any country.',
+    'الخطأ: خصم مخالفة وقوف. الصواب: مواقف العميل والرسوم في رحلة عمل تُخصم، أما الغرامة فلا، في أي بلد.',
+  ],
+  'd-vehicle-interest': [
+    'The mistake: claiming interest on a car loan while using the standard rate. The fix: the rate already covers financing; interest is only for actual costs.',
+    'الخطأ: خصم فوائد قرض السيارة مع استخدام السعر المعتمد. الصواب: السعر يغطي التمويل، والفائدة للطريقة الفعلية وحدها.',
+  ],
+  'd-vehicle-repairs': [
+    'The mistake: claiming every repair on a car that is half personal. The fix: the business percentage, and no repair receipt if you use the standard rate.',
+    'الخطأ: خصم كل إصلاح لسيارة نصف استخدامها شخصي. الصواب: نسبة النشاط، ولا إيصال إصلاح إذا استخدمت السعر المعتمد.',
+  ],
+  'd-vehicle-insurance': [
+    'The mistake: claiming the full policy on a car the family drives. The fix: split by miles driven for work, and keep the mileage log that proves the split.',
+    'الخطأ: خصم الوثيقة كاملة لسيارة تقودها الأسرة. الصواب: التقسيم بأميال العمل، مع سجل يثبت التقسيم.',
+  ],
+  'd-internet': [
+    'The mistake: claiming the whole home connection. The fix: the business share, estimated from the hours and the devices, written down once.',
+    'الخطأ: خصم اتصال المنزل كاملاً. الصواب: حصة النشاط مقدّرة بالساعات والأجهزة، ومكتوبة مرة واحدة.',
+  ],
+  'd-utilities': [
+    'The mistake: claiming power and water with no home office. The fix: a share needs a room used regularly and only for work, or the simplified method instead.',
+    'الخطأ: خصم الكهرباء والماء بلا مكتب منزلي. الصواب: الحصة تحتاج غرفة تُستخدم بانتظام وللعمل وحده، أو الطريقة المبسطة بدلاً منها.',
+  ],
+  'd-home-repairs': [
+    'The mistake: claiming a new roof as a home office repair. The fix: only the work room share of repairs to the home; the roof is part of the building.',
+    'الخطأ: خصم سقف جديد كإصلاح مكتب منزلي. الصواب: حصة غرفة العمل من إصلاحات المنزل فقط، والسقف جزء من المبنى.',
+  ],
+  'd-furniture': [
+    'The mistake: expensing a desk and chair used by the household. The fix: the business share, and items over your de minimis limit are depreciated instead.',
+    'الخطأ: خصم مكتب وكرسي يستخدمه البيت. الصواب: حصة النشاط، والبنود فوق حدك البسيط تُستهلك بدل ذلك.',
+  ],
+  'd-tools': [
+    'The mistake: claiming a tool bought for a hobby you sometimes bill. The fix: a tool used in the work, with the job it was bought for noted on the receipt.',
+    'الخطأ: خصم أداة اشتُريت لهواية تُفوتر أحياناً. الصواب: أداة تُستخدم في العمل، مع ذكر المشروع على الإيصال.',
+  ],
+  'd-supplies': [
+    'The mistake: claiming a household shop as office supplies. The fix: a list of what was bought for the work, and the business share of anything mixed.',
+    'الخطأ: خصم مشتريات البيت كلوازم مكتب. الصواب: قائمة بما اشتُري للعمل، وحصة النشاط من أي شيء مختلط.',
+  ],
+  'd-equipment-repairs': [
+    'The mistake: claiming a repair that also upgrades the machine. The fix: a repair restores it, an upgrade adds value and is depreciated.',
+    'الخطأ: خصم إصلاح يطوّر الآلة أيضاً. الصواب: الإصلاح يعيدها كما كانت، والتطوير يضيف قيمة ويُستهلك.',
+  ],
+  'd-cloud': [
+    'The mistake: claiming a personal photo plan as business storage. The fix: the plan that holds client files, or the business share of a mixed one.',
+    'الخطأ: خصم خطة صور شخصية كتخزين للنشاط. الصواب: الخطة التي تحفظ ملفات العملاء، أو حصة النشاط من خطة مختلطة.',
+  ],
+  'd-accounting-software': [
+    'The mistake: claiming the software in the year you paid for three years up front. The fix: spread the prepayment over the years it covers.',
+    'الخطأ: خصم البرنامج كاملاً في سنة دفع ثلاث سنوات مقدماً. الصواب: توزيع الدفعة على السنوات التي تغطيها.',
+  ],
+  'd-hosting': [
+    'The mistake: claiming hosting for a site that earns nothing and sells nothing. The fix: a site with a business purpose, or the share that does the selling.',
+    'الخطأ: خصم استضافة موقع لا يبيع ولا يدرّ شيئاً. الصواب: موقع له غرض تجاري، أو الحصة التي تبيع فعلاً.',
+  ],
+  'd-security': [
+    'The mistake: claiming a password manager used for the whole family. The fix: the business seats only, and the invoice that shows how many.',
+    'الخطأ: خصم مدير كلمات مرور تستخدمه الأسرة. الصواب: مقاعد النشاط فقط، وفاتورة تبيّن عددها.',
+  ],
+  'd-ads': [
+    'The mistake: claiming an ad you ran for a side project that is not the business. The fix: the campaign has to promote what the business sells, and the invoice should say which.',
+    'الخطأ: خصم إعلان لمشروع جانبي ليس النشاط. الصواب: الحملة تروج لما يبيعه النشاط، والفاتورة تذكر أي حملة.',
+  ],
+  'd-website': [
+    'The mistake: expensing a rebuild that will last three years. The fix: a rebuild with lasting value is spread; a text change is this year.',
+    'الخطأ: خصم إعادة بناء ستبقى ثلاث سنوات كاملة. الصواب: إعادة البناء ذات القيمة الممتدة تُوزع، وتعديل النص لهذه السنة.',
+  ],
+  'd-print': [
+    'The mistake: claiming signage for a car you also drive personally. The fix: the business share of the wrap, and the proof that it carries the business name.',
+    'الخطأ: خصم تغليف سيارة تقودها شخصياً أيضاً. الصواب: حصة النشاط من التغليف، وإثبات أنه يحمل اسم النشاط.',
+  ],
+  'd-promo': [
+    'The mistake: claiming pens and shirts you kept. The fix: items given to customers, with the quantity and the event noted.',
+    'الخطأ: خصم أقلام وقمصان احتفظت بها. الصواب: بنود أُعطيت للعملاء، مع الكمية والمناسبة.',
+  ],
+  'd-content': [
+    'The mistake: claiming a photoshoot of the family. The fix: images used to sell the business, and the brief that says what they were for.',
+    'الخطأ: خصم جلسة تصوير للأسرة. الصواب: صور تُستخدم لبيع النشاط، وموجز يذكر الغرض منها.',
+  ],
+  'd-accountant': [
+    'The mistake: claiming the whole bill for a return that mixes personal and business. The fix: the business share of the preparation.',
+    'الخطأ: خصم الفاتورة كاملة عن إقرار يخلط الشخصي والنشاط. الصواب: حصة النشاط من تكلفة الإعداد.',
+  ],
+  'd-lawyer': [
+    'The mistake: claiming a personal matter that mentions the business. The fix: the work has to be about the business, and the invoice has to describe it.',
+    'الخطأ: خصم مسألة شخصية تُذكر فيها الشركة. الصواب: العمل يجب أن يكون عن النشاط، والفاتورة تصفه.',
+  ],
+  'd-consultant': [
+    'The mistake: claiming coaching with no record of what was delivered. The fix: the scope and the dates, so the fee is tied to the work.',
+    'الخطأ: خصم تدريب بلا سجل لما قُدّم. الصواب: النطاق والتواريخ، ليرتبط الأجر بالعمل.',
+  ],
+  'd-memberships': [
+    'The mistake: claiming a club membership for the gym and the lunches. The fix: a professional body tied to the trade; social clubs are not a business cost.',
+    'الخطأ: خصم عضوية نادٍ للرياضة والغداء. الصواب: هيئة مهنية مرتبطة بالمهنة، أما النوادي الاجتماعية فليست تكلفة نشاط.',
+  ],
+  'd-licenses': [
+    'The mistake: claiming every license the household holds. The fix: the permits required for the work, renewed for the work.',
+    'الخطأ: خصم كل رخصة في البيت. الصواب: التصاريح المطلوبة للعمل، والمجددة من أجله.',
+  ],
+  'd-flights': [
+    'The mistake: claiming a flight for a trip that was mostly holiday. The fix: the business days of the trip, and the personal part taken out before you add.',
+    'الخطأ: خصم رحلة كان معظمها عطلة. الصواب: أيام العمل من الرحلة، واستبعاد الجزء الشخصي قبل الجمع.',
+  ],
+  'd-local-transport': [
+    'The mistake: claiming taxis with no destination on the receipt. The fix: the trip and the client on each one, or the app record that shows both.',
+    'الخطأ: خصم رحلات بلا وجهة على الإيصال. الصواب: الرحلة والعميل على كل إيصال، أو سجل التطبيق الذي يبيّن الاثنين.',
+  ],
+  'd-conference': [
+    'The mistake: claiming the ticket and not the days. The fix: the ticket, the travel and the nights, with the sessions you attended noted.',
+    'الخطأ: خصم التذكرة وحدها دون الأيام. الصواب: التذكرة والسفر والليالي، مع ذكر الجلسات التي حضرتها.',
+  ],
+  'd-travel-meals': [
+    'The mistake: claiming three restaurant meals a day at home. The fix: meals while away overnight for work, at 50 percent, with the trip behind them.',
+    'الخطأ: خصم ثلاث وجبات مطعم يومياً في بلدك. الصواب: وجبات السفر بمناسبة عمل مع مبيت، بنسبة 50 بالمئة، ورحلة وراءها.',
+  ],
+  'd-team-meals': [
+    'The mistake: claiming the weekly team lunch as a meeting. The fix: a meal with a business purpose and the people named; routine lunches are a benefit.',
+    'الخطأ: خصم غداء الفريق الأسبوعي كاجتماع. الصواب: وجبة بغرض تجاري وأسماء مذكورة، أما الغداء المعتاد فميزة عمالية.',
+  ],
+  'd-office-refreshments': [
+    'The mistake: claiming coffee and snacks as a client cost. The fix: office refreshments are for staff and visitors, at 50 percent, and not entertainment.',
+    'الخطأ: خصم القهوة والوجبات الخفيفة كتكلفة عملاء. الصواب: ضيافة المكتب للموظفين والزوار بنسبة 50 بالمئة، وليست ترفيهاً.',
+  ],
+  'd-event-catering': [
+    'The mistake: claiming a party with no business reason. The fix: the event, the guests and the purpose, kept with the invoice.',
+    'الخطأ: خصم حفلة بلا سبب تجاري. الصواب: المناسبة والمدعوون والغرض، محفوظة مع الفاتورة.',
+  ],
+  'd-course': [
+    'The mistake: claiming a course that qualifies you for a new trade. The fix: education that keeps or improves the trade you already work in.',
+    'الخطأ: خصم دورة تؤهلك لمهنة جديدة. الصواب: تعليم يحفظ مهنتك الحالية أو يحسّنها.',
+  ],
+  'd-books': [
+    'The mistake: claiming novels and general news. The fix: books and subscriptions tied to the trade, with the subject noted.',
+    'الخطأ: خصم روايات وأخبار عامة. الصواب: كتب واشتراكات مرتبطة بالمهنة، مع ذكر الموضوع.',
+  ],
+  'd-certification': [
+    'The mistake: claiming a certificate you did not finish. The fix: the exam and the renewal you paid for, in the year you paid.',
+    'الخطأ: خصم شهادة لم تُكملها. الصواب: الاختبار والتجديد الذي دفعته، في سنة الدفع.',
+  ],
+  'd-coaching': [
+    'The mistake: claiming coaching for a business that never traded. The fix: coaching for the business you run, and the start-up rules apply before you open.',
+    'الخطأ: خصم تدريب لنشاط لم يبدأ. الصواب: تدريب لنشاط قائم، وقواعد التأسيس تُطبق قبل الافتتاح.',
+  ],
+  'd-indemnity': [
+    'The mistake: claiming cover for a trade you no longer practice. The fix: the policy that covers the work you do this year, with the certificate.',
+    'الخطأ: خصم وثيقة لمهنة لم تعد تعمل فيها. الصواب: الوثيقة التي تغطي عمل هذه السنة، مع الشهادة.',
+  ],
+  'd-property-insurance': [
+    'The mistake: claiming home contents as business property. The fix: the business share, and the equipment list behind the figure.',
+    'الخطأ: خصم محتويات المنزل كأصول للنشاط. الصواب: حصة النشاط، وقائمة المعدات وراء الرقم.',
+  ],
+  'd-cyber': [
+    'The mistake: claiming cover you were told you needed but never read. The fix: the policy that names the business and the risks it actually covers.',
+    'الخطأ: خصم وثيقة قيل إنك تحتاجها ولم تقرأها. الصواب: وثيقة تذكر النشاط والأخطار التي تغطيها فعلاً.',
+  ],
+  'd-solo401k': [
+    'The mistake: opening the plan in January for the year before. The fix: the plan must exist by 31 December; the money can go in later.',
+    'الخطأ: فتح الخطة في يناير عن السنة الماضية. الصواب: الخطة يجب أن تُنشأ قبل 31 ديسمبر، والمال يمكن إيداعه لاحقاً.',
+  ],
+  'd-health-premiums': [
+    'The mistake: claiming premiums for months the business made no profit. The fix: the self-employed health deduction stops at the profit the business earned.',
+    'الخطأ: خصم أقساط أشهر لم يربح فيها النشاط. الصواب: خصم التأمين الصحي لصاحب النشاط يقف عند ربح النشاط.',
+  ],
+  'd-hsa': [
+    'The mistake: claiming a contribution above the year limit. The fix: the published limit for the year and the type of cover, with the excess taken out.',
+    'الخطأ: خصم مساهمة فوق حد السنة. الصواب: الحد المنشور للسنة ونوع التغطية، مع سحب الزائد.',
+  ],
+  'd-bank-fees': [
+    'The mistake: claiming fees on a personal account used for the business. The fix: a business account, and its own fee statement.',
+    'الخطأ: خصم رسوم حساب شخصي يُستخدم للنشاط. الصواب: حساب للنشاط، وكشف رسومه.',
+  ],
+  'd-processing': [
+    'The mistake: claiming the processor fee and the bank charge for the same payment. The fix: each fee once, matched to the statement.',
+    'الخطأ: خصم رسم المعالج ورسم البنك عن الدفعة نفسها. الصواب: كل رسم مرة واحدة مطابقاً للكشف.',
+  ],
+  'd-loan-interest': [
+    'The mistake: claiming interest on money borrowed for a personal purchase. The fix: only the business share of the interest, and the loan agreement that shows it.',
+    'الخطأ: خصم فائدة قرض لشراء شخصي. الصواب: حصة النشاط من الفائدة فقط، واتفاقية القرض تبيّنها.',
+  ],
+  'd-startup-costs': [
+    'The mistake: claiming everything spent before opening as one deduction. The fix: up to 5,000 in year one, the rest over 180 months.',
+    'الخطأ: خصم كل ما أُنفق قبل الافتتاح في بند واحد. الصواب: حتى 5,000 في السنة الأولى، والباقي على 180 شهراً.',
+  ],
+  'd-registration': [
+    'The mistake: claiming the registration fee twice, as a start-up cost and as a license. The fix: one line, in the year it was paid.',
+    'الخطأ: خصم رسم التسجيل مرتين، كتكلفة تأسيس وكترخيص. الصواب: بند واحد في سنة دفعه.',
+  ],
+  'd-branding': [
+    'The mistake: claiming a logo you never used. The fix: the brand work that went into the business, and the invoice for it.',
+    'الخطأ: خصم شعار لم تستخدمه. الصواب: عمل العلامة الذي دخل النشاط، وفاتورته.',
+  ],
+  'd-legal-setup': [
+    'The mistake: claiming the legal cost of a company that never traded. The fix: the set-up of the entity you actually run.',
+    'الخطأ: خصم تكلفة تأسيس شركة لم تعمل. الصواب: تأسيس الكيان الذي تديره فعلاً.',
+  ],
+  'd-agency': [
+    'The mistake: claiming a retainer for months with no work delivered. The fix: the retainer and what it bought, with the dates.',
+    'الخطأ: خصم اشتراك أشهر بلا عمل مُنجز. الصواب: الاشتراك وما اشتراه، مع التواريخ.',
+  ],
+  'd-assistant': [
+    'The mistake: claiming an assistant who worked on your personal life. The fix: the hours and tasks that were for the business.',
+    'الخطأ: خصم مساعد عمل في حياتك الشخصية. الصواب: الساعات والمهام التي كانت للنشاط.',
+  ],
+  'd-commissions': [
+    'The mistake: paying a referral fee with no record of the deal. The fix: who referred whom, and the invoice that ties the fee to the sale.',
+    'الخطأ: دفع عمولة إحالة بلا سجل للصفقة. الصواب: من أحال من، وفاتورة تربط العمولة بالبيع.',
+  ],
+  'd-premises-rent': [
+    'The mistake: claiming rent for a space you also live in. The fix: the business share of the rent, and the same percentage as the work space.',
+    'الخطأ: خصم إيجار مكان تسكن فيه أيضاً. الصواب: حصة النشاط من الإيجار، بالنسبة نفسها المستخدمة لمساحة العمل.',
+  ],
+  'd-premises-utilities': [
+    'The mistake: claiming the utilities of the whole building. The fix: the metered business share, or a written split if the meter is shared.',
+    'الخطأ: خصم مرافق المبنى كله. الصواب: حصة النشاط المقاسة، أو تقسيم مكتوب إن كان العداد مشتركاً.',
+  ],
+  'd-premises-cleaning': [
+    'The mistake: claiming cleaning for a space that is closed. The fix: cleaning of the space you use, in the months you use it.',
+    'الخطأ: خصم تنظيف مساحة مغلقة. الصواب: تنظيف المساحة التي تستخدمها، في الأشهر التي تستخدمها فيها.',
+  ],
+  'd-premises-repairs': [
+    'The mistake: claiming a fit-out as a repair. The fix: repairs keep the space as it was; improvements add value and are spread.',
+    'الخطأ: خصم تجهيز كإصلاح. الصواب: الإصلاح يحفظ المساحة كما كانت، والتحسين يضيف قيمة ويُوزع.',
+  ],
+  'd-payroll-wages': [
+    'The mistake: claiming wages paid in cash with no record. The fix: a payroll record for every payment, whatever the method.',
+    'الخطأ: خصم أجور دفعت نقداً بلا سجل. الصواب: سجل رواتب لكل دفعة، أياً كانت الطريقة.',
+  ],
+  'd-payroll-taxes': [
+    'The mistake: claiming only the employee share. The fix: the employer share is a separate cost, and it goes on its own line.',
+    'الخطأ: خصم حصة الموظف وحدها. الصواب: حصة صاحب العمل تكلفة منفصلة، وتُسجل في بندها.',
+  ],
+  'd-payroll-pension': [
+    'The mistake: claiming a contribution paid after the deadline. The fix: the contribution has to be paid by the deadline for the year it belongs to.',
+    'الخطأ: خصم مساهمة دُفعت بعد الموعد. الصواب: المساهمة تُدفع قبل الموعد النهائي للسنة التي تخصها.',
+  ],
+  'd-payroll-recruitment': [
+    'The mistake: claiming a recruitment fee for a role you never filled. The fix: the hire that happened, with the invoice and the start date.',
+    'الخطأ: خصم رسم توظيف لوظيفة لم تُشغل. الصواب: التعيين الذي حدث، مع الفاتورة وتاريخ البدء.',
+  ],
+  'd-merchant-fees': [
+    'The mistake: claiming card fees on personal sales. The fix: the fees on business takings, matched to the merchant statement.',
+    'الخطأ: خصم رسوم بطاقات على مبيعات شخصية. الصواب: الرسوم على إيرادات النشاط، مطابقة لكشف المزود.',
+  ],
+  'd-domain-hosting': [
+    'The mistake: claiming ten domains you parked and never used. The fix: the domains that point at the business, and the ones that do not are not a cost.',
+    'الخطأ: خصم عشرة نطاقات محفوظة لم تُستخدم. الصواب: النطاقات التي تشير إلى النشاط، وما لا يشير إليه ليس تكلفة.',
+  ],
+  'd-small-tools': [
+    'The mistake: claiming every small purchase without a list. The fix: a monthly list of consumables used on the work, and the business share of any mixed buy.',
+    'الخطأ: خصم كل مشترى صغير بلا قائمة. الصواب: قائمة شهرية بالمستهلكات المستخدمة في العمل، وحصة النشاط من أي شراء مختلط.',
+  ],
+  'd-home-utilities': [
+    'The mistake: claiming the home share twice, here and under the home office. The fix: one line for the room share, and the same percentage everywhere.',
+    'الخطأ: خصم حصة المنزل مرتين، هنا وتحت المكتب المنزلي. الصواب: بند واحد لحصة الغرفة، والنسبة نفسها في كل مكان.',
+  ],
+  'd-travel-lodging': [
+    'The mistake: claiming a suite for a two-day trip. The fix: a room that is ordinary and necessary, and the personal nights taken out.',
+    'الخطأ: خصم جناح لرحلة يومين. الصواب: غرفة عادية وضرورية، واستبعاد الليالي الشخصية.',
+  ],
+  'd-payment-fees': [
+    'The mistake: claiming the fee twice, once here and once as a bank charge. The fix: one line, matched to the statement that charged it.',
+    'الخطأ: خصم الرسم مرتين، هنا ومرة كرسم بنكي. الصواب: بند واحد مطابق للكشف الذي حصّله.',
+  ],
+  'd-liability': [
+    'The mistake: claiming cover for work you did not do. The fix: the policy that matches the work of this year, with the certificate in the folder.',
+    'الخطأ: خصم تغطية لعمل لم تؤده. الصواب: وثيقة تطابق عمل هذه السنة، وشهادتها في الملف.',
+  ],
+  'd-startup-legal': [
+    'The mistake: claiming filing fees for a company that never traded. The fix: the filing of the entity that is running, in the year it was paid.',
+    'الخطأ: خصم رسوم تسجيل شركة لم تعمل. الصواب: تسجيل الكيان القائم، في سنة دفع الرسوم.',
+  ],
+  'd-gift-client': [
+    'The mistake: claiming a gift above the limit. The fix: 25 dollars per person per year, counted across every gift to that person.',
+    'الخطأ: خصم هدية فوق الحد. الصواب: 25 دولاراً للشخص في السنة، محسوبة على كل هدية له.',
+  ],
+  'd-gift-promo': [
+    'The mistake: claiming branded items kept by the team. The fix: items given to customers, and the business name printed on them.',
+    'الخطأ: خصم بنود تحمل علامتك احتفظ بها الفريق. الصواب: بنود أُعطيت للعملاء، واسم النشاط مطبوع عليها.',
+  ],
+  'd-vehicle-lease': [
+    'The mistake: claiming lease payments and the standard rate together. The fix: actual costs for a leased car, or the rate for the whole lease, never both.',
+    'الخطأ: خصم أقساط الإيجار والسعر المعتمد معاً. الصواب: التكاليف الفعلية للسيارة المستأجرة أو السعر طوال الإيجار، لا الاثنان.',
+  ],
+  'd-vehicle-registration': [
+    'The mistake: claiming the registration of a car used mostly personally. The fix: the business share, and a penalty for late registration is still deductible.',
+    'الخطأ: خصم تسجيل سيارة معظم استخدامها شخصي. الصواب: حصة النشاط، وغرامة التأخير تبقى قابلة للخصم.',
+  ],
+  'd-equipment-rental': [
+    'The mistake: claiming a long rental that ends in ownership as a rent. The fix: that is a purchase and is depreciated, not expensed.',
+    'الخطأ: خصم إيجار طويل ينتهي بالتملك كإيجار. الصواب: ذلك شراء يُستهلك ولا يُحمّل كمصروف.',
+  ],
+  'd-trade-show': [
+    'The mistake: claiming the booth and the family trip around it. The fix: the booth, the travel days that were business, and the personal days taken out.',
+    'الخطأ: خصم الجناح ورحلة الأسرة حوله. الصواب: الجناح وأيام السفر التجارية، واستبعاد الأيام الشخصية.',
+  ],
+  'd-influencer': [
+    'The mistake: claiming a post with no evidence it ran. The fix: the post, the date, the reach, and the invoice from the creator.',
+    'الخطأ: خصم منشور بلا دليل على نشره. الصواب: المنشور وتاريخه ووصوله وفاتورة صانع المحتوى.',
+  ],
+  'd-per-diem': [
+    'The mistake: claiming the per diem and the receipts for the same meals. The fix: one method for the trip, not both.',
+    'الخطأ: خصم البدل اليومي وإيصالات الوجبات نفسها. الصواب: طريقة واحدة للرحلة، لا الاثنتان.',
+  ],
+  'd-business-visa': [
+    'The mistake: claiming a visa for a holiday. The fix: the visa and documents needed for business travel, with the trip behind them.',
+    'الخطأ: خصم تأشيرة لعطلة. الصواب: التأشيرة والوثائق اللازمة لسفر العمل، ورحلة وراءها.',
+  ],
+  'd-staff-training': [
+    'The mistake: claiming training that is really a perk. The fix: training the job needs, with the course outline in the folder.',
+    'الخطأ: خصم تدريب هو في الحقيقة ميزة. الصواب: تدريب يحتاجه العمل، ومنهج الدورة في الملف.',
+  ],
+  'd-staff-bonus': [
+    'The mistake: claiming a bonus paid in cash with no payroll record. The fix: the bonus goes through payroll like the wage.',
+    'الخطأ: خصم مكافأة دفعت نقداً بلا سجل رواتب. الصواب: المكافأة تمر بالرواتب مثل الأجر.',
+  ],
+  'd-line-of-credit': [
+    'The mistake: claiming interest on a credit line used for personal spending. The fix: the business share of the interest, and the statements that show it.',
+    'الخطأ: خصم فائدة خط ائتمان استُخدم لإنفاق شخصي. الصواب: حصة النشاط من الفائدة، والكشوف التي تبيّنها.',
+  ],
+  'd-overhead-insurance': [
+    'The mistake: claiming cover for fixed costs you no longer carry. The fix: the policy that matches this year costs, and the certificate.',
+    'الخطأ: خصم تغطية لتكاليف ثابتة لم تعد قائمة. الصواب: وثيقة تطابق تكاليف هذه السنة، وشهادتها.',
+  ],
+  'd-security-systems': [
+    'The mistake: claiming cameras for a home that is not the premises. The fix: cameras and locks at the business address, or the business share of a mixed system.',
+    'الخطأ: خصم كاميرات لمنزل ليس مقر العمل. الصواب: كاميرات وأقفال في عنوان النشاط، أو حصة النشاط من نظام مختلط.',
+  ],
+  'd-signage': [
+    'The mistake: claiming a sign for a shop that closed. The fix: signage at the premises you trade from this year.',
+    'الخطأ: خصم لافتة لمتجر أُغلق. الصواب: لافتات في المقر الذي تعمل فيه هذه السنة.',
+  ],
+  'd-appraisal': [
+    'The mistake: claiming a valuation for a sale that never happened. The fix: the appraisal that was needed for the business decision, and the report it produced.',
+    'الخطأ: خصم تقييم لبيع لم يحدث. الصواب: التقييم الذي احتاجه قرار العمل، والتقرير الذي أنتجه.',
+  ],
+  'd-home-insurance': [
+    'The mistake: claiming the whole home policy. The fix: the business percentage of the premium, the same share as the work room.',
+    'الخطأ: خصم وثيقة المنزل كاملة. الصواب: نسبة النشاط من القسط، وهي النسبة نفسها لغرفة العمل.',
+  ],
+  'd-temp-staff': [
+    'The mistake: claiming temp staff with no timesheet. The fix: the agency invoice and the hours worked, so the cost is traceable.',
+    'الخطأ: خصم عمالة مؤقتة بلا كشف ساعات. الصواب: فاتورة الوكالة والساعات العاملة، لتكون التكلفة قابلة للتتبع.',
+  ],
+  'd-tool-subscription': [
+    'The mistake: claiming a weekly tool you stopped using in March. The fix: the months you used it, and the cancellation date.',
+    'الخطأ: خصم أداة أسبوعية توقفت عنها في مارس. الصواب: الأشهر التي استخدمتها فيها، وتاريخ الإلغاء.',
+  ],
+  'd-merchant-chargeback': [
+    'The mistake: claiming a chargeback as a cost while the sale still stands. The fix: reverse the sale or claim the loss, not both.',
+    'الخطأ: خصم ردّ مبلغ كتكلفة والبيع ما زال قائماً. الصواب: عكس البيع أو خصم الخسارة، لا الاثنان.',
+  ],
 };

@@ -170,7 +170,8 @@ void main() {
       expect(entry.value[1].startsWith('الخطأ:'), isTrue, reason: entry.key);
       expect(entry.value[1].contains('الصواب:'), isTrue, reason: entry.key);
     }
-    expect(deductionMistakes.length, greaterThanOrEqualTo(60));
+    expect(deductionMistakes.length, allDeductions.length,
+        reason: 'every write-off carries the mistake to avoid');
   });
 
   test('every write-off has a mistake note, and the guides read well', () {

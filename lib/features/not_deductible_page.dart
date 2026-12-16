@@ -4,6 +4,7 @@ import '../content/not_deductible.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 /// The claims that fail, with the honest alternative beside each one.
 class NotDeductiblePage extends StatelessWidget {
@@ -20,6 +21,8 @@ class NotDeductiblePage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
+            SceneArt(Scene.mistake, height: 132, radius: 20),
+            const SizedBox(height: 14),
             Text(
               s['notDeductibleLead'],
               style: theme.textTheme.bodyMedium

@@ -6,7 +6,12 @@ import '../core/app_config.dart';
 import '../widgets.dart';
 import '../core/billing.dart';
 import '../core/iap_config.dart';
+import '../content/guides.dart';
+import '../content/guides_extra.dart';
+import '../content/guides_more.dart';
+import '../content/library.dart';
 import '../core/store.dart';
+import '../widgets/art.dart';
 import '../core/strings.dart';
 
 /// The offer. It opens on what Pro unlocks, not on a countdown: nobody buys
@@ -78,10 +83,11 @@ class _PaywallPageState extends State<PaywallPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final reads = guides.length + moreGuides.length + extraGuides.length;
     final rows = [
-      (Icons.description_outlined, s['homeTemplates'], '11'),
-      (Icons.rule_folder_outlined, s['homeClauses'], '29'),
-      (Icons.mail_outline, s['homeLetters'], '14'),
+      (Icons.description_outlined, s['homeTemplates'], '${allDeductions.length}'),
+      (Icons.rule_folder_outlined, s['familiesTitle'], '${allGroups.length}'),
+      (Icons.menu_book_outlined, s['guideTitle'], '$reads'),
       (Icons.calculate_outlined, s['homeTools'], '4'),
     ];
     return Scaffold(
@@ -99,6 +105,8 @@ class _PaywallPageState extends State<PaywallPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
         children: [
+          SceneArt(Scene.welcome, height: 128, radius: 20),
+          const SizedBox(height: 16),
           Text(s['paywallTitle'], style: theme.textTheme.displaySmall),
           const SizedBox(height: 10),
           Text(
