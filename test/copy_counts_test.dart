@@ -1,8 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smallbusinessdeductions/content/guides.dart';
-import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
 import 'package:smallbusinessdeductions/core/billing.dart';
@@ -14,8 +12,8 @@ void main() {
     'deductions': allDeductions.length,
     'family': allGroups.length,
     'families': allGroups.length,
-    'guide': guides.length + moreGuides.length,
-    'guides': guides.length + moreGuides.length,
+    'guide': allGuides.length,
+    'guides': allGuides.length,
     'claim': notDeductible.length,
     'claims': notDeductible.length,
   };

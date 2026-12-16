@@ -15,11 +15,15 @@ build, the art and the copy.
   and selling online). Each one: what it covers, the rule that limits it, the
   number that caps it, a worked example in dollars, what to keep as proof, and
   the mistake people make.
-- 12 guides: how a deduction works, mileage methods, home office methods,
+- 22 guides: how a deduction works, mileage methods, home office methods,
   quarterly estimates, recordkeeping, the audit folder, the first year month by
   month, a whole Schedule C walked line by line, a product business walked line
   by line, self-employment tax and the QBI deduction, records that answer a
-  letter, and the January to April order of work.
+  letter, and the January to April order of work. Seven of them are numbered
+  procedures: splitting a mixed-use purchase, the exclusive-use test for a
+  room, a trip with a weekend inside it, one account for the business, the
+  two numbers that stop the underpayment penalty, the receipt habit, and the
+  yearly sweep of subscriptions.
 - A not-deductible screen: 10 claims that fail, with the alternative.
 - 3 calculators: mileage at the published rate (2023 to 2026, both 2026 rates),
   the simplified home office (5 dollars a square foot, capped at 300), and a
@@ -41,7 +45,7 @@ one system: flat cut-paper shapes, no outlines, 33 scenes, drawn in code.
 ## Structure
 
     lib/content/       deductions (3 files), caps, family_steps, family_examples_2,
-                       guides (2 files), not_deductible, deduction_mistakes, library
+                       guides (3 files, one of them step-by-step procedures), not_deductible, deduction_mistakes, library
     lib/features/      screens
     lib/core/          config, strings (EN/AR), theme, store, ads, billing
     lib/widgets/       art.dart (the illustration system), shared widgets

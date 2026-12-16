@@ -5,6 +5,7 @@ import 'deductions_more.dart';
 import 'guides.dart';
 import 'guides_extra.dart';
 import 'guides_more.dart';
+import 'guides_steps.dart';
 
 /// The whole library: the original families plus the ones added for a full
 /// return, in one list the screens can read without knowing where it lives.
@@ -27,4 +28,9 @@ Group groupById(String id) => allGroups.firstWhere(
     );
 
 /// Every longer read, in the order the screens show them.
-List<Guide> get allGuides => [...guides, ...moreGuides, ...extraGuides];
+List<Guide> get allGuides => [
+      ...guides,
+      ...moreGuides,
+      ...extraGuides,
+      ...stepGuides,
+    ];

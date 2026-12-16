@@ -6,9 +6,6 @@ import '../core/app_config.dart';
 import '../widgets.dart';
 import '../core/billing.dart';
 import '../core/iap_config.dart';
-import '../content/guides.dart';
-import '../content/guides_extra.dart';
-import '../content/guides_more.dart';
 import '../content/library.dart';
 import '../core/store.dart';
 import '../widgets/art.dart';
@@ -83,7 +80,7 @@ class _PaywallPageState extends State<PaywallPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final reads = guides.length + moreGuides.length + extraGuides.length;
+    final reads = allGuides.length;
     final rows = [
       (Icons.description_outlined, s['homeTemplates'], '${allDeductions.length}'),
       (Icons.rule_folder_outlined, s['familiesTitle'], '${allGroups.length}'),

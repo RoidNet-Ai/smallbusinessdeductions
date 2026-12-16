@@ -23,6 +23,12 @@ class GuidePage extends StatelessWidget {
         .map((p) => p.trim())
         .where((p) => p.isNotEmpty)
         .toList();
+    final numbered = paragraphs.any((p) => _stepOf(p) != null);
+    // A numbered procedure keeps its list unbroken: the second picture goes
+    // after the last step, not into the middle of the counting.
+    final accentAt = numbered
+        ? paragraphs.length - 1
+        : (paragraphs.length > 5 ? 3 : paragraphs.length - 1);
     return Scaffold(
       appBar: AppBar(title: Text(s['guideTitle'])),
       body: ListView(
@@ -45,16 +51,23 @@ class GuidePage extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           for (var i = 0; i < paragraphs.length; i++) ...[
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                paragraphs[i],
-                style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
+            if (_stepOf(paragraphs[i]) == null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  paragraphs[i],
+                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
+                ),
+              )
+            else
+              _StepLine(
+                number: _stepOf(paragraphs[i])!.$1,
+                body: _stepOf(paragraphs[i])!.$2,
+                theme: theme,
               ),
-            ),
             // A second picture partway down, so the page is not one wall of
             // text under one illustration.
-            if (i == (paragraphs.length > 5 ? 3 : paragraphs.length - 1))
+            if (i == accentAt)
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: SceneArt(
@@ -66,6 +79,59 @@ class GuidePage extends StatelessWidget {
           ],
           const SizedBox(height: 6),
           NoteBox(s.disclaimerText),
+        ],
+      ),
+    );
+  }
+}
+
+/// A numbered step, when a line in a guide is one. The number sits in a pill
+/// that grows with the text, so a two-digit step and a large font still fit.
+(String, String)? _stepOf(String line) {
+  final m = RegExp(r'^(\d{1,2})\.\s+(.*)$').firstMatch(line);
+  if (m == null) return null;
+  return (m.group(1)!, m.group(2)!);
+}
+
+class _StepLine extends StatelessWidget {
+  const _StepLine({
+    required this.number,
+    required this.body,
+    required this.theme,
+  });
+
+  final String number;
+  final String body;
+  final ThemeData theme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppConfig.accent.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              number,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: AppConfig.accent,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              body,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.6),
+            ),
+          ),
         ],
       ),
     );

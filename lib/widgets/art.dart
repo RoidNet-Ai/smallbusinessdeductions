@@ -62,6 +62,13 @@ Scene sceneForGuide(String id) => switch (id) {
       'g-product-return' => Scene.premises,
       'g-stock-count' => Scene.inventory,
       'g-first-employee' => Scene.payroll,
+      'g-mixed-use' => Scene.equipment,
+      'g-home-exclusive' => Scene.home,
+      'g-travel-trip' => Scene.travel,
+      'g-separate-money' => Scene.banking,
+      'g-underpayment' => Scene.taxes,
+      'g-receipt-habit' => Scene.keep,
+      'g-subscription-sweep' => Scene.software,
       _ => Scene.hero,
     };
 
@@ -98,6 +105,20 @@ Scene sceneAccentForGuide(String id) => switch (id) {
       'g-stock-count' => Scene.premises,
       // the paragraph on holding back tax from each wage
       'g-first-employee' => Scene.contractors,
+      // the paragraph on the receipt that never got written
+      'g-mixed-use' => Scene.calculator,
+      // the paragraph on the room that is also a guest room
+      'g-home-exclusive' => Scene.limit,
+      // the paragraph on the hotel folio
+      'g-travel-trip' => Scene.meals,
+      // the paragraph on the tax share moved aside
+      'g-separate-money' => Scene.settings,
+      // the paragraph on the June recalculation
+      'g-underpayment' => Scene.calculator,
+      // the paragraph on the lost paper
+      'g-receipt-habit' => Scene.phone,
+      // the paragraph on the renewal dates
+      'g-subscription-sweep' => Scene.log,
       _ => Scene.hero,
     };
 
