@@ -9,6 +9,7 @@ import 'package:smallbusinessdeductions/core/store.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
 import 'package:smallbusinessdeductions/core/theme.dart';
 import 'package:smallbusinessdeductions/features/deduction_flow.dart';
+import 'package:smallbusinessdeductions/features/deductions_tab.dart';
 
 /// Walks every family's flow at the largest text scale people actually use,
 /// in Arabic as well as English, and fails on the first overflow. The copy is
@@ -86,6 +87,47 @@ void main() {
               reason: '${group.id} $lang ${scale}x last step');
           expect(visited, greaterThanOrEqualTo(3),
               reason: '${group.id} $lang ${scale}x visited $visited steps');
+        }
+      });
+    }
+  }
+
+  for (final lang in ['en', 'ar']) {
+    for (final scale in [1.0, 1.3]) {
+      testWidgets('every family panel, $lang at ${scale}x', (tester) async {
+        if (!run) return;
+        tester.view.physicalSize = const Size(1320, 2868);
+        tester.view.devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        SharedPreferences.setMockInitialValues({});
+        final store = await Store.open();
+        appLocale.value = lang;
+        for (final group in allGroups) {
+          await tester.pumpWidget(MaterialApp(
+            key: ValueKey('panel-${group.id}-$lang-$scale'),
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(lang),
+            locale: Locale(lang),
+            builder: (context, c) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(scale),
+              ),
+              child: Directionality(
+                textDirection:
+                    lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+                child: c ?? const SizedBox.shrink(),
+              ),
+            ),
+            home: DeductionsTab(store: store, initialGroup: group.id),
+          ));
+          await tester.pump(const Duration(milliseconds: 120));
+          expect(tester.takeException(), isNull,
+              reason: '${group.id} $lang ${scale}x panel');
+          final scrollable = find.byType(Scrollable).first;
+          await tester.drag(scrollable, const Offset(0, -600));
+          await tester.pump(const Duration(milliseconds: 120));
+          expect(tester.takeException(), isNull,
+              reason: '${group.id} $lang ${scale}x panel scrolled');
         }
       });
     }

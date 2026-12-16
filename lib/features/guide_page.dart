@@ -54,7 +54,7 @@ class GuidePage extends StatelessWidget {
             ),
             // A second picture partway down, so the page is not one wall of
             // text under one illustration.
-            if (i == 3 && paragraphs.length > 5)
+            if (i == (paragraphs.length > 5 ? 3 : paragraphs.length - 1))
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: SceneArt(

@@ -104,7 +104,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                 SliverToBoxAdapter(child: SectionTitle(s['guideTitle'])),
                 SliverToBoxAdapter(
                   child: SizedBox(
-                    height: 124,
+                    height: 160,
                     child: _RailFade(
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
@@ -361,13 +361,15 @@ class _ReadCard extends StatelessWidget {
                     style: theme.textTheme.titleSmall?.copyWith(height: 1.22),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    guide.lead(isAr),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppConfig.muted,
-                      height: 1.3,
+                  Flexible(
+                    child: Text(
+                      guide.lead(isAr),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: AppConfig.muted,
+                        height: 1.3,
+                      ),
                     ),
                   ),
                   const SizedBox(height: 6),

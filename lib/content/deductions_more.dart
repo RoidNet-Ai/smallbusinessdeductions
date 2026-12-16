@@ -54,7 +54,7 @@ const List<Deduction> depreciationDeductions = [
       'فاتورة الشراء وتاريخ الاقتناء وبدء التشغيل، وهما ما يحددان الأهلية.'),
   Deduction('d-macrs', 'depreciation', 'Regular depreciation (MACRS)', 'الاستهلاك النظامي',
       'When you do not elect to expense something, its cost is spread over the life the tax tables give it: five years for computers and cars, seven for furniture and machinery, 39 for a building.',
-      'حين لا تختار تحميل البند، تُوزع تكلفته على العمر الذي تحدده الجداول الضريبية: خمس سنوات للحواسيب والسيارات، وسبع للأثاث والآلات، و39 للمبنى.',
+      'حين لا تختار تحميله على سنة واحدة، تُوزع تكلفته على العمر الذي تحدده الجداول الضريبية: خمس سنوات للحواسيب والسيارات، وسبع للأثاث والآلات، و39 للمبنى.',
       'Half a year of depreciation is allowed in the first year whatever month you buy, and a mid-quarter rule can force less if you buy heavily late in the year.',
       'يُسمح بنصف سنة استهلاك في السنة الأولى أي شهر اشتريت، وقد تفرض قاعدة منتصف الربع أقل إن اشتريت بكثافة في آخر السنة.',
       'The depreciation schedule, which names the asset, its cost, its life, the method and the accumulated total each year.',

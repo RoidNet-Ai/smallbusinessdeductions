@@ -90,6 +90,7 @@ void main() {
       'standardis', 'specialis', 'subsidis', 'optimis', 'categoris',
       'memoris', 'itemis', 'finalis', 'normalis', 'analyse', 'practise',
       'enrolment', 'instalment', 'judgement', 'grey', 'programme', 'travelling',
+      'kilometre', 'metre', 'litre', 'theatre', 'catalogue',
     ];
     final files = [
       ...Directory('lib/content')
