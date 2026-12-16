@@ -10,6 +10,7 @@ import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
+import 'package:smallbusinessdeductions/widgets/art.dart';
 
 /// Arabic-Indic and extended Arabic-Indic digits: the user's rule is Latin
 /// digits in every language, so none of these may appear anywhere.
@@ -78,6 +79,17 @@ void main() {
     expect(ar.families(2), 'فئتان');
     final source = File('lib/core/strings.dart').readAsStringSync();
     expect(source.contains('خصوم\''), isFalse, reason: 'bare خصوم plural');
+  });
+
+  test('every guide has its own art, and no two share a scene', () {
+    final scenes = <String, String>{};
+    for (final g in [...guides, ...moreGuides, ...extraGuides]) {
+      final scene = sceneForGuide(g.id);
+      expect(scene, isNot(Scene.hero), reason: '${g.id} has no scene of its own');
+      expect(scenes.containsKey(scene.toString()), isFalse,
+          reason: '${g.id} shares art with ${scenes[scene.toString()]}');
+      scenes[scene.toString()] = g.id;
+    }
   });
 
   test('every id is unique across every content file', () {

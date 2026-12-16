@@ -9,13 +9,15 @@ const List<Guide> extraGuides = [
     'g-mileage-lock',
     'The mileage rate locks you in: choose it once and mean it',
     'سعر المسافة يقيّدك: اختره مرة واحدة بوعي',
-    'The first year you claim a car decides the next five, and the rule is not reversible.',
-    'أول سنة تطالب فيها بسيارة تحدد السنوات الخمس التالية، والقاعدة لا رجعة فيها.',
+    'The first year you claim a car fixes every year you own it, and one of the two choices cannot be undone.',
+    'أول سنة تطالب فيها بسيارة تحدد كل سنة تملكها فيها، وأحد الاختيارين لا رجعة فيه.',
     '''Two methods exist for a car used in the business, and they are not a preference you can change each spring. One pays a fixed rate per business mile. The other adds up what the car actually cost you: fuel, insurance, repairs, registration, and depreciation on the price.
 
 The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage page. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tyres and registration are inside it, so a receipt for any of them cannot be claimed again.
 
-The trap is the year you start. If you use the standard rate in the first year you use the car for business, you may switch to actual costs in a later year, and then back again. If you start with actual costs, you can never use the standard rate for that car. Not next year, not ever.
+The trap is the year you start. If you use the standard rate in the first year you use the car for business, you may switch to actual costs in a later year, and then back again. If you start with actual costs, you can never use the standard rate for that car: not next year, and not in any year you still own it.
+
+IRS Publication 463 states the rule in two lines: choose the standard rate in the first year the car is available for use in your business, and later years can go either way. Start with actual expenses, and the rate is closed for that car.
 
 The same lock closes from the other side. Claim depreciation on the car, including a Section 179 election or bonus depreciation, and the standard rate is gone for good. The rate already carries depreciation inside it, so the tax office will not pay for the same car twice.
 
@@ -30,11 +32,13 @@ Take the larger number, and understand what you are giving up. The standard rate
 One more thing that decides it for many people. The standard rate is capped by nothing you can control, so a car that is driven hard for the business pays well. Actual costs pay well when the car is costly to own. If the business is new and the car is old and cheap, the rate usually wins.
 
 Keep the log from the first day either way. Date, destination, business reason, miles. Without it neither method survives a question, and the log is the only part of this that cannot be rebuilt later.''',
-    '''طريقتان لسيارة تُستخدم في النشاط، وليستا تفضيلاً يتغير كل ربيع. الأولى تدفع سعراً ثابتاً لكل ميل تجاري. والثانية تجمع ما كلفتك السيارة فعلاً: الوقود والتأمين والإصلاحات والتسجيل والاستهلاك على السعر.
+    '''طريقتان لسيارة تُستخدم في النشاط، وليستا تفضيلاً يتغير كل ربيع. الأولى تدفع سعراً ثابتاً لكل ميل تجاري. والثانية تجمع ما كلفتك السيارة فعلاً: الوقود والتأمين والإصلاحات والتسجيل والاستهلاك، ثم تقارن المجموع بسعر الميل.
 
-سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حسب صفحة المسافات المعتمدة عند مصلحة الضرائب. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
+سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حسب صفحة المسافات المعتمدة لدى مصلحة الضرائب. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
 
 الفخ في سنة البداية. إذا استخدمت السعر المعتمد في أول سنة تستخدم فيها السيارة للنشاط، جاز لك الانتقال إلى التكاليف الفعلية في سنة لاحقة ثم العودة. وإذا بدأت بالتكاليف الفعلية، فلا يمكنك استخدام السعر المعتمد لتلك السيارة أبداً، لا السنة التالية ولا بعدها.
+
+ويصوغ منشور المصلحة القاعدة في سطرين: اختر السعر المعتمد في أول سنة تكون فيها السيارة متاحة للاستخدام في نشاطك، فتصبح السنوات التالية حرة بين الطريقتين. أما البدء بالتكاليف الفعلية فيُغلق السعر على تلك السيارة.
 
 والقفل نفسه يُغلق من الجهة الأخرى. خصم استهلاك على السيارة، بما فيه اختيار المادة 179 أو الاستهلاك الإضافي، يُلغي السعر المعتمد نهائياً. فالسعر يحمل الاستهلاك داخله، ولا تدفع المصلحة مرتين عن سيارة واحدة.
 
@@ -49,5 +53,46 @@ Keep the log from the first day either way. Date, destination, business reason, 
 وثمة ما يحسم الأمر لكثيرين. السعر المعتمد لا يقابله سقف تتحكم فيه، فالسيارة التي تُدار بكثافة للنشاط تدفع جيداً. والتكاليف الفعلية تدفع جيداً عندما تكون ملكية السيارة مكلفة. فإن كان النشاط جديداً والسيارة قديمة رخيصة، فالسعر غالباً يفوز.
 
 احفظ السجل من اليوم الأول في الحالتين. التاريخ والوجهة وسبب العمل والأميال. بدونه لا تصمد أي طريقة أمام سؤال، وهو الجزء الوحيد هنا الذي لا يمكن إعادة بنائه لاحقاً.''',
+  ),
+  Guide(
+    'g-stock-count',
+    'The year-end count: one hour, once a year',
+    'جرد آخر السنة: ساعة واحدة كل سنة',
+    'The shelf is where a small business loses money it already spent.',
+    'الرف هو المكان الذي يخسر فيه النشاط الصغير مالاً أنفقه بالفعل.',
+    '''Money spent on stock is not a deduction when it is spent. It is a deduction when the goods sell. That single sentence is why the count matters: without it, every purchase looks like a cost, and the year looks worse than it was.
+
+Pick the day. The count is taken at the close of the business year, and the same date every year keeps the numbers comparable. Count after the last shipment leaves and before anything new arrives. A count taken while boxes are moving is a guess with a number written on it.
+
+Count what is on the shelf, not what the system says. The system is a record; the shelf is the fact. Print the list the system holds, walk the shelf, and write the real quantity next to each line. Anything on the list you cannot find is a loss to record, not a line to keep.
+
+Value it at what you paid. Cost per unit times the units on the shelf. Not the price you sell at, and not the price it would cost to replace today. The tax office wants your cost, because that is the money that left your account.
+
+Include everything the business holds and intends to sell: finished goods, part-built goods with their materials, and raw materials with the packaging that goes with them. Leave out anything you would take home.
+
+Then the arithmetic. Purchases for the year, plus what you started the year holding, minus what is on the shelf now, equals the cost of what sold. That is the number that goes on the return. The stock still on the shelf waits for next year.
+
+Sign and date the sheet, and photograph it. A count that survives a question has a date, a person and a photo. If a figure is later challenged, that sheet is the whole answer.
+
+Two short cuts exist and neither removes the count. A very small business may be allowed to treat stock as supplies and deduct it when bought, and a business under the receipts threshold may use a simpler method than full inventory accounting. Both are worth checking with your accountant, and both still need to know what is on the shelf.
+
+Do it in one hour. Print, walk, count, value, sign. Once a year, at the same date, and the year's profit stops being a guess.''',
+    '''المال المصروف على المخزون ليس خصماً عند صرفه، بل خصم عند بيع البضاعة. هذه الجملة وحدها هي سبب أهمية الجرد: فبدونه تبدو كل عملية شراء تكلفة، ويبدو العام أسوأ مما هو.
+
+حدد اليوم. يُؤخذ الجرد عند إقفال سنة النشاط، والتاريخ نفسه كل سنة يجعل الأرقام قابلة للمقارنة. اجرد بعد خروج آخر شحنة وقبل وصول أي شيء جديد. جرد يُعمل والصناديق تتحرك تخمين كُتب عليه رقم.
+
+اجرد ما على الرف لا ما يقوله النظام. النظام سجل، والرف هو الواقع. اطبع القائمة التي يحفظها النظام، وامشِ على الرف، واكتب الكمية الحقيقية أمام كل سطر. وكل بند في القائمة لا تجده خسارة تُسجل، لا سطر يُبقى.
+
+قيّمه بما دفعت. تكلفة الوحدة مضروبة في عدد الوحدات على الرف. لا بسعر بيعك، ولا بسعر شرائه اليوم. المصلحة تريد تكلفتك، لأنها المال الذي خرج من حسابك.
+
+أدخل كل ما يحفظه النشاط وينوي بيعه: بضاعة تامة، وبضاعة نصف مصنعة بموادها، ومواد خام مع تغليفها. واستبعد كل ما تأخذه إلى بيتك.
+
+ثم الحساب. مشتريات السنة، زائد ما بدأت السنة به، ناقص ما على الرف الآن، يساوي تكلفة ما بيع. هذا الرقم يدخل الإقرار. والبضاعة الباقية على الرف تنتظر السنة التالية.
+
+وقّع الورقة وأرّخها وصوّرها. الجرد الذي يصمد أمام سؤال فيه تاريخ وشخص وصورة. وإن طُعن في رقم لاحقاً، ف تلك الورقة هي الجواب كله.
+
+وثمة اختصاران ولا أحدهما يُلغي الجرد. قد يُسمح لنشاط صغير جداً بمعاملة المخزون كلوازم وخصمه عند الشراء، وقد يستخدم نشاط تحت حد الإيرادات طريقة أبسط من محاسبة المخزون الكاملة. الاثنان يستحقان سؤال محاسبك، وكلاهما يحتاج معرفة ما على الرف.
+
+اعمله في ساعة. اطبع، وامشِ، واجرد، وقيّم، ووقّع. مرة في السنة، في التاريخ نفسه، فيتوقف ربح السنة عن أن يكون تخميناً.''',
   ),
 ];

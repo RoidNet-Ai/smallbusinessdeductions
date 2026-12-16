@@ -26,8 +26,8 @@ If you are unsure about a large item, the cheap move is to ask an accountant bef
   ),
   Guide(
     'g-mileage',
-    'Mileage: the rate or the real costs',
-    'المسافات: السعر المعتمد أم التكاليف الفعلية',
+    'Mileage: what the rate covers, and what it does not',
+    'المسافات: ما يغطيه السعر وما لا يغطيه',
     'Two methods, and you cannot use both for the same mile.',
     'طريقتان، ولا يمكنك استخدامهما معاً لنفس الميل.',
     '''The standard rate is the simple path: multiply business miles by the published figure for the year and claim that. It covers fuel, wear, insurance and repairs in one number, so you do not need every receipt. Parking and tolls are claimed on top.

@@ -28,7 +28,7 @@ class GuidePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
-          SceneArt(Scene.book, height: 168, radius: 20),
+          SceneArt(sceneForGuide(guide.id), height: 168, radius: 20),
           const SizedBox(height: 18),
           Text(
             guide.title(isAr),

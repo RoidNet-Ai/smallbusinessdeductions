@@ -43,6 +43,26 @@ enum Scene {
   welcome,
 }
 
+/// Which scene belongs to a longer read. Every guide gets its own, so a guide
+/// about a mileage rate opens with a car and not a generic book.
+Scene sceneForGuide(String id) => switch (id) {
+      'g-how-it-works' => Scene.covers,
+      'g-mileage' => Scene.travel,
+      'g-mileage-lock' => Scene.vehicle,
+      'g-home-office' => Scene.home,
+      'g-quarterly' => Scene.taxes,
+      'g-records' => Scene.keep,
+      'g-records-letter' => Scene.log,
+      'g-audit-folder' => Scene.book,
+      'g-first-year' => Scene.startup,
+      'g-full-return' => Scene.professional,
+      'g-se-qbi' => Scene.financial,
+      'g-season' => Scene.calculator,
+      'g-product-return' => Scene.premises,
+      'g-stock-count' => Scene.inventory,
+      _ => Scene.hero,
+    };
+
 /// Which scene belongs to a family of deductions.
 Scene sceneForFamily(String id) => switch (id) {
       'vehicle' => Scene.vehicle,
