@@ -26,7 +26,7 @@ class AppStrings {
     'english': ['English', 'الإنجليزية'],
     'arabic': ['Arabic', 'العربية'],
     'search': ['Search', 'بحث'],
-    'searchHint': ['Search 72 deductions', 'ابحث في 72 خصماً'],
+    'searchHint': ['Search 82 deductions', 'ابحث في 82 خصماً'],
     'noResults': ['Nothing matches that search.', 'لا يوجد ما يطابق هذا البحث.'],
     'copy': ['Copy', 'نسخ'],
     'copied': ['Copied', 'تم النسخ'],
@@ -152,8 +152,8 @@ class AppStrings {
       'عائلتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens all 72 write-offs with their rules and proof, and removes ads.',
-      'يفتح Pro كل الخصومات الـ72 مع حدودها وإثباتاتها، ويزيل الإعلانات.',
+      'Pro opens all 82 write-offs with their rules and proof, and removes ads.',
+      'يفتح Pro كل الخصومات الـ82 مع حدودها وإثباتاتها، ويزيل الإعلانات.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -230,6 +230,13 @@ class AppStrings {
     'no': ['No', 'لا'],
     'proBadge': ['PRO', 'PRO'],
     'adsOff': ['No ads with Pro', 'بلا إعلانات مع Pro'],
+    'toolNotDeductible': ['Not deductible', 'غير القابل للخصم'],
+    'notDeductibleTitle': ['What you cannot claim', 'ما لا يمكن المطالبة به'],
+    'notDeductibleLead': [
+      'Ten claims that fail in an audit, why each one fails, and the honest alternative.',
+      'عشر مطالبات تسقط في التدقيق، ولماذا تسقط كل واحدة، والبديل الصادق.'
+    ],
+    'insteadLabel': ['Instead', 'البديل'],
   };
 
   static const List<String> locales = ['en', 'ar'];

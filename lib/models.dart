@@ -132,3 +132,21 @@ const List<MileageRate> mileageRates = [
   MileageRate('2024', 67.0),
   MileageRate('2023', 65.5),
 ];
+
+/// Something people try to claim that does not hold, and what to do instead.
+class NotDeductible {
+  const NotDeductible(this.id, this.titleEn, this.titleAr, this.whyEn,
+      this.whyAr, this.insteadEn, this.insteadAr);
+
+  final String id;
+  final String titleEn;
+  final String titleAr;
+  final String whyEn;
+  final String whyAr;
+  final String insteadEn;
+  final String insteadAr;
+
+  String title(bool isAr) => isAr ? titleAr : titleEn;
+  String why(bool isAr) => isAr ? whyAr : whyEn;
+  String instead(bool isAr) => isAr ? insteadAr : insteadEn;
+}

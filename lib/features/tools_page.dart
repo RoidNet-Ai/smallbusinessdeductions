@@ -5,6 +5,7 @@ import '../core/app_config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
+import 'not_deductible_page.dart';
 import '../tax_engine.dart';
 import '../widgets.dart';
 
@@ -20,6 +21,7 @@ class ToolsPage extends StatelessWidget {
       (0, s['toolMileage'], Icons.directions_car_outlined),
       (1, s['toolHomeOffice'], Icons.chair_outlined),
       (2, s['toolQuarterly'], Icons.event_repeat_outlined),
+      (3, s['toolNotDeductible'], Icons.block_outlined),
     ];
     return Scaffold(
       body: SafeArea(
@@ -61,7 +63,9 @@ class ToolsPage extends StatelessWidget {
                     trailing: const Icon(Icons.chevron_right, size: 20),
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) => CalculatorPage(kind: index, title: title),
+                        builder: (_) => index == 3
+                            ? const NotDeductiblePage()
+                            : CalculatorPage(kind: index, title: title),
                       ),
                     ),
                   ),

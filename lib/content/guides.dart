@@ -112,4 +112,50 @@ The log in this app is deliberately simple: date, family, amount, note. Export i
 
 والسجل في هذا التطبيق بسيط عن قصد: التاريخ والعائلة والمبلغ والملاحظة. صدّره CSV نهاية السنة وأرسله لمن يقدّم إقرارك.''',
   ),
+  Guide(
+    'g-audit-folder',
+    'The folder that answers a letter',
+    'الملف الذي يجيب عن أي خطاب',
+    'If the tax office asks about a year, the answer is a folder, not a memory.',
+    'إذا سألت مصلحة الضرائب عن سنة، فالجواب ملف لا ذاكرة.',
+    '''Build it as you go, not after the letter arrives. One folder per tax year, and inside it five things: the filed return, the income records (invoices, platform statements, bank deposits), the expense receipts sorted by family, the mileage or vehicle log, and the contracts with anyone you paid.
+
+Keep each item for as long as your country requires. In the United States that is generally three years after the return is filed, six if income was understated by more than 25 percent, seven for a bad debt or worthless security claim, and at least four years for employment tax records. Records for property run until the period expires for the year you dispose of it, because you need them to work out the gain.
+
+Two habits make the folder cheap. Photograph every receipt the day you get it, into a folder named by year, and reconcile the year once: every expense in the app should match a line on a statement. A file that matches its bank statements is the whole defence.
+
+If a letter does arrive, answer it in writing, on time, and only about what it asks. Do not send the whole folder because you are nervous; send what was requested and keep a copy of what you sent.''',
+    '''ابنِه أثناء العمل لا بعد وصول الخطاب. ملف لكل سنة ضريبية، وفيه خمسة أشياء: الإقرار المقدَّم، وسجلات الإيراد (الفواتير وكشوف المنصات والإيداعات البنكية)، وإيصالات المصروفات مرتبة بالعائلات، وسجل المسافات أو السيارة، والعقود مع كل من دفعت له.
+
+احفظ كل بند للمدة التي يطلبها بلدك. في الولايات المتحدة هي عادةً ثلاث سنوات بعد تقديم الإقرار، وست إذا قلّ الإيراد المعلن بأكثر من 25 بالمئة، وسبع لمطالبة دين معدوم أو ورقة مالية بلا قيمة، وأربع على الأقل لسجلات ضريبة التوظيف. أما سجلات الممتلكات فتبقى حتى تنتهي المدة الخاصة بسنة التصرف، لأنك تحتاجها لحساب الربح.
+
+وعادتان تجعلان الملف رخيصاً: صوّر كل إيصال يوم تحصل عليه في مجلد باسم السنة، وطابق السنة مرة واحدة: كل مصروف في التطبيق يجب أن يقابله بند في كشف. والملف الذي يطابق كشوفه البنكية هو الدفاع كله.
+
+وإن وصل خطاب فعلاً، أجب عنه كتابةً وفي الموعد، وعن المسؤول عنه فقط. لا ترسل الملف كله خوفاً؛ أرسل المطلوب واحفظ نسخة مما أرسلت.''',
+  ),
+  Guide(
+    'g-first-year',
+    'The first year, month by month',
+    'السنة الأولى شهراً بشهر',
+    'The order to do things in, so the first year does not end in a shoebox.',
+    'الترتيب الذي تفعل به الأشياء، حتى لا تنتهي سنتك الأولى بصندوق إيصالات.',
+    '''Month one: open a separate account for the business, and pay every business cost from it. Buy nothing for the business on a personal card after this point.
+
+Month two: choose how you will record expenses, and start the day you start. A spreadsheet with date, vendor, amount, family and what it was for is enough; the app you are holding is the same thing.
+
+Every month: file the receipts, match the statement, and set aside the tax you will owe. If you are in the United States and expect to owe 1,000 dollars or more for the year, the year is paid in four estimated payments rather than one, and being late on them carries a penalty even if you are due a refund. Check the current Form 1040-ES for this year's dates.
+
+Every quarter: read the totals, not the individual lines. If one family is far bigger than you expected, that is either a deduction you have forgotten to claim or a cost you should stop paying.
+
+Month twelve: before you file, do three things. Check that every deduction over the country's threshold has its receipt, check that the mileage log matches the trips you actually made, and check the total against the money that moved in the bank account. Then file, and start next year's folder the same day.''',
+    '''الشهر الأول: افتح حساباً منفصلاً للنشاط، وادفع منه كل تكلفة عمل. ولا تشترِ شيئاً للنشاط ببطاقة شخصية بعد هذه النقطة.
+
+الشهر الثاني: اختر طريقة تسجيل المصروفات وابدأ من يوم البدء. جدول فيه التاريخ والمورّد والمبلغ والعائلة والغرض يكفي، والتطبيق الذي بيدك هو الشيء نفسه.
+
+كل شهر: رتّب الإيصالات، وطابق الكشف، واعزل الضريبة التي ستُستحق. وإن كنت في الولايات المتحدة وتتوقع استحقاق 1000 دولار أو أكثر للسنة، فالسنة تُدفع بأربع دفعات مقدّرة لا دفعة واحدة، والتأخر فيها يوجب غرامة ولو كان لك استرداد. راجع نموذج 1040-ES الحالي لمواعيد هذه السنة.
+
+كل ربع: اقرأ الإجماليات لا البنود. وإن كانت عائلة أكبر بكثير مما توقعت، فهذا إما خصم نسيت المطالبة به أو تكلفة يجب أن تتوقف عن دفعها.
+
+الشهر الثاني عشر: قبل التقديم افعل ثلاثة أشياء. تحقق أن كل خصم يتجاوز حد بلدك له إيصال، وتأكد أن سجل المسافات يطابق الرحلات التي قمت بها فعلاً، وقارن الإجمالي بالمال الذي تحرك في الحساب. ثم قدّم، وابدأ ملف السنة الجديدة في اليوم نفسه.''',
+  ),
 ];
