@@ -21,6 +21,7 @@ import 'package:smallbusinessdeductions/features/log_page.dart';
 import 'package:smallbusinessdeductions/features/paywall_page.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
 import 'package:smallbusinessdeductions/main.dart';
+import 'package:smallbusinessdeductions/features/deduction_flow.dart';
 
 Future<void> _fonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
@@ -85,7 +86,7 @@ void main() {
     final store = await Store.open();
     final key = GlobalKey();
 
-    Future<void> shot(String name, Widget page) async {
+    Future<void> shot(String name, Widget page, {int taps = 0}) async {
       await tester.pumpWidget(
         DeductionsApp(
           store: store,
@@ -107,6 +108,12 @@ void main() {
       );
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 220));
+      }
+      for (var t = 0; t < taps; t++) {
+        await tester.tap(find.byType(FilledButton).last);
+        for (var i = 0; i < 4; i++) {
+          await tester.pump(const Duration(milliseconds: 220));
+        }
       }
       await _write(tester, key, lang, name);
     }
@@ -164,5 +171,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await _write(tester, key, lang, '10-search');
     await shot('08-pro', PaywallPage(store: store));
+    await shot('02-flow', SizedBox(width: 440, height: 956, child: DeductionFlow(deduction: deductions.first)));
+    await shot('03-flow-mistake',
+        SizedBox(width: 440, height: 956, child: DeductionFlow(deduction: deductions.first)),
+        taps: 3);
   });
 }

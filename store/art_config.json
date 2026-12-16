@@ -24,16 +24,16 @@
       }
     },
     {
-      "file": "02-deduction",
+      "file": "02-flow",
       "en": {
-        "headline": "What it covers, *what to keep*",
-        "subline": "The rule that limits it and the record that defends it.",
-        "keyword": "WHAT TO KEEP"
+        "headline": "Each deduction, *four steps*",
+        "subline": "What it covers, the rule that limits it, what to keep, the mistake.",
+        "keyword": "STEP 1 OF 4"
       },
       "ar": {
-        "headline": "ما يغطيه *وما تحفظه*",
-        "subline": "الحد الذي يقيّده والسجل الذي يدافع عنه.",
-        "keyword": "ما تحتفظ به"
+        "headline": "كل خصم *أربع خطوات*",
+        "subline": "ما يغطيه، والحد الذي يقيّده، وما تحفظه، والخطأ الشائع.",
+        "keyword": "الخطوة 1 من 4"
       }
     },
     {
@@ -128,16 +128,16 @@
       }
     },
     {
-      "file": "10-search",
+      "file": "03-flow-mistake",
       "en": {
-        "headline": "Search *all {deductions}*",
-        "subline": "Find the write-off by name, then read the rule and the proof.",
-        "keyword": "SEARCH"
+        "headline": "And the mistake to *avoid*",
+        "subline": "The one people make on each deduction, in one line.",
+        "keyword": "THE MISTAKE"
       },
       "ar": {
-        "headline": "ابحث في *{deductions}*",
-        "subline": "اعثر على الخصم بالاسم، ثم اقرأ الحد والإثبات.",
-        "keyword": "البحث"
+        "headline": "والخطأ الذي *تتجنبه*",
+        "subline": "الخطأ الذي يقع فيه الناس في كل خصم، في سطر واحد.",
+        "keyword": "الخطأ"
       }
     }
   ],

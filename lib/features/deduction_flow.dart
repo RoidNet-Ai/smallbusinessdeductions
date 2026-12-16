@@ -100,7 +100,7 @@ class _DeductionFlowState extends State<DeductionFlow> {
                         child: Text(s['back']),
                       ),
                     const Spacer(),
-                    FilledButton(
+                    Flexible(child: FilledButton(
                       onPressed: () {
                         if (last) {
                           Navigator.of(context).pop();
@@ -109,7 +109,7 @@ class _DeductionFlowState extends State<DeductionFlow> {
                         }
                       },
                       child: Text(last ? s['done'] : s['next']),
-                    ),
+                    )),
                   ],
                 ),
               ),
