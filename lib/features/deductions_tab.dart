@@ -93,6 +93,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                           return _FamilyCard(
                             group: group,
                             count: count,
+                            width: (MediaQuery.sizeOf(context).width - 42) / 2,
                             onTap: () => setState(() => _group = group.id),
                           );
                         },
@@ -267,11 +268,13 @@ class _FamilyCard extends StatelessWidget {
   const _FamilyCard({
     required this.group,
     required this.count,
+    required this.width,
     required this.onTap,
   });
 
   final Group group;
   final int count;
+  final double width;
   final VoidCallback onTap;
 
   @override
@@ -282,7 +285,7 @@ class _FamilyCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(18),
       child: Container(
-        width: 168,
+        width: width,
         decoration: BoxDecoration(
           color: AppConfig.card,
           borderRadius: BorderRadius.circular(18),
