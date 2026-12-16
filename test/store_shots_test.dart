@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smallbusinessdeductions/content/guides_extra.dart';
 import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
+import 'package:smallbusinessdeductions/core/billing.dart';
+import 'package:smallbusinessdeductions/core/iap_config.dart';
 import 'package:smallbusinessdeductions/core/store.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
 import 'package:smallbusinessdeductions/core/theme.dart';
@@ -29,9 +31,60 @@ Future<void> _loadFont(String family, List<String> paths) async {
   await loader.load();
 }
 
+/// A store frame is the shop window, so the paywall has to be shot in a state
+/// where a person can buy: a current offering with both plans and a price on
+/// each. The numbers stand in for the console's until the products exist.
+Map<String, Object?> _product(String id, String title, String priceString) => {
+      'identifier': id,
+      'description': title,
+      'title': title,
+      'price': double.parse(priceString.replaceAll(r'$', '')),
+      'priceString': priceString,
+      'currencyCode': 'USD',
+      'productCategory': id.endsWith('yearly') ? 'SUBSCRIPTION' : 'NON_SUBSCRIPTION',
+    };
+
+Map<String, Object?> _package(String identifier, String type, String id,
+        String title, String priceString) =>
+    {
+      'identifier': identifier,
+      'packageType': type,
+      'product': _product(id, title, priceString),
+      'presentedOfferingContext': {
+        'offeringIdentifier': 'default',
+        'placementIdentifier': null,
+        'targetingContext': null,
+      },
+    };
+
+final Map<String, Object?> _offering = {
+  'identifier': 'default',
+  'serverDescription': 'Default offering',
+  'metadata': <String, Object?>{},
+  'availablePackages': [
+    _package(r'$rc_annual', 'ANNUAL', IapConfig.yearly, 'Pro yearly', r'$19.99'),
+    _package(r'$rc_lifetime', 'LIFETIME', IapConfig.lifetime, 'Pro lifetime',
+        r'$49.99'),
+  ],
+};
+
+final Map<String, Object?> _offerings = {
+  'all': {'default': _offering},
+  'current': _offering,
+};
+
+void mockStoreOffering() {
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(const MethodChannel('purchases_flutter'),
+          (call) async => call.method == 'getOfferings' ? _offerings : null);
+  Billing.configured = true;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final run = Platform.environment['SHOTS'] == '1';
+
+  setUp(mockStoreOffering);
 
   setUpAll(() async {
     await _loadFont('MaterialIcons', [

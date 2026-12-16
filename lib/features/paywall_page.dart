@@ -55,7 +55,11 @@ class _PaywallPageState extends State<PaywallPage> {
     });
   }
 
-  String _price(Package package) => package.storeProduct.priceString;
+  // The price is a store string with a currency sign in it, so it is
+  // isolated: in Arabic the sign would otherwise jump to the wrong side
+  // of the number.
+  String _price(Package package) =>
+      '\u2066${package.storeProduct.priceString}\u2069';
 
   Future<void> _buy(Package package) async {
     final ok = await Billing.purchase(widget.store, package);
