@@ -8,16 +8,16 @@ const List<Guide> extraGuides = [
   Guide(
     'g-mileage-lock',
     'The mileage rate locks you in: choose it once and mean it',
-    'سعر المسافة يقيّدك: اختره مرة واحدة بوعي',
+    'سعر الميل يقيّدك: اختره مرة واحدة بوعي',
     'The first year you claim a car fixes every year you own it, and one of the two choices cannot be undone.',
     'أول سنة تطالب فيها بسيارة تحدد كل سنة تملكها فيها، وأحد الاختيارين لا رجعة فيه.',
     '''Two methods exist for a car used in the business, and they are not a preference you can change each spring. One pays a fixed rate per business mile. The other adds up what the car actually cost you: fuel, insurance, repairs, registration, and depreciation on the car.
 
-The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage page. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tires and registration are inside it, so a receipt for any of them cannot be claimed again.
+The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage page, which the tax office set in Announcement 2026-11. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tires and registration are inside it, so a receipt for any of them cannot be claimed again.
 
-The trap is the year you start. If you use the standard rate in the first year you use the car for business, you may switch to actual costs in a later year, and then back again. If you start with actual costs, you can never use the standard rate for that car: not next year, and not in any year you still own it.
+The decision is all in the first year. The rule in the tax office's own words: to use the standard rate for a car you own, you must choose it in the first year the car is available for use in your business, and then in later years you can choose the standard rate or actual expenses. That is IRS Topic 510, which restates Publication 463.
 
-IRS Publication 463 states the rule in two lines: choose the standard rate in the first year the car is available for use in your business, and later years can go either way. Start with actual expenses, and the rate is closed for that car.
+Use actual costs in that first year instead, and the standard rate is closed for that car: not next year, and not in any year you still own it.
 
 The same lock closes from the other side. Claim depreciation on the car, including a Section 179 election or bonus depreciation, and the standard rate is gone for good. The rate already carries depreciation inside it, so the tax office will not pay for the same car twice.
 
@@ -34,11 +34,11 @@ One more thing that decides it for many people. The standard rate is capped by n
 Keep the log from the first day either way. Date, destination, business reason, miles. Without it neither method survives a question, and the log is the only part of this that cannot be rebuilt later.''',
     '''طريقتان لسيارة تُستخدم في النشاط، وليستا تفضيلاً يتغير كل ربيع. الأولى تدفع سعراً ثابتاً لكل ميل تجاري. والثانية تجمع ما كلفتك السيارة فعلاً: الوقود والتأمين والإصلاحات والتسجيل والاستهلاك، ثم تقارن المجموع بسعر الميل.
 
-سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حسب صفحة المسافات المعتمدة لدى مصلحة الضرائب. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
+سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حسب صفحة المسافات المعتمدة لدى مصلحة الضرائب، وقد حددتهما المصلحة في الإعلان 2026-11. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
 
-الفخ في سنة البداية. إذا استخدمت السعر المعتمد في أول سنة تستخدم فيها السيارة للنشاط، جاز لك الانتقال إلى التكاليف الفعلية في سنة لاحقة ثم العودة. وإذا بدأت بالتكاليف الفعلية، فلا يمكنك استخدام السعر المعتمد لتلك السيارة أبداً، لا السنة التالية ولا بعدها.
+القرار كله في سنة البداية. والقاعدة بنص المصلحة: لاستخدام السعر المعتمد لسيارة تملكها يجب أن تختاره في أول سنة تكون فيها السيارة متاحة للاستخدام في نشاطك، ثم تختار في السنوات التالية السعر المعتمد أو التكاليف الفعلية. هذا نص الموضوع 510 لدى المصلحة الذي يعيد صياغة المنشور 463.
 
-ويصوغ منشور المصلحة القاعدة في سطرين: اختر السعر المعتمد في أول سنة تكون فيها السيارة متاحة للاستخدام في نشاطك، فتصبح السنوات التالية حرة بين الطريقتين. أما البدء بالتكاليف الفعلية فيُغلق السعر على تلك السيارة.
+وإذا اخترت التكاليف الفعلية في تلك السنة الأولى، أُغلق السعر المعتمد على تلك السيارة: لا السنة التالية، ولا أي سنة تملكها فيها.
 
 والقفل نفسه يُغلق من الجهة الأخرى. خصم استهلاك على السيارة، بما فيه اختيار المادة 179 أو الاستهلاك الإضافي، يُلغي السعر المعتمد نهائياً. فالسعر يحمل الاستهلاك داخله، ولا تدفع المصلحة مرتين عن سيارة واحدة.
 
