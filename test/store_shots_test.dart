@@ -58,6 +58,9 @@ void main() {
     if (!run) return;
     tester.view.physicalSize = const Size(1320, 2868);
     tester.view.devicePixelRatio = 3;
+    // The status bar and the home indicator a real phone has, so the frames
+    // clear the notch in both directions instead of sitting under it.
+    tester.view.padding = const FakeViewPadding(top: 156, bottom: 102);
     addTearDown(tester.view.reset);
     appLocale.value = lang;
     await tester.pumpWidget(MaterialApp(
@@ -134,6 +137,13 @@ void main() {
       await openStore();
       await frame(tester, lang, '09-home-office',
           CalculatorPage(kind: 1, title: s['toolHomeOffice']));
+    });
+    testWidgets('flow inventory $lang', (tester) async {
+      await openStore();
+      final cogs = allDeductions.firstWhere((d) => d.id == 'd-cogs');
+      await frame(tester, lang, '10-flow-inventory',
+          DeductionFlow(deduction: cogs),
+          taps: 4);
     });
     testWidgets('family $lang', (tester) async {
       final store = await openStore();

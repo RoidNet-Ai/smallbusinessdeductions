@@ -65,6 +65,20 @@ void main() {
     }
   });
 
+  test('every mistake key is a real write-off, and the wording matches', () {
+    final ids = {for (final d in allDeductions) d.id};
+    for (final key in deductionMistakes.keys) {
+      expect(ids.contains(key), isTrue, reason: key);
+    }
+    for (final entry in deductionMistakes.entries) {
+      expect(entry.value[0].startsWith('The mistake:'), isTrue, reason: entry.key);
+      expect(entry.value[0].contains('The fix:'), isTrue, reason: entry.key);
+      expect(entry.value[1].startsWith('الخطأ:'), isTrue, reason: entry.key);
+      expect(entry.value[1].contains('الصواب:'), isTrue, reason: entry.key);
+    }
+    expect(deductionMistakes.length, greaterThanOrEqualTo(60));
+  });
+
   test('every write-off has a mistake note, and the guides read well', () {
     for (final d in allDeductions) {
       final mistake = deductionMistakes[d.id];

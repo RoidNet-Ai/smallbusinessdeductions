@@ -99,7 +99,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                 SliverToBoxAdapter(child: SectionTitle(s['guideTitle'])),
                 SliverToBoxAdapter(
                   child: SizedBox(
-                    height: 152,
+                    height: 178,
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -295,39 +295,32 @@ class _ReadCard extends StatelessWidget {
       ),
       borderRadius: BorderRadius.circular(18),
       child: Container(
-        width: 232,
+        width: 236,
         decoration: BoxDecoration(
           color: AppConfig.card,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppConfig.hair),
         ),
         padding: const EdgeInsets.all(12),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: 64,
-              child: SceneArt(Scene.book, height: 64, radius: 12),
-            ),
-            const SizedBox(width: 10),
+            SceneArt(Scene.book, height: 56, radius: 12),
+            const SizedBox(height: 8),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    guide.title(isAr),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall?.copyWith(height: 1.25),
-                  ),
-                  const Spacer(),
-                  Text(
-                    s['readLabel'],
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: AppConfig.accent,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
+              child: Text(
+                guide.title(isAr),
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(height: 1.22),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              s['readLabel'],
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: AppConfig.accent,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],

@@ -14,12 +14,12 @@
       "file": "01-deductions",
       "en": {
         "headline": "Every write-off, *worked out*",
-        "subline": "{deductions} write-offs in {families} families, each with the cap, the numbers and the proof.",
+        "subline": "{deductions} write-offs in {families} categories, each with the cap, the numbers and the proof.",
         "keyword": "TAX DEDUCTIONS"
       },
       "ar": {
         "headline": "كل خصم *محسوب*",
-        "subline": "{deductions} خصماً في {families} عائلة، كل منها بحدّه وأرقامه وإثباته.",
+        "subline": "{deductions} خصماً في {families} فئة، كل منها بحدّه وأرقامه وإثباته.",
         "keyword": "الخصومات"
       }
     },
@@ -92,12 +92,12 @@
       "file": "07-log",
       "en": {
         "headline": "Log it the day you *spend it*",
-        "subline": "By family, with a CSV for your accountant.",
+        "subline": "By category, with a CSV for your accountant.",
         "keyword": "EXPENSE LOG"
       },
       "ar": {
         "headline": "سجّلها يوم *تنفقها*",
-        "subline": "حسب العائلة، مع ملف CSV لمحاسبك.",
+        "subline": "حسب الفئة، مع ملف CSV لمحاسبك.",
         "keyword": "سجل المصروفات"
       }
     },

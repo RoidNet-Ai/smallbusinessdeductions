@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smallbusinessdeductions/content/deduction_mistakes.dart';
-import 'package:smallbusinessdeductions/content/deductions.dart';
+import 'package:smallbusinessdeductions/content/library.dart';
 
 void main() {
   test('every mistake names a deduction that exists', () {
-    final ids = deductions.map((d) => d.id).toSet();
+    final ids = allDeductions.map((d) => d.id).toSet();
     expect(deductionMistakes.length, greaterThanOrEqualTo(12));
     for (final entry in deductionMistakes.entries) {
       expect(ids.contains(entry.key), isTrue, reason: entry.key);

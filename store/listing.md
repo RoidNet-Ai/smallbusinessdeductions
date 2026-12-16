@@ -27,7 +27,7 @@ Schedule C in the United States.
 
 WHAT IS INSIDE
 
-✅ 150 write-offs across 23 families, from mileage and the home office to
+✅ 150 write-offs across 23 categories, from mileage and the home office to
 depreciation, inventory, shipping and platform fees
 ✅ Every write-off in five short steps: what it covers, the cap, the worked
 numbers, what to keep, the mistake to avoid
@@ -88,9 +88,9 @@ tax,writeoffs,deduction,selfemployed,1099,schedulec,mileage,homeoffice,quarterly
 
 ما يوجد داخله
 
-✅ 150 خصماً في 23 عائلة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
+✅ 150 خصماً في 23 فئة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
 ✅ كل خصم في خمس خطوات قصيرة: ما يغطيه، والحد، والأرقام المحسوبة، وما تحفظه، والخطأ الذي تتجنبه
-✅ مثالان محلولان لكل عائلة بالأرقام
+✅ مثالان محلولان لكل فئة بالأرقام
 ✅ إقرار كامل بنداً ببند: من 94,800 إيراداً إلى ضريبة العمل الحر وخصم 20%
 ✅ ثلاث حاسبات: المسافات بأسعار 2026، والمكتب المنزلي المبسط، ومبلغ الجنّب الربع سنوي
 ✅ سجل مصروفات مع تصدير CSV لمحاسبك

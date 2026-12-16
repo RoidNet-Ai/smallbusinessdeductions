@@ -12,8 +12,8 @@ class AppStrings {
   static const Map<String, List<String>> table = {
     'appName': ['Small Business Tax Deductions', 'خصومات المشاريع الصغيرة'],
     'appTagline': [
-      'Every write-off, the rule that limits it, and the proof to keep.',
-      'كل خصم، والحد الذي يقيّده، والإثبات الذي تحفظه.',
+      'Every write-off, the cap that limits it, and the proof to keep.',
+      'كل خصم، والحدّ الذي يقيّده، والإثبات الذي تحفظه.',
     ],
     'homeTemplates': ['Deductions', 'الخصومات'],
     'homeClauses': ['Tools', 'الأدوات'],
@@ -117,8 +117,8 @@ class AppStrings {
     'deleteSaved': ['Delete this contract?', 'حذف هذا العقد؟'],
     'onboardingTitle1': ['Stop leaving money on the table', 'توقف عن ترك أموالك على الطاولة'],
     'onboardingBody1': [
-      'One hundred and thirty write-offs in twenty-three families: what each one covers, the number that caps it, the arithmetic worked out, and the proof that answers a question.',
-      'مئة وثلاثون خصماً في ثلاث وعشرين عائلة: ما يغطيه كل خصم، والرقم الذي يحدّه، والحساب محلولاً، والإثبات الذي يجيب عن السؤال.',
+      'One hundred and fifty write-offs in twenty-three categories: what each one covers, the number that caps it, the arithmetic worked out, and the proof that answers a question.',
+      'مئة وخمسون خصماً في ثلاث وعشرين فئة: ما يغطيه كل خصم، والرقم الذي يحدّه، والحساب محلولاً، والإثبات الذي يجيب عن السؤال.',
     ],
     'onboardingTitle2': ['The numbers, already worked out', 'الأرقام محسوبة لك'],
     'onboardingBody2': [
@@ -148,7 +148,7 @@ class AppStrings {
     'settingsWhatsapp': ['WhatsApp channel', 'قناة واتساب'],
     'paywallTitle': ['Everything unlocked', 'كل شيء مفتوح'],
     'paywallFree': [
-      'Two whole families of deductions, the guides and the log are free, forever.',
+      'Two whole categories of deductions, the guides and the log are free, forever.',
       'عائلتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
@@ -215,11 +215,11 @@ class AppStrings {
     'calcIncomeTax': ['Income tax', 'ضريبة الدخل'],
     'calcSetAside': ['Set aside', 'جنّب'],
     'calcAmount': ['Amount', 'المبلغ'],
-    'calcFamily': ['Family', 'العائلة'],
+    'calcFamily': ['Category', 'الفئة'],
     'calcNote': ['What was it for', 'ما الغرض منه'],
     'addExpense': ['Log an expense', 'سجّل مصروفاً'],
     'loggedTotal': ['Logged this year', 'المسجل هذه السنة'],
-    'byFamily': ['By family', 'حسب العائلة'],
+    'byFamily': ['By category', 'حسب الفئة'],
     'entries': ['entries', 'قيداً'],
     'logEmpty': [
       'Nothing logged yet. Every expense you log is one less thing to remember in April.',
@@ -245,13 +245,13 @@ class AppStrings {
     'flowNoMistake': ['Keep the receipt, the date and the business reason. That is what answers the question.',
       'احفظ الإيصال والتاريخ وسبب العمل. هذا ما يجيب عن السؤال.'],
     'flowStep': ['Step {n} of {total}', 'الخطوة {n} من {total}'],
-    'heroKicker': ['US small business · tax year 2026', 'نشاط صغير أمريكي · سنة 2026'],
-    'heroTitle': ['Every write-off, the rule, and the proof', 'كل خصم، وحدّه، وإثباته'],
+    'heroKicker': ['US small business · tax year 2026', 'منشأة صغيرة أمريكية · السنة الضريبية 2026'],
+    'heroTitle': ['Every write-off, the cap, and the proof', 'كل خصم، وحدّه، وإثباته'],
     'heroSub': [
       'What it covers, the number that caps it, one worked case, and what to keep.',
       'ما يغطيه، والرقم الذي يحدّه، ومثال محلول، وما تحفظه.',
     ],
-    'familiesTitle': ['Browse by family', 'تصفح حسب العائلة'],
+    'familiesTitle': ['Browse by category', 'تصفح حسب الفئة'],
     'allDeductions': ['All write-offs', 'كل الخصومات'],
     'stepsTitle': ['How to claim it', 'كيف تطالب به'],
     'numbersTitle': ['Worked out in numbers', 'محسوب بالأرقام'],
@@ -259,7 +259,7 @@ class AppStrings {
     'guideTitle': ['Longer reads', 'قراءات أطول'],
     'walkthrough': ['A whole return, line by line', 'إقرار كامل، بنداً ببند'],
     'readLabel': ['Read', 'اقرأ'],
-    'openFamily': ['Open the family', 'افتح العائلة'],
+    'openFamily': ['Open the category', 'افتح الفئة'],
     'searchHintN': ['Search {n} write-offs', 'ابحث في {n} خصماً'],
     'proGate': ['In Pro', 'ضمن Pro'],
     'onboardingKicker': ['Start here', 'ابدأ من هنا'],
@@ -279,9 +279,9 @@ class AppStrings {
   String writeOffs(int n) =>
       isAr ? arCount(n, 'خصوم', 'خصماً') : '$n write-offs';
 
-  /// "23 families" / «23 عائلة».
+  /// "23 categories" / «23 فئة».
   String families(int n) =>
-      isAr ? arCount(n, 'عائلات', 'عائلة') : '$n families';
+      isAr ? arCount(n, 'فئات', 'فئة') : '$n categories';
 
   String get appName => this['appName'];
   String get tagline => this['appTagline'];
