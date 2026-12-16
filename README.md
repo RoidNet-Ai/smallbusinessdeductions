@@ -7,12 +7,15 @@ Arabic. Nothing is published: this repo holds the build, the art and the copy.
 
 ## What is in it
 
-- 72 deductions in 16 families (vehicle, home office, equipment, software,
+- 82 deductions in 17 families (vehicle, home office, equipment, software,
   marketing, professional fees, travel, meals, education, insurance,
-  retirement, bank and finance, start-up, contractors). Each one: what it
-  covers, the rule that limits it, what to keep as proof.
-- 5 guides: how a deduction works, mileage methods, home office methods,
-  quarterly estimates, recordkeeping.
+  retirement, bank and finance, start-up, contractors, premises, payroll,
+  gifts). Each one: what it covers, the rule that limits it, what to keep as
+  proof, and two worked examples per family.
+- 7 guides: how a deduction works, mileage methods, home office methods,
+  quarterly estimates, recordkeeping, the audit folder, and the first year
+  month by month.
+- A not-deductible screen: 10 claims that fail, with the alternative.
 - 3 calculators: mileage at the published rate (2023 to 2026), the simplified
   home office (5 dollars a square foot, capped at 300), and a quarterly
   set-aside estimate (self-employment tax plus income tax at the user's rate).

@@ -14,12 +14,12 @@
       "file": "01-deductions",
       "en": {
         "headline": "Every write-off, *explained*",
-        "subline": "82 deductions in 17 families, with the rule, the proof and two worked examples.",
+        "subline": "{deductions} deductions in {families} families, with the rule, the proof and two worked examples.",
         "keyword": "DEDUCTIONS"
       },
       "ar": {
         "headline": "كل خصم *مشروح*",
-        "subline": "82 خصماً في 17 عائلة، مع الحد والإثبات ومثالين محلولين.",
+        "subline": "{deductions} خصماً في {families} عائلة، مع الحد والإثبات ومثالين محلولين.",
         "keyword": "الخصومات"
       }
     },
@@ -130,12 +130,12 @@
     {
       "file": "10-search",
       "en": {
-        "headline": "Search *all 82*",
+        "headline": "Search *all {deductions}*",
         "subline": "Find the write-off by name, then read the rule and the proof.",
         "keyword": "SEARCH"
       },
       "ar": {
-        "headline": "ابحث في *الـ82*",
+        "headline": "ابحث في *{deductions}*",
         "subline": "اعثر على الخصم بالاسم، ثم اقرأ الحد والإثبات.",
         "keyword": "البحث"
       }
@@ -144,11 +144,11 @@
   "header": {
     "en": {
       "title": "Small Business *Tax Deductions*",
-      "subline": "82 write-offs, the rules that limit them, and the tools to claim them."
+      "subline": "{deductions} write-offs, the rules that limit them, and the tools to claim them."
     },
     "ar": {
       "title": "خصومات *المشاريع الصغيرة*",
-      "subline": "82 خصماً وحدودها وأدوات المطالبة بها."
+      "subline": "{deductions} خصماً وحدودها وأدوات المطالبة بها."
     }
   },
   "search": {
@@ -164,11 +164,11 @@
   "feature": {
     "en": {
       "headline": "Every write-off, *explained*",
-      "subline": "64 deductions, rules and proof"
+      "subline": "{deductions} deductions, rules and proof"
     },
     "ar": {
       "headline": "كل خصم *مشروح*",
-      "subline": "64 خصماً بحدودها وإثباتها"
+      "subline": "{deductions} خصماً بحدودها وإثباتها"
     }
   }
 }

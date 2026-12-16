@@ -216,8 +216,38 @@ def phone(base, screen_path, left, top, width, bezel=16, radius=None):
     base.alpha_composite(body, (int(left), int(top)))
 
 
+
+
+# Counts come from the content files, never from typed copy.
+CONTENT_COUNTS = {}
+
+
+def _load_counts():
+    import re as _re
+    spec = {
+        "deductions": ("lib/content/deductions.dart", r"^  Deduction\("),
+        "families": ("lib/content/deductions.dart", r"^  Group\("),
+        "guides": ("lib/content/guides.dart", r"^  Guide\("),
+        "cannot": ("lib/content/not_deductible.dart", r"^  NotDeductible\("),
+    }
+    for key, (path, pattern) in spec.items():
+        full = os.path.join(ROOT, path)
+        if os.path.exists(full):
+            with open(full, encoding="utf-8") as handle:
+                CONTENT_COUNTS[key] = len(_re.findall(pattern, handle.read(), _re.M))
+
+
+def fill(text):
+    out = text
+    for key, value in CONTENT_COUNTS.items():
+        out = out.replace("{" + key + "}", str(value))
+    return out
+
+
 def compose(size, cfg, screen_path, lang, headline, subline, title=None,
             keyword=None):
+    headline = fill(headline)
+    subline = fill(subline)
     is_ar = lang == "ar"
     brand = cfg["brand"]
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
@@ -308,6 +338,7 @@ def compose_feature(size, cfg, lang, headline, subline):
 
 
 def main():
+    _load_counts()
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default=None, help="en or ar")
     args = parser.parse_args()
