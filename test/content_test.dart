@@ -110,6 +110,24 @@ void main() {
     expect(found, isEmpty, reason: found.join(', '));
   });
 
+  test('every guide has two pictures, both its own', () {
+    final hero = <String, String>{};
+    final accent = <String, String>{};
+    for (final g in [...guides, ...moreGuides, ...extraGuides]) {
+      final h = sceneForGuide(g.id);
+      final a = sceneAccentForGuide(g.id);
+      expect(h, isNot(Scene.hero), reason: '${g.id} has no scene');
+      expect(a, isNot(Scene.hero), reason: '${g.id} has no second scene');
+      expect(a, isNot(h), reason: '${g.id} repeats its own hero picture');
+      expect(hero.containsKey(h.toString()), isFalse,
+          reason: '${g.id} shares a hero with ${hero[h.toString()]}');
+      expect(accent.containsKey(a.toString()), isFalse,
+          reason: '${g.id} shares a second picture with ${accent[a.toString()]}');
+      hero[h.toString()] = g.id;
+      accent[a.toString()] = g.id;
+    }
+  });
+
   test('every guide has its own art, and no two share a scene', () {
     final scenes = <String, String>{};
     for (final g in [...guides, ...moreGuides, ...extraGuides]) {

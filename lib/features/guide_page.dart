@@ -44,14 +44,26 @@ class GuidePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          for (final p in paragraphs)
+          for (var i = 0; i < paragraphs.length; i++) ...[
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: Text(
-                p,
+                paragraphs[i],
                 style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
               ),
             ),
+            // A second picture partway down, so the page is not one wall of
+            // text under one illustration.
+            if (i == 3 && paragraphs.length > 5)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: SceneArt(
+                  sceneAccentForGuide(guide.id),
+                  height: 132,
+                  radius: 18,
+                ),
+              ),
+          ],
           const SizedBox(height: 6),
           NoteBox(s.disclaimerText),
         ],

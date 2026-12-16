@@ -64,6 +64,42 @@ Scene sceneForGuide(String id) => switch (id) {
       _ => Scene.hero,
     };
 
+/// The second picture inside a longer read, partway down the page, so a guide
+/// is not one wall of text under one illustration.
+Scene sceneAccentForGuide(String id) => switch (id) {
+      // the paragraph on finding out during an audit
+      'g-how-it-works' => Scene.mistake,
+      // the paragraph that says an app on the phone is enough
+      'g-mileage' => Scene.phone,
+      // the paragraph on depreciation closing the rate
+      'g-mileage-lock' => Scene.limit,
+      // the paragraph on the square-foot calculation
+      'g-home-office' => Scene.calculator,
+      // the paragraph on moving a share aside each time a client pays
+      'g-quarterly' => Scene.banking,
+      // the paragraph on separate accounts and one place for everything
+      'g-records' => Scene.settings,
+      // the paragraph on what goes in the folder
+      'g-audit-folder' => Scene.keep,
+      // the paragraph on keeping the originals
+      'g-records-letter' => Scene.book,
+      // the paragraph on reading the quarterly totals
+      'g-first-year' => Scene.log,
+      // the paragraph on the tax lines at the end
+      'g-full-return' => Scene.taxes,
+      // the paragraph on income tax on the profit
+      'g-se-qbi' => Scene.professional,
+      // the paragraph on working the families never claimed
+      'g-season' => Scene.covers,
+      // the paragraph on market fees and the November ads
+      'g-product-return' => Scene.marketing,
+      // the paragraph on valuing what is on the shelf
+      'g-stock-count' => Scene.premises,
+      // the paragraph on holding back tax from each wage
+      'g-first-employee' => Scene.contractors,
+      _ => Scene.hero,
+    };
+
 /// Which scene belongs to a family of deductions.
 Scene sceneForFamily(String id) => switch (id) {
       'vehicle' => Scene.vehicle,
