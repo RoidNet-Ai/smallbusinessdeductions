@@ -237,6 +237,7 @@ class AppStrings {
       'عشر مطالبات تسقط في التدقيق، ولماذا تسقط كل واحدة، والبديل الصادق.'
     ],
     'insteadLabel': ['Instead', 'البديل'],
+    'workedExample2': ['A second case', 'حالة ثانية'],
   };
 
   static const List<String> locales = ['en', 'ar'];

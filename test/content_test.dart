@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smallbusinessdeductions/content/deductions.dart';
+import 'package:smallbusinessdeductions/content/family_examples_2.dart';
 import 'package:smallbusinessdeductions/content/guides.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
@@ -135,6 +136,32 @@ void main() {
     for (final n in notDeductible) {
       check(n.id, n.whyAr);
       check(n.id, n.insteadAr);
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
+  test('every family carries a second worked example', () {
+    for (final g in deductionGroups) {
+      final pair = familyExample2[g.id];
+      expect(pair, isNotNull, reason: 'missing second example: ${g.id}');
+      expect(pair!.length, 2, reason: g.id);
+      expect(pair[0].trim().length, greaterThan(120), reason: g.id);
+      expect(pair[1].trim().length, greaterThan(90), reason: g.id);
+    }
+    expect(familyExample2.length, deductionGroups.length);
+  });
+
+  test('the second examples are Arabic in Arabic', () {
+    final latin = RegExp(r'[A-Za-z]{2,}');
+    final arabic = RegExp(r'[\u0600-\u06FF]');
+    final offenders = <String>[];
+    for (final entry in familyExample2.entries) {
+      final text = entry.value[1];
+      expect(arabic.hasMatch(text), isTrue, reason: entry.key);
+      final probe = text.replaceAll('SEP', '').replaceAll('IRA', '');
+      if (latin.hasMatch(probe) || _arabicDigits.hasMatch(probe)) {
+        offenders.add('${entry.key}: $text');
+      }
     }
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });

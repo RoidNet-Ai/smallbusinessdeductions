@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../content/deductions.dart';
+import '../content/family_examples_2.dart';
 import '../content/guides.dart';
 import '../models.dart';
 import '../core/app_config.dart';
@@ -12,9 +13,10 @@ import 'deduction_page.dart';
 import 'guide_page.dart';
 
 class DeductionsTab extends StatefulWidget {
-  const DeductionsTab({super.key, required this.store});
+  const DeductionsTab({super.key, required this.store, this.initialGroup});
 
   final Store store;
+  final String? initialGroup;
 
   @override
   State<DeductionsTab> createState() => _DeductionsTabState();
@@ -22,7 +24,7 @@ class DeductionsTab extends StatefulWidget {
 
 class _DeductionsTabState extends State<DeductionsTab> {
   String _query = '';
-  String _group = 'all';
+  late String _group = widget.initialGroup ?? 'all';
 
   @override
   Widget build(BuildContext context) {
@@ -241,6 +243,25 @@ class _FamilyExample extends StatelessWidget {
               height: 1.55,
             ),
           ),
+          if ((familyExample2[group.id] ?? const []).length == 2) ...[
+            const SizedBox(height: 12),
+            Text(
+              s['workedExample2'],
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: AppConfig.accent,
+                letterSpacing: 1.2,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              familyExample2[group.id]![isAr ? 1 : 0],
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: Colors.white,
+                height: 1.55,
+              ),
+            ),
+          ],
         ],
       ),
     );

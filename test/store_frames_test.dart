@@ -112,6 +112,7 @@ void main() {
     }
 
     await shot('01-deductions', DeductionsTab(store: store));
+    await shot('family', DeductionsTab(store: store, initialGroup: 'gifts'));
     await shot(
       '02-deduction',
       DeductionPage(
