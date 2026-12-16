@@ -34,6 +34,7 @@ enum Scene {
   debts,
   covers,
   limit,
+  locked,
   keep,
   mistake,
   book,
@@ -72,7 +73,7 @@ Scene sceneAccentForGuide(String id) => switch (id) {
       // the paragraph that says an app on the phone is enough
       'g-mileage' => Scene.phone,
       // the paragraph on depreciation closing the rate
-      'g-mileage-lock' => Scene.limit,
+      'g-mileage-lock' => Scene.locked,
       // the paragraph on the square-foot calculation
       'g-home-office' => Scene.calculator,
       // the paragraph on moving a share aside each time a client pays
@@ -218,6 +219,8 @@ class _ScenePainter extends CustomPainter {
         _covers(p);
       case Scene.limit:
         _limit(p);
+      case Scene.locked:
+        _locked(p);
       case Scene.keep:
         _keep(p);
       case Scene.mistake:
@@ -591,15 +594,23 @@ class _ScenePainter extends CustomPainter {
   }
 
   void _phone(_Pen p) {
+    // A log on the screen, not a route: four ruled lines, two of them ticked.
     p.rr(0.34, 0.12, 0.32, 0.6, p.pine, r: 0.04);
     p.rr(0.37, 0.17, 0.26, 0.48, p.mint, r: 0.02);
     p.bar(0.44, 0.1, 0.12, 0.02, p.pineMid);
     p.circle(0.5, 0.68, 0.016, p.chalk);
-    for (var i = 0; i < 3; i++) {
-      p.arc(0.5, 0.32, 0.1 + i * 0.07, p.accent, 0.016, -2.4, 1.6);
+    for (var i = 0; i < 4; i++) {
+      final y = 0.25 + i * 0.1;
+      p.bar(0.43, y, 0.14, 0.012, p.pineMid);
+      if (i < 2) {
+        // a tick against the first two lines
+        p.path((path) {
+          path.moveTo(0.4, y + 0.005);
+          path.lineTo(0.415, y + 0.025);
+          path.lineTo(0.44, y - 0.02);
+        }, null, stroke: p.accent, width: 0.014);
+      }
     }
-    p.bar(0.72, 0.6, 0.12, 0.03, p.brass);
-    p.circle(0.78, 0.55, 0.03, p.brass);
   }
 
   void _banking(_Pen p) {
@@ -678,6 +689,19 @@ class _ScenePainter extends CustomPainter {
     p.bar(0.62, 0.3, 0.03, 0.44, p.accent);
     p.circle(0.635, 0.26, 0.055, p.accent);
     p.bar(0.3, 0.68, 0.3, 0.014, p.hair);
+  }
+
+  void _locked(_Pen p) {
+    // A padlock: the rule that shuts the door, not a rate on a dial.
+    p.path((path) {
+      path.moveTo(0.36, 0.42);
+      path.lineTo(0.36, 0.3);
+      path.cubicTo(0.36, 0.16, 0.64, 0.16, 0.64, 0.3);
+      path.lineTo(0.64, 0.42);
+    }, null, stroke: p.pineMid, width: 0.05);
+    p.rr(0.28, 0.42, 0.44, 0.38, p.pine, r: 0.04);
+    p.circle(0.5, 0.58, 0.045, p.chalk);
+    p.bar(0.488, 0.6, 0.024, 0.09, p.chalk);
   }
 
   void _keep(_Pen p) {
