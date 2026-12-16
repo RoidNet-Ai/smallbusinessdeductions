@@ -13,7 +13,7 @@ SimplyWise) word their listings, without copying their claims.
 | Name (30) | Small Business Tax Deductions | خصومات المشاريع الصغيرة |
 | iOS subtitle (30) | Write-offs, caps and proof | الخصم وحدّه وإثباته |
 | Package | com.roidnet.smallbusinessdeductions | |
-| Short (80) | 150 write-offs, each with the cap, the math and the proof to keep. | 150 خصماً، كل منها بحدّه وحسابه وإثباته. |
+| Short (80) | 150 write-offs, each with its limit, the math and the proof to keep. | 150 خصماً، كل منها بحدّه إن وُجد وحسابه وإثباته. |
 | Category | Finance / Business | |
 | Price | Free with Pro subscription | |
 
@@ -63,7 +63,7 @@ accountant before you file. Figures are US federal rules for the 2026 tax year.
 
 ## App Store description (conversion)
 
-150 write-offs, each with the cap that limits it, the arithmetic worked out in
+150 write-offs, each with the limit that applies to it, the arithmetic worked out in
 dollars, and the proof to keep.
 
 - Five steps per write-off, one idea a screen

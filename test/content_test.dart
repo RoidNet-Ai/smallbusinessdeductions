@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smallbusinessdeductions/content/caps.dart';
 import 'package:smallbusinessdeductions/content/deduction_mistakes.dart';
@@ -7,6 +8,7 @@ import 'package:smallbusinessdeductions/content/guides.dart';
 import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
+import 'package:smallbusinessdeductions/core/strings.dart';
 
 /// Arabic-Indic and extended Arabic-Indic digits: the user's rule is Latin
 /// digits in every language, so none of these may appear anywhere.
@@ -63,6 +65,18 @@ void main() {
       expect(steps!.en.length, 4, reason: group.id);
       expect(steps.ar.length, 4, reason: group.id);
     }
+  });
+
+  test('counted nouns agree, and no bare adversary plural survives', () {
+    final ar = AppStrings('ar');
+    expect(ar.writeOffs(2), 'خصمان');
+    expect(ar.writeOffs(5), '5 خصومات');
+    expect(ar.writeOffs(8), '8 خصومات');
+    expect(ar.writeOffs(150), '150 خصماً');
+    expect(ar.families(23), '23 فئة');
+    expect(ar.families(2), 'فئتان');
+    final source = File('lib/core/strings.dart').readAsStringSync();
+    expect(source.contains('خصوم\''), isFalse, reason: 'bare خصوم plural');
   });
 
   test('every id is unique across every content file', () {

@@ -14,12 +14,12 @@
       "file": "01-deductions",
       "en": {
         "headline": "Every write-off, *worked out*",
-        "subline": "{deductions} write-offs in {families} categories, each with the cap, the numbers and the proof.",
+        "subline": "{deductions} write-offs in {families} categories, each with its limit, the numbers and the proof.",
         "keyword": "TAX DEDUCTIONS"
       },
       "ar": {
         "headline": "كل خصم *محسوب*",
-        "subline": "{deductions} خصماً في {families} فئة، كل منها بحدّه وأرقامه وإثباته.",
+        "subline": "{deductions} خصماً في {families} فئة، كل منها بحدّه إن وُجد وأرقامه وإثباته.",
         "keyword": "الخصومات"
       }
     },
@@ -27,12 +27,12 @@
       "file": "02-flow",
       "en": {
         "headline": "One write-off, *five steps*",
-        "subline": "What it covers, the cap, the numbers, what to keep, the mistake.",
+        "subline": "What it covers, the cap where there is one, the numbers, what to keep, the mistake.",
         "keyword": "STEP 1 OF 5"
       },
       "ar": {
         "headline": "خصم واحد في *خمس خطوات*",
-        "subline": "ما يغطيه، والحد، والأرقام، وما تحفظه، والخطأ.",
+        "subline": "ما يغطيه، وحدّه إن وُجد، والأرقام، وما تحفظه، والخطأ.",
         "keyword": "الخطوة 1 من 5"
       }
     },

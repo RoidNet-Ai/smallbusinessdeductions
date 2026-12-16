@@ -149,7 +149,7 @@ class AppStrings {
     'paywallTitle': ['Everything unlocked', 'كل شيء مفتوح'],
     'paywallFree': [
       'Two whole categories of deductions, the guides and the log are free, forever.',
-      'عائلتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
+      'فئتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
       'Pro opens all 150 write-offs with their caps, worked numbers and proof, and removes ads.',
@@ -248,14 +248,14 @@ class AppStrings {
     'heroKicker': ['US small business · tax year 2026', 'منشأة صغيرة أمريكية · السنة الضريبية 2026'],
     'heroTitle': ['Every write-off, the cap, and the proof', 'كل خصم، وحدّه، وإثباته'],
     'heroSub': [
-      'What it covers, the number that caps it, one worked case, and what to keep.',
-      'ما يغطيه، والرقم الذي يحدّه، ومثال محلول، وما تحفظه.',
+      'What it covers, the cap where there is one, one worked case, and what to keep.',
+      'ما يغطيه، وحدّه إن وُجد، ومثال محلول، وما تحفظه.',
     ],
     'familiesTitle': ['Browse by category', 'تصفح حسب الفئة'],
     'allDeductions': ['All write-offs', 'كل الخصومات'],
     'stepsTitle': ['How to claim it', 'كيف تطالب به'],
     'numbersTitle': ['Worked out in numbers', 'محسوب بالأرقام'],
-    'capTitle': ['The number that caps it', 'الرقم الذي يحدّه'],
+    'capTitle': ['The cap, where there is one', 'الحدّ، إن وُجد'],
     'guideTitle': ['Longer reads', 'قراءات أطول'],
     'walkthrough': ['A whole return, line by line', 'إقرار كامل، بنداً ببند'],
     'readLabel': ['Read', 'اقرأ'],
@@ -275,13 +275,14 @@ class AppStrings {
     return isAr ? row[1] : row[0];
   }
 
-  /// "5 write-offs" in English, «5 خصوم» in Arabic, with the agreement right.
+  /// "5 write-offs" in English, «5 خصومات» in Arabic, with the agreement
+  /// right: خصومات for three to ten, خصماً for eleven and above, خصمان for two.
   String writeOffs(int n) =>
-      isAr ? arCount(n, 'خصوم', 'خصماً') : '$n write-offs';
+      isAr ? arCount(n, 'خصومات', 'خصماً', 'خصمان') : '$n write-offs';
 
   /// "23 categories" / «23 فئة».
   String families(int n) =>
-      isAr ? arCount(n, 'فئات', 'فئة') : '$n categories';
+      isAr ? arCount(n, 'فئات', 'فئة', 'فئتان') : '$n categories';
 
   String get appName => this['appName'];
   String get tagline => this['appTagline'];
@@ -296,7 +297,9 @@ AppStrings get s => AppStrings(appLocale.value);
 
 /// Arabic counts: three to ten take the plural, eleven and above take the
 /// singular accusative, and the number stays in Latin digits.
-String arCount(int n, String plural, String singular) {
+String arCount(int n, String plural, String singular, [String? dual]) {
+  if (n == 1) return singular == 'خصماً' ? 'خصم واحد' : 'فئة واحدة';
+  if (n == 2) return dual ?? '$n $singular';
   final rest = n % 100;
   if (rest >= 3 && rest <= 10) return '$n $plural';
   return '$n $singular';
