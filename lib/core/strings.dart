@@ -152,8 +152,8 @@ class AppStrings {
       'عائلتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens all 130 write-offs with their caps, worked numbers and proof, and removes ads.',
-      'يفتح Pro كل الخصومات الـ130 مع حدودها وأرقامها وإثباتاتها، ويزيل الإعلانات.',
+      'Pro opens all 150 write-offs with their caps, worked numbers and proof, and removes ads.',
+      'يفتح Pro كل الخصومات الـ150 مع حدودها وأرقامها وإثباتاتها، ويزيل الإعلانات.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -199,8 +199,8 @@ class AppStrings {
     ],
     'ratesTitle': ['Mileage rates', 'أسعار المسافات'],
     'ratesNote': [
-      'US IRS standard business rates, published in Notice 2025-5 and the 2026 releases. Other countries publish their own figure; enter yours where the tool allows it.',
-      'أسعار مصلحة الضرائب الأمريكية للميل التجاري، من الإصدار 2025-5 وإصدارات 2026. ولكل بلد رقمه؛ أدخل رقمك حيث تسمح الأداة.',
+      'US IRS standard business rates. The IRS raised the business rate from 72.5 to 76 cents on 1 July 2026, so one year carries two rates: use the rate for the month you drove. Other countries publish their own figure; enter yours where the tool allows it.',
+      'أسعار مصلحة الضرائب الأمريكية للميل التجاري. رفعت المصلحة السعر من 72.5 إلى 76 سنتاً في 1 يوليو 2026، فتحمل السنة سعرين: استخدم سعر الشهر الذي قدت فيه. ولكل بلد رقمه؛ أدخل رقمك حيث تسمح الأداة.',
     ],
     'calcMiles': ['Business miles', 'الأميال التجارية'],
     'calcDeduction': ['Deduction', 'الخصم'],

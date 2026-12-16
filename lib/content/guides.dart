@@ -34,14 +34,14 @@ If you are unsure about a large item, the cheap move is to ask an accountant bef
 
 Actual costs are the other path: add up fuel, insurance, repairs, tyres and the business share of the loan interest, then claim the business percentage. This usually wins when the car is expensive to run or mostly used for work.
 
-The rate changes. In the United States the business rate was 65.5 cents a mile in 2023, 67 in 2024, 70 in 2025, 72.5 for the first half of 2026 and 76 from July 2026. Other countries publish their own figure, and some use a per-kilometre rate instead.
+The rate changes. In the United States the business rate was 65.5 cents a mile in 2023, 67 in 2024, 70 in 2025, 72.5 for the first half of 2026 and 76 from July 2026. The mid-year rise is the IRS's own decision, not a choice you make: the business rate went up on 1 July 2026, so a single year carries two rates and you use the one in force for the month you drove. Other countries publish their own figure, and some use a per-kilometre rate instead.
 
 Whichever you use, the log is what makes it real: date, destination, purpose, distance. Written when you drive, not reconstructed at the end of the year. An app on the phone is enough, as long as it records the purpose and not only the route.''',
     '''السعر المعتمد هو الطريق الأسهل: اضرب الأميال التجارية في الرقم المنشور لتلك السنة وطالب به. ويغطي الوقود والتآكل والتأمين والإصلاحات في رقم واحد، فلا تحتاج كل إيصال. أما المواقف والرسوم فتُطالب بها إضافة.
 
 التكاليف الفعلية هي الطريق الآخر: اجمع الوقود والتأمين والإصلاحات والإطارات وحصة النشاط من فوائد القرض، ثم طالب بنسبة الاستخدام التجاري. وهذا يفوز عادةً حين تكون السيارة مكلفة التشغيل أو معظم استخدامها للعمل.
 
-والسعر يتغير. في الولايات المتحدة كان 65.5 سنتاً للميل في 2023، و67 في 2024، و70 في 2025، و72.5 للنصف الأول من 2026، و76 من يوليو 2026. ولكل بلد رقمه، وبعضها يستخدم سعراً للكيلومتر.
+والسعر يتغير. في الولايات المتحدة كان 65.5 سنتاً للميل في 2023، و67 في 2024، و70 في 2025، و72.5 للنصف الأول من 2026، و76 من يوليو 2026. والرفع في منتصف السنة قرار مصلحة الضرائب لا خيار لك: ارتفع السعر في 1 يوليو 2026، فتحمل السنة الواحدة سعرين، وتستخدم السعر الساري في الشهر الذي قدت فيه. ولكل بلد رقمه، وبعضها يستخدم سعراً للكيلومتر.
 
 وأياً كانت الطريقة، السجل هو ما يجعلها حقيقية: التاريخ والجهة والغرض والمسافة، يُكتب وقت القيادة لا في نهاية السنة. وتطبيق على الهاتف يكفي، بشرط أن يسجل الغرض لا المسار فقط.''',
   ),

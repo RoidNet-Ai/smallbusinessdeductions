@@ -13,7 +13,7 @@ SimplyWise) word their listings, without copying their claims.
 | Name (30) | Small Business Tax Deductions | خصومات المشاريع الصغيرة |
 | iOS subtitle (30) | Write-offs, caps and proof | الخصم وحدّه وإثباته |
 | Package | com.roidnet.smallbusinessdeductions | |
-| Short (80) | 130 write-offs, each with the cap, the math and the proof to keep. | 130 خصماً، كل منها بحدّه وحسابه وإثباته. |
+| Short (80) | 150 write-offs, each with the cap, the math and the proof to keep. | 150 خصماً، كل منها بحدّه وحسابه وإثباته. |
 | Category | Finance / Business | |
 | Price | Free with Pro subscription | |
 
@@ -27,7 +27,7 @@ Schedule C in the United States.
 
 WHAT IS INSIDE
 
-✅ 130 write-offs across 23 families, from mileage and the home office to
+✅ 150 write-offs across 23 families, from mileage and the home office to
 depreciation, inventory, shipping and platform fees
 ✅ Every write-off in five short steps: what it covers, the cap, the worked
 numbers, what to keep, the mistake to avoid
@@ -63,7 +63,7 @@ accountant before you file. Figures are US federal rules for the 2026 tax year.
 
 ## App Store description (conversion)
 
-130 write-offs, each with the cap that limits it, the arithmetic worked out in
+150 write-offs, each with the cap that limits it, the arithmetic worked out in
 dollars, and the proof to keep.
 
 - Five steps per write-off, one idea a screen
@@ -88,7 +88,7 @@ tax,writeoffs,deduction,selfemployed,1099,schedulec,mileage,homeoffice,quarterly
 
 ما يوجد داخله
 
-✅ 130 خصماً في 23 عائلة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
+✅ 150 خصماً في 23 عائلة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
 ✅ كل خصم في خمس خطوات قصيرة: ما يغطيه، والحد، والأرقام المحسوبة، وما تحفظه، والخطأ الذي تتجنبه
 ✅ مثالان محلولان لكل عائلة بالأرقام
 ✅ إقرار كامل بنداً ببند: من 94,800 إيراداً إلى ضريبة العمل الحر وخصم 20%

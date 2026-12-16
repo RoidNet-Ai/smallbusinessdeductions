@@ -14,7 +14,7 @@ final _arabicDigits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
 
 void main() {
   test('the library is deep enough for a whole return', () {
-    expect(allDeductions.length, greaterThanOrEqualTo(130));
+    expect(allDeductions.length, greaterThanOrEqualTo(150));
     expect(allGroups.length, greaterThanOrEqualTo(23));
   });
 
