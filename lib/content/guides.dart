@@ -32,7 +32,7 @@ If you are unsure about a large item, the cheap move is to ask an accountant bef
     'طريقتان، ولا يمكنك استخدامهما معاً لنفس الميل.',
     '''The standard rate is the simple path: multiply business miles by the published figure for the year and claim that. It covers fuel, wear, insurance and repairs in one number, so you do not need every receipt. Parking and tolls are claimed on top.
 
-Actual costs are the other path: add up fuel, insurance, repairs, tyres and the business share of the loan interest, then claim the business percentage. This usually wins when the car is expensive to run or mostly used for work.
+Actual costs are the other path: add up fuel, insurance, repairs, tires and the business share of the loan interest, then claim the business percentage. This usually wins when the car is expensive to run or mostly used for work.
 
 The rate changes. In the United States the business rate was 65.5 cents a mile in 2023, 67 in 2024, 70 in 2025, 72.5 for the first half of 2026 and 76 from July 2026. The mid-year rise is the IRS's own decision, not a choice you make: the business rate went up on 1 July 2026, so a single year carries two rates and you use the one in force for the month you drove. Other countries publish their own figure, and some use a per-kilometre rate instead.
 
@@ -122,7 +122,7 @@ The log in this app is deliberately simple: date, family, amount, note. Export i
 
 Keep each item for as long as your country requires. In the United States that is generally three years after the return is filed, six if income was understated by more than 25 percent, seven for a bad debt or worthless security claim, and at least four years for employment tax records. Records for property run until the period expires for the year you dispose of it, because you need them to work out the gain.
 
-Two habits make the folder cheap. Photograph every receipt the day you get it, into a folder named by year, and reconcile the year once: every expense in the app should match a line on a statement. A file that matches its bank statements is the whole defence.
+Two habits make the folder cheap. Photograph every receipt the day you get it, into a folder named by year, and reconcile the year once: every expense in the app should match a line on a statement. A file that matches its bank statements is the whole defense.
 
 If a letter does arrive, answer it in writing, on time, and only about what it asks. Do not send the whole folder because you are nervous; send what was requested and keep a copy of what you sent.''',
     '''ابنِه أثناء العمل لا بعد وصول الخطاب. ملف لكل سنة ضريبية، وفيه خمسة أشياء: الإقرار المقدَّم، وسجلات الإيراد (الفواتير وكشوف المنصات والإيداعات البنكية)، وإيصالات المصروفات مرتبة بالعائلات، وسجل المسافات أو السيارة، والعقود مع كل من دفعت له.

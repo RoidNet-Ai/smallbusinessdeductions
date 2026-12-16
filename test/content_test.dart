@@ -81,6 +81,34 @@ void main() {
     expect(source.contains('خصوم\''), isFalse, reason: 'bare خصوم plural');
   });
 
+  test('US English spelling across every content file', () {
+    const banned = [
+      'tyre', 'kerb', 'licence', 'cheque', 'colour', 'centre', 'defence',
+      'whilst', 'favour', 'labour', 'neighbour', 'honour', 'behaviour',
+      'organis', 'recognis', 'realis', 'apologis', 'prioritis', 'customis',
+      'maximis', 'utilis', 'summaris', 'criticis', 'authoris', 'capitalis',
+      'standardis', 'specialis', 'subsidis', 'optimis', 'categoris',
+      'memoris', 'itemis', 'finalis', 'normalis', 'analyse', 'practise',
+    ];
+    final files = [
+      ...Directory('lib/content')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart')),
+      File('lib/core/strings.dart'),
+      File('store/listing.md'),
+    ];
+    final found = <String>[];
+    for (final f in files) {
+      final text = f.readAsStringSync().toLowerCase();
+      for (final word in banned) {
+        final hit = RegExp('\\b$word').firstMatch(text);
+        if (hit != null) found.add('${f.path}: $word');
+      }
+    }
+    expect(found, isEmpty, reason: found.join(', '));
+  });
+
   test('every guide has its own art, and no two share a scene', () {
     final scenes = <String, String>{};
     for (final g in [...guides, ...moreGuides, ...extraGuides]) {

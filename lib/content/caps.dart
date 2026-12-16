@@ -27,7 +27,7 @@ const Map<String, Cap> caps = {
     'موقف بـ34.00 ورسمان بـ6.50 = 47.00 تُطالب كاملة، إضافة إلى سعر المسافة.',
   ),
   'd-vehicle-interest': Cap(
-    'Only the business share of the interest, and only if you itemise vehicle costs rather than taking the standard rate.',
+    'Only the business share of the interest, and only if you itemize vehicle costs rather than taking the standard rate.',
     'حصة النشاط من الفائدة فقط، وفقط إذا فصلت تكاليف السيارة بدل استخدام السعر المعتمد.',
     'Interest of 1,200 a year on a car driven 60% for work = 720 deductible, with the other 480 personal.',
     'فوائد 1200 سنوياً على سيارة تُستخدم 60% للعمل = 720 قابلة للخصم، والـ480 الباقية شخصية.',
@@ -195,7 +195,7 @@ const Map<String, Cap> caps = {
     'إقفال السنة 900 زائد 250 لسؤال في منتصف العام = 1150.',
   ),
   'd-consultant': Cap(
-    'No cap, but a consultant who builds an asset for you is capitalised, not expensed.',
+    'No cap, but a consultant who builds an asset for you is capitalized, not expensed.',
     'لا سقف، لكن المستشار الذي يبني لك أصلاً رأسمالياً يُرسمل لا يُحمّل كمصروف.',
     'A 1,800 pricing project = 1,800 this year.',
     'مشروع تسعير بـ1800 = 1800 هذه السنة.',
@@ -206,10 +206,10 @@ const Map<String, Cap> caps = {
     'A 1,400 contract review = 1,400 this year; a 500 personal matter is not deductible.',
     'مراجعة عقد بـ1400 = 1400 هذه السنة؛ ومسألة شخصية بـ500 غير قابلة للخصم.',
   ),
-  'd-licences': Cap(
-    'No cap for licences and permits you need to trade.',
+  'd-licenses': Cap(
+    'No cap for licenses and permits you need to trade.',
     'لا سقف للتراخيص والتصاريح التي تحتاجها لممارسة النشاط.',
-    'A 250 trading licence and 80 a year for the register = 330.',
+    'A 250 trading license and 80 a year for the register = 330.',
     'رخصة عمل بـ250 و80 سنوياً للسجل = 330.',
   ),
   'd-memberships': Cap(
@@ -544,9 +544,9 @@ const Map<String, Cap> caps = {
     'تجهيز بـ30000 لإيجار خمس سنوات = 30000 في السنة الأولى بالاستهلاك الإضافي، أو 6000 سنوياً بالقسط الثابت.',
   ),
   'd-software-capital': Cap(
-    'Off-the-shelf software: 3 years. A system you build: expensed if its life ends with the year, capitalised if not.',
+    'Off-the-shelf software: 3 years. A system you build: expensed if its life ends with the year, capitalized if not.',
     'البرنامج الجاهز: 3 سنوات. والنظام الذي تبنيه: يُحمّل إن انتهى عمره بانتهاء السنة وإلا يُرسمل.',
-    'A 6,000 custom build with no life beyond the year = 6,000 now; a 6,000 licence = 2,000 a year for three years.',
+    'A 6,000 custom build with no life beyond the year = 6,000 now; a 6,000 license = 2,000 a year for three years.',
     'بناء مخصص بـ6000 بلا عمر بعد السنة = 6000 الآن؛ وترخيص بـ6000 = 2000 سنوياً لثلاث سنوات.',
   ),
   'd-disposal': Cap(
@@ -598,7 +598,7 @@ const Map<String, Cap> caps = {
     '20 عينة بـ15 لكل واحدة = 300 تكلفة، بلا إيراد.',
   ),
   'd-inventory-software': Cap(
-    'No cap for a monthly plan; a perpetual licence is an asset.',
+    'No cap for a monthly plan; a perpetual license is an asset.',
     'لا سقف للخطة الشهرية؛ والترخيص الدائم أصل.',
     '39 a month = 468 for the year.',
     '39 شهرياً = 468 في السنة.',
@@ -695,7 +695,7 @@ const Map<String, Cap> caps = {
     'تخزين ستة صناديق خارج المقر بـ8 شهرياً = 576 سنوياً.',
   ),
   'd-admin-software': Cap(
-    'No cap for a monthly plan; a perpetual licence is an asset.',
+    'No cap for a monthly plan; a perpetual license is an asset.',
     'لا سقف للخطة الشهرية؛ والترخيص الدائم أصل.',
     'Invoicing 15 and scheduling 12 a month = 324 a year.',
     'فوترة 15 ومواعيد 12 شهرياً = 324 سنوياً.',
@@ -754,10 +754,10 @@ const Map<String, Cap> caps = {
     '10,000 of sales at a 30% cut = 3,000 of fees.',
     'مبيعات 10000 بحصة 30% = 3000 رسوماً.',
   ),
-  'd-licences-digital': Cap(
-    'No cap for a licence to use the work; buying the copyright is an asset.',
+  'd-licenses-digital': Cap(
+    'No cap for a license to use the work; buying the copyright is an asset.',
     'لا سقف لترخيص استخدام العمل؛ وشراء حقوق النشر أصل.',
-    'A 120 font licence and 80 of stock photos = 200.',
+    'A 120 font license and 80 of stock photos = 200.',
     'ترخيص خط 120 و80 صوراً = 200.',
   ),
   'd-course-platform': Cap(
@@ -773,9 +773,9 @@ const Map<String, Cap> caps = {
     'حزمة مقاطع 240 و60 إعدادات = 300.',
   ),
   'd-website-commerce': Cap(
-    'No cap for the licence; a one-off purchase with lasting value is depreciated.',
+    'No cap for the license; a one-off purchase with lasting value is depreciated.',
     'لا سقف للترخيص؛ والشراء لمرة واحدة ذو القيمة الممتدة يُستهلك.',
-    'A 299 cart licence and 2.9% of 20,000 of sales = 879.',
+    'A 299 cart license and 2.9% of 20,000 of sales = 879.',
     'ترخيص عربة 299 و2.9% من مبيعات 20000 = 879.',
   ),
   'd-email-marketing': Cap(
@@ -876,7 +876,7 @@ const Map<String, Cap> caps = {
     'لوحة واجهة بـ1450 و180 كتابة على السيارة = 1630.',
   ),
   'd-app-development': Cap(
-    'A fix is a running cost; a new build is software capitalised over three years.',
+    'A fix is a running cost; a new build is software capitalized over three years.',
     'الإصلاح تكلفة تشغيل؛ والبناء الجديد برنامج يُرسمل على ثلاث سنوات.',
     'A 6,000 build = 2,000 a year for three years; a 400 crash fix = 400 this year.',
     'بناء بـ6000 = 2000 سنوياً لثلاث سنوات؛ وإصلاح عطل بـ400 = 400 هذه السنة.',
@@ -906,7 +906,7 @@ const Map<String, Cap> caps = {
     'عاملان من وكالة لعطلة أسبوع بـ240 = 480.',
   ),
   'd-tool-subscription': Cap(
-    'No cap for a monthly plan; a lifetime licence is an asset.',
+    'No cap for a monthly plan; a lifetime license is an asset.',
     'لا سقف للخطة الشهرية؛ والترخيص الدائم أصل.',
     'A 22 a month design tool = 264 for the year.',
     'أداة تصميم بـ22 شهرياً = 264 في السنة.',

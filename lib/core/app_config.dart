@@ -18,7 +18,7 @@ class AppConfig {
   static const Color accent = Color(0xFFE2542A);
   static const Color paper = Color(0xFFF3F5F2);
 
-  /// The rest of the palette, so no screen hardcodes a colour.
+  /// The rest of the palette, so no screen hardcodes a color.
   static const Color ink = Color(0xFF101E19);
   static const Color pineMid = Color(0xFF1E5A4A);
   static const Color mint = Color(0xFFD3E6DC);

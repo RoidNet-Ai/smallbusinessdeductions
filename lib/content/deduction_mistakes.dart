@@ -134,7 +134,7 @@ const Map<String, List<String>> deductionMistakes = {
     'الخطأ: خصم غرامة نقص الدفعات المقدرة الشخصية كتكلفة نشاط. الصواب: حصة النشاط فقط مما دفعته متأخراً، وحصة النشاط من الغرامة.',
   ],
   'd-permits': [
-    'The mistake: claiming a drivers licence or a personal licence fee. The fix: the permit has to be required for the work you do, and renewed for that work.',
+    'The mistake: claiming a drivers license or a personal license fee. The fix: the permit has to be required for the work you do, and renewed for that work.',
     'الخطأ: خصم رخصة قيادة أو رسم رخصة شخصية. الصواب: التصريح يجب أن يكون مطلوباً للعمل الذي تؤديه ومجدّداً من أجله.',
   ],
   'd-inspection': [
@@ -181,8 +181,8 @@ const Map<String, List<String>> deductionMistakes = {
     'The mistake: reporting net revenue and then deducting the cut again. The fix: gross sales as income, the platform cut once as a cost.',
     'الخطأ: إثبات صافي الإيراد ثم خصم حصة المنصة مرة أخرى. الصواب: إجمالي المبيعات كدخل، وحصة المنصة مرة واحدة كتكلفة.',
   ],
-  'd-licences-digital': [
-    'The mistake: claiming a font or photo licence that only covers personal use. The fix: a licence that names business use, with the invoice showing which licence.',
+  'd-licenses-digital': [
+    'The mistake: claiming a font or photo license that only covers personal use. The fix: a license that names business use, with the invoice showing which license.',
     'الخطأ: خصم ترخيص خط أو صورة يغطي الاستخدام الشخصي وحده. الصواب: ترخيص يذكر الاستخدام التجاري، وفاتورة تبيّن أي ترخيص.',
   ],
   'd-course-platform': [
@@ -190,7 +190,7 @@ const Map<String, List<String>> deductionMistakes = {
     'الخطأ: معاملة رسم المنصة كخسارة على إيراد الدورة. الصواب: الرسم تكلفة في الشهر الذي يُحصّل فيه، وإيراد الدورة يبقى إيراداً.',
   ],
   'd-stock-assets': [
-    'The mistake: claiming assets first used in a personal project. The fix: business use from the start, or the business share of the licence.',
+    'The mistake: claiming assets first used in a personal project. The fix: business use from the start, or the business share of the license.',
     'الخطأ: خصم أصول استُخدمت أول مرة في مشروع شخصي. الصواب: استخدام تجاري من البداية، أو حصة النشاط من الترخيص.',
   ],
   'd-website-commerce': [

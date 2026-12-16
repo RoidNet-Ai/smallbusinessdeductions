@@ -36,7 +36,7 @@ Repairs, 320: a lens serviced and a light stand replaced.
 
 Supplies, 2,100: memory cards, batteries, backdrop paper, and the props that go home with clients.
 
-Taxes and licenses, 460: the city business licence and the state filing fee.
+Taxes and licenses, 460: the city business license and the state filing fee.
 
 Travel, 1,900: two out-of-town weddings, flights and two nights each.
 
@@ -228,7 +228,7 @@ Office expense, 900. Rent, 14,400 for the workshop. Repairs, 1,150 for a leaking
 
 Supplies, 3,300: moulds, gloves, cleaning, and the small things that never get their own line.
 
-Taxes and licences, 780: the city licence and the county property tax on the equipment.
+Taxes and licenses, 780: the city license and the county property tax on the equipment.
 
 Meals, 800: half of 1,600 spent on market days and a wholesale meeting.
 

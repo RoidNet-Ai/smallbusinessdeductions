@@ -18,7 +18,7 @@ const List<NotDeductible> notDeductible = [
       'Claim uniforms, safety boots and protective gear; keep the receipt naming the item.',
       'طالب بالزي الرسمي وأحذية السلامة ومعدات الحماية، واحفظ إيصالاً يذكر البند.'),
   NotDeductible('nd-fines', 'Fines and penalties', 'الغرامات والعقوبات',
-      'A penalty for breaking a rule is not a cost of doing business; deducting it would subsidise the breach.',
+      'A penalty for breaking a rule is not a cost of doing business; deducting it would subsidize the breach.',
       'غرامة مخالفة القاعدة ليست تكلفة عمل، وخصمها يعني أن يشارك غيرك في تكلفة المخالفة.',
       'Pay it, record it, and fix the cause. Nothing to claim.',
       'سدّدها وسجّلها وعالج السبب. ولا شيء يُطالب به.'),

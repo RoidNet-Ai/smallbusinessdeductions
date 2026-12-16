@@ -60,6 +60,7 @@ Scene sceneForGuide(String id) => switch (id) {
       'g-season' => Scene.calculator,
       'g-product-return' => Scene.premises,
       'g-stock-count' => Scene.inventory,
+      'g-first-employee' => Scene.payroll,
       _ => Scene.hero,
     };
 
@@ -807,7 +808,7 @@ class _Pen {
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round;
 
-  /// The one background every scene shares: a wide pine wash, an off-centre
+  /// The one background every scene shares: a wide pine wash, an off-center
   /// light disc, and a soft horizontal rule that reads as a table edge.
   void wash() {
     ox = (w - s) / 2;

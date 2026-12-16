@@ -11,9 +11,9 @@ const List<Guide> extraGuides = [
     'سعر المسافة يقيّدك: اختره مرة واحدة بوعي',
     'The first year you claim a car fixes every year you own it, and one of the two choices cannot be undone.',
     'أول سنة تطالب فيها بسيارة تحدد كل سنة تملكها فيها، وأحد الاختيارين لا رجعة فيه.',
-    '''Two methods exist for a car used in the business, and they are not a preference you can change each spring. One pays a fixed rate per business mile. The other adds up what the car actually cost you: fuel, insurance, repairs, registration, and depreciation on the price.
+    '''Two methods exist for a car used in the business, and they are not a preference you can change each spring. One pays a fixed rate per business mile. The other adds up what the car actually cost you: fuel, insurance, repairs, registration, and depreciation on the car.
 
-The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage page. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tyres and registration are inside it, so a receipt for any of them cannot be claimed again.
+The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage page. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tires and registration are inside it, so a receipt for any of them cannot be claimed again.
 
 The trap is the year you start. If you use the standard rate in the first year you use the car for business, you may switch to actual costs in a later year, and then back again. If you start with actual costs, you can never use the standard rate for that car: not next year, and not in any year you still own it.
 
@@ -94,5 +94,50 @@ Do it in one hour. Print, walk, count, value, sign. Once a year, at the same dat
 وثمة اختصاران ولا أحدهما يُلغي الجرد. قد يُسمح لنشاط صغير جداً بمعاملة المخزون كلوازم وخصمه عند الشراء، وقد يستخدم نشاط تحت حد الإيرادات طريقة أبسط من محاسبة المخزون الكاملة. الاثنان يستحقان سؤال محاسبك، وكلاهما يحتاج معرفة ما على الرف.
 
 اعمله في ساعة. اطبع، وامشِ، واجرد، وقيّم، ووقّع. مرة في السنة، في التاريخ نفسه، فيتوقف ربح السنة عن أن يكون تخميناً.''',
+  ),
+  Guide(
+    'g-first-employee',
+    'Your first employee: the forms, the dates, the money',
+    'أول موظف عندك: النماذج والمواعيد والمال',
+    'Hiring is a set of dates. Miss one and the cost is a penalty, not a correction.',
+    'التوظيف مجموعة مواعيد. فوات واحد منها يعني غرامة، لا تصحيحاً.',
+    '''The day you hire someone, four things start at once: a tax identity for the business, withholding on the wage, a share of payroll taxes you pay yourself, and insurance. None of them waits for the first payday.
+
+Get the employer identification number first if the business does not have one. It is the Form SS-4, it is free, and every payroll form after this carries it. Then register with the state for income tax withholding and for unemployment insurance, because those are separate registrations from the federal one.
+
+The employee fills in a W-4 on or before the first day, and that form decides how much federal income tax you withhold. The I-9 proves they may work in the United States, and it has to be completed within three business days of the first day of work. Keep both in the file, not in a drawer at home.
+
+On every payday you hold back three things from the wage: federal income tax per the W-4, Social Security at 6.2 percent, and Medicare at 1.45 percent. You then pay the same 6.2 and 1.45 again as the employer's share. That second half is the part new employers forget: the wage is not the cost of the employee.
+
+Every quarter you report what you withheld and what you owe on Form 941, due the last day of the month after the quarter ends. The deposits themselves are due sooner, on a schedule the tax office sets for you, and a late deposit is a penalty calculated on the amount, not a warning.
+
+Once a year, Form 940 covers federal unemployment. The tax is 6.0 percent of the first 7,000 dollars paid to each employee, and a credit of up to 5.4 percent for state unemployment tax you paid brings it to 0.6 percent, which is 42 dollars per employee for the year. Small, and still a form.
+
+By 31 January, or the next business day when that falls on a weekend, each employee gets a W-2, and the same figures go to the Social Security Administration with a W-3. A copy of every W-2 goes in the folder that answers a letter.
+
+Anyone you pay as a contractor rather than an employee is a different track: no withholding, and a 1099-NEC once they pass 600 dollars in the year, with a W-9 collected before the first payment. Getting that wrong, calling an employee a contractor, is the expensive mistake: the employment taxes come back with penalties attached.
+
+Add workers compensation cover before the first day of work. In most states it is required from the first employee, and it is the one item on this list that cannot be fixed after an injury.
+
+Then put the dates on one page and keep it where you will see it: the quarterly 941, the annual 940, the January W-2, and the deposit schedule the tax office gave you. Four dates, and the first employee costs what you planned.''',
+    '''يوم توظف شخصاً تبدأ أربعة أشياء معاً: هوية ضريبية للنشاط، وحجز من الأجر، وحصة من ضرائب الرواتب تدفعها أنت، وتأمين. ولا شيء منها ينتظر أول راتب.
+
+احصل على رقم تعريف صاحب العمل أولاً إن لم يكن للنشاط رقم. هو النموذج SS-4، ومجاني، وكل نموذج رواتب بعده يحمله. ثم سجّل لدى الولاية لحجز ضريبة الدخل ولتأمين البطالة، فهذان تسجيلان منفصلان عن التسجيل الفيدرالي.
+
+يملأ الموظف نموذج W-4 في يوم العمل الأول أو قبله، وهو الذي يحدد مقدار ضريبة الدخل الفيدرالية التي تحجزها. ونموذج I-9 يثبت حقه في العمل في الولايات المتحدة، ويجب إتمامه خلال ثلاثة أيام عمل من أول يوم. احفظ الاثنين في الملف، لا في درج في البيت.
+
+في كل راتب تحجز ثلاثة أشياء من الأجر: ضريبة الدخل الفيدرالية حسب W-4، والتأمين الاجتماعي 6.2 بالمئة، والرعاية الطبية 1.45 بالمئة. ثم تدفع النسبتين نفسهما مرة أخرى كحصة صاحب العمل. وهذا النصف الثاني هو ما ينساه الموظف الجديد: الأجر ليس تكلفة الموظف.
+
+كل ربع سنة تبلغ عما حجزته وما عليك في النموذج 941، ويُستحق في آخر يوم من الشهر التالي لانتهاء الربع. أما الإيداعات نفسها فتُستحق أبكر، وفق جدول تحدده لك المصلحة، والإيداع المتأخر غرامة تُحسب على المبلغ لا تنبيه.
+
+ومرة في السنة يغطي النموذج 940 تأمين البطالة الفيدرالي. الضريبة 6.0 بالمئة من أول 7,000 دولار تُدفع لكل موظف، ويخفضها رصيد يصل إلى 5.4 بالمئة عن ضريبة البطالة الولائية التي دفعتها إلى 0.6 بالمئة، أي 42 دولاراً لكل موظف في السنة. مبلغ صغير، ونموذج على كل حال.
+
+وقبل 31 يناير، أو أول يوم عمل بعده إن وقع في عطلة نهاية الأسبوع، يأخذ كل موظف نموذجه W-2، وتذهب الأرقام نفسها إلى إدارة الضمان الاجتماعي مع النموذج W-3. ونسخة من كل W-2 تدخل الملف الذي يجيب عن أي خطاب.
+
+ومن تدفع له كمتعاقد لا كموظف مسار آخر: لا حجز، ونموذج 1099 إذا تجاوز 600 دولار في السنة، مع جمع W-9 قبل أول دفعة. والخطأ هنا، أي أن تسمي الموظف متعاقداً، هو الخطأ المكلف: تعود ضرائب التوظيف ومعها غرامات.
+
+وأضف تأمين إصابات العمل قبل أول يوم عمل. في معظم الولايات هو مطلوب من أول موظف، وهو البند الوحيد في هذه القائمة الذي لا يمكن إصلاحه بعد وقوع الإصابة.
+
+ثم اكتب المواعيد في صفحة واحدة واحفظها حيث تراها: 941 كل ربع، و940 كل سنة، وW-2 في يناير، وجدول الإيداع الذي أعطتك إياه المصلحة. أربعة مواعيد، ويكون أول موظف بتكلفة ما خططت له.''',
   ),
 ];

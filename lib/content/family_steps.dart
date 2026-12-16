@@ -114,7 +114,7 @@ const Map<String, FamilySteps> familySteps = {
     [
       'Write on the receipt who was at the table.',
       'Write the business reason in five words.',
-      'Keep the itemised bill, not only the card slip.',
+      'Keep the itemized bill, not only the card slip.',
       'Claim 50% of the total including tax and tip.',
     ],
     [
@@ -325,7 +325,7 @@ const Map<String, FamilySteps> familySteps = {
       'Export the payout statement from each platform.',
       'Separate gross sales from the fees taken.',
       'Deduct the fees, not the gross.',
-      'Keep the licence receipts for anything you reuse.',
+      'Keep the license receipts for anything you reuse.',
     ],
     [
       'صدّر كشف الدفعات من كل منصة.',

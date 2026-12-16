@@ -78,7 +78,7 @@ const Map<String, List<String>> familyExample2 = {
     'مطبعة تبيع 900 ملصق في السنة، وتشتري ورقاً وحبراً بـ4100، وتنتهي بـ600 مخزوناً. تكلفة المبيعات 3500، فيُقاس الربح على 3500 لا على 4100: والـ600 الباقية على الرف تخص السنة القادمة.',
   ],
   'taxes': [
-    'A contractor pays 300 of city licence, 640 of county property tax on tools, and 45 of interest on a late sales-tax filing. The three come to 985, and the 45 is deductible even though it exists because of a mistake.',
+    'A contractor pays 300 of city license, 640 of county property tax on tools, and 45 of interest on a late sales-tax filing. The three come to 985, and the 45 is deductible even though it exists because of a mistake.',
     'مقاول يدفع 300 رخصة بلدية و640 ضريبة ممتلكات على الأدوات و45 فوائد على تأخير إقرار ضريبة مبيعات. الثلاثة 985، والـ45 قابلة للخصم وإن وُجدت بسبب خطأ.',
   ],
   'records': [
