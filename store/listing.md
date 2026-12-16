@@ -69,6 +69,7 @@ dollars, and the proof to keep.
 - Five steps per write-off, one idea a screen
 - Two worked examples per family, numbers included
 - A full Schedule C walked line by line
+- Fifteen longer reads, from the mileage lock-in to a first employee
 - Mileage, home office and quarterly set-aside calculators
 - Expense log with CSV export
 - English and Arabic
