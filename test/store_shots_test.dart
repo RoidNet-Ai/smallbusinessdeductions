@@ -33,7 +33,12 @@ Future<void> _loadFont(String family, List<String> paths) async {
 
 /// A store frame is the shop window, so the paywall has to be shot in a state
 /// where a person can buy: a current offering with both plans and a price on
-/// each. The numbers stand in for the console's until the products exist.
+/// each.
+///
+/// The prices below are INVENTED. They exist only so the frame shows a live
+/// purchase control instead of the "purchases are unavailable" note, because
+/// this app has no product in Play or App Store Connect yet. Replace both with
+/// the prices the console returns before any frame is uploaded anywhere.
 Map<String, Object?> _product(String id, String title, String priceString) => {
       'identifier': id,
       'description': title,

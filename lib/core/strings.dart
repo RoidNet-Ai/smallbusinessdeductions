@@ -152,8 +152,8 @@ class AppStrings {
       'فئتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens all 150 write-offs with their caps, worked numbers and proof, and removes ads.',
-      'يفتح Pro كل الخصومات الـ150 مع حدودها وأرقامها وإثباتاتها، ويزيل الإعلانات.',
+      'Pro opens all 150 write-offs, with the cap that limits each one, the numbers worked out, and the proof to keep.',
+      'يفتح Pro الخصومات كلها، 150 خصماً، مع الحد الذي يقيّد كل واحد منها، والأرقام محلولة، والإثبات الذي تحفظه.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],

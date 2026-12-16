@@ -81,6 +81,11 @@ Store frames and shots are produced on demand:
     SHOTS=1 flutter test test/screens_golden_test.dart --update-goldens
     python3 store/art.py
 
+The two prices in the Pro frame, 19.99 and 49.99, are invented placeholders
+written into the shot test because the app has no product in either store yet.
+They must be replaced with the prices the console actually returns before any
+frame is uploaded anywhere.
+
 ## Not wired yet
 
 - AdMob app and units: `lib/core/ads/ad_config.dart` is empty on purpose, and
