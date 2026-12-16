@@ -4,7 +4,10 @@ import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
+/// A long read: one picture, one lead, then the paragraphs with air between
+/// them so a page of tax prose stays readable on a phone.
 class GuidePage extends StatelessWidget {
   const GuidePage({super.key, required this.guide});
 
@@ -14,41 +17,42 @@ class GuidePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
+    final paragraphs = guide
+        .body(isAr)
+        .split('\n')
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList();
     return Scaffold(
-      appBar: AppBar(title: Text(s['homeChecklist'])),
+      appBar: AppBar(title: Text(s['guideTitle'])),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
-          Text(guide.title(isAr), style: theme.textTheme.displaySmall),
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppConfig.seed,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Text(
-              guide.lead(isAr),
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: Colors.white,
-                height: 1.5,
-                fontWeight: FontWeight.w700,
-              ),
+          SceneArt(Scene.book, height: 168, radius: 20),
+          const SizedBox(height: 18),
+          Text(
+            guide.title(isAr),
+            style: theme.textTheme.displaySmall?.copyWith(fontSize: 28),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            guide.lead(isAr),
+            style: theme.textTheme.bodyLarge?.copyWith(
+              color: AppConfig.pineMid,
+              fontWeight: FontWeight.w700,
+              height: 1.5,
             ),
           ),
           const SizedBox(height: 18),
-          for (final paragraph in guide.body(isAr).split('\n\n'))
+          for (final p in paragraphs)
             Padding(
-              padding: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.only(bottom: 16),
               child: Text(
-                paragraph,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  height: 1.7,
-                  color: const Color(0xFF2B2A26),
-                ),
+                p,
+                style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
               ),
             ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           NoteBox(s.disclaimerText),
         ],
       ),

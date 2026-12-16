@@ -225,16 +225,22 @@ CONTENT_COUNTS = {}
 def _load_counts():
     import re as _re
     spec = {
-        "deductions": ("lib/content/deductions.dart", r"^  Deduction\("),
-        "families": ("lib/content/deductions.dart", r"^  Group\("),
-        "guides": ("lib/content/guides.dart", r"^  Guide\("),
-        "cannot": ("lib/content/not_deductible.dart", r"^  NotDeductible\("),
+        "deductions": (["lib/content/deductions.dart",
+                        "lib/content/deductions_more.dart"], r"^  Deduction\("),
+        "families": (["lib/content/deductions.dart",
+                      "lib/content/deductions_more.dart"], r"^  Group\("),
+        "guides": (["lib/content/guides.dart",
+                    "lib/content/guides_more.dart"], r"^  Guide\("),
+        "cannot": (["lib/content/not_deductible.dart"], r"^  NotDeductible\("),
     }
-    for key, (path, pattern) in spec.items():
-        full = os.path.join(ROOT, path)
-        if os.path.exists(full):
-            with open(full, encoding="utf-8") as handle:
-                CONTENT_COUNTS[key] = len(_re.findall(pattern, handle.read(), _re.M))
+    for key, (paths, pattern) in spec.items():
+        total = 0
+        for path in paths:
+            full = os.path.join(ROOT, path)
+            if os.path.exists(full):
+                with open(full, encoding="utf-8") as handle:
+                    total += len(_re.findall(pattern, handle.read(), _re.M))
+        CONTENT_COUNTS[key] = total
 
 
 def fill(text):
@@ -318,6 +324,8 @@ def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
 
 
 def compose_feature(size, cfg, lang, headline, subline):
+    headline = fill(headline)
+    subline = fill(subline)
     is_ar = lang == "ar"
     brand = cfg["brand"]
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")

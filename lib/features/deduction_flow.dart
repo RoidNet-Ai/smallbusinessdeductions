@@ -1,13 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/caps.dart';
 import '../content/deduction_mistakes.dart';
+import '../content/family_steps.dart';
+import '../content/library.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../models.dart';
-import '../widgets/glyphs.dart';
+import '../widgets/art.dart';
 
-/// A deduction in four steps: what it covers, the rule that limits it, what to
-/// keep, and the mistake people make. One idea per screen.
+/// One deduction in five steps: what it covers, the number that caps it, the
+/// arithmetic worked out, what to keep, and the mistake. One idea a screen,
+/// a picture above the words.
 class DeductionFlow extends StatefulWidget {
   const DeductionFlow({super.key, required this.deduction});
 
@@ -25,73 +29,130 @@ class _DeductionFlowState extends State<DeductionFlow> {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final d = widget.deduction;
+    final cap = caps[d.id];
     final mistake = deductionMistakes[d.id];
+    final family = groupById(d.groupId);
     final steps = <_Step>[
-      _Step(Glyph.situation, s['flowCovers'], body: d.what(isAr)),
-      _Step(Glyph.prepare, s['flowLimit'], body: d.rule(isAr)),
-      _Step(Glyph.say, s['flowKeep'], body: d.proof(isAr)),
-      _Step(Glyph.close, s['flowMistake'],
-          body: mistake == null || mistake.length < 2
+      _Step(sceneForFamily(d.groupId), s['flowCovers'], d.what(isAr),
+          footer: familyStepsOf(d.groupId)),
+      if (cap != null) _Step(Scene.limit, s['capTitle'], cap.limit(isAr)),
+      if (cap != null)
+        _Step(Scene.calculator, s['numbersTitle'], cap.example(isAr),
+            mono: true),
+      _Step(Scene.keep, s['flowKeep'], d.proof(isAr)),
+      _Step(Scene.mistake, s['flowMistake'],
+          mistake == null || mistake.length < 2
               ? s['flowNoMistake']
               : mistake[isAr ? 1 : 0]),
     ];
     final step = steps[_step];
     final last = _step == steps.length - 1;
     return Scaffold(
-      appBar: AppBar(title: Text(d.name(isAr))),
+      appBar: AppBar(title: Text(family.name(isAr))),
       body: SafeArea(
         bottom: false,
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
               child: Row(
                 children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(6),
-                      child: LinearProgressIndicator(
-                        value: (_step + 1) / steps.length,
-                        minHeight: 6,
-                        backgroundColor: const Color(0x14000000),
-                        valueColor:
-                            AlwaysStoppedAnimation<Color>(AppConfig.seed),
+                  for (var i = 0; i < steps.length; i++)
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 4),
+                        child: Container(
+                          height: 5,
+                          decoration: BoxDecoration(
+                            color: i <= _step
+                                ? AppConfig.accent
+                                : AppConfig.hair,
+                            borderRadius: BorderRadius.circular(3),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 6),
                   Text(
                     s['flowStep']
                         .replaceAll('{n}', '${_step + 1}')
                         .replaceAll('{total}', '${steps.length}'),
-                    style: theme.textTheme.labelMedium
-                        ?.copyWith(color: const Color(0xFF5E6659)),
+                    style: theme.textTheme.labelSmall
+                        ?.copyWith(color: AppConfig.muted),
                   ),
                 ],
               ),
             ),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
                 children: [
-                  Center(
-                    child: AppGlyph(step.glyph,
-                        size: 108, accent: AppConfig.seed),
+                  Text(
+                    d.name(isAr),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                        color: AppConfig.muted, fontWeight: FontWeight.w700),
                   ),
-                  const SizedBox(height: 16),
-                  Text(step.title,
-                      style: theme.textTheme.headlineSmall
-                          ?.copyWith(color: AppConfig.seed)),
-                  const SizedBox(height: 12),
-                  Text(step.body,
-                      style: theme.textTheme.bodyLarge?.copyWith(height: 1.6)),
+                  const SizedBox(height: 10),
+                  SceneArt(step.scene, height: 186, radius: 20),
+                  const SizedBox(height: 18),
+                  Text(
+                    step.title,
+                    style: theme.textTheme.displaySmall?.copyWith(fontSize: 26),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    step.body,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      height: 1.66,
+                      fontSize: step.mono ? 17 : 16.5,
+                      fontWeight: step.mono ? FontWeight.w700 : null,
+                      color: step.mono ? AppConfig.seed : AppConfig.ink,
+                    ),
+                  ),
+                  if (step.footer.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    for (var i = 0; i < step.footer.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 22,
+                              height: 22,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(
+                                color: AppConfig.mint,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                '${i + 1}',
+                                style: theme.textTheme.labelSmall
+                                    ?.copyWith(color: AppConfig.seed),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                step.footer[i],
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
+              decoration: const BoxDecoration(
+                color: AppConfig.paper,
+                border: Border(top: BorderSide(color: AppConfig.hair)),
+              ),
               child: SizedBox(
-                height: 48,
+                height: 52,
                 child: Row(
                   children: [
                     if (_step > 0)
@@ -100,16 +161,19 @@ class _DeductionFlowState extends State<DeductionFlow> {
                         child: Text(s['back']),
                       ),
                     const Spacer(),
-                    Flexible(child: FilledButton(
-                      onPressed: () {
-                        if (last) {
-                          Navigator.of(context).pop();
-                        } else {
-                          setState(() => _step++);
-                        }
-                      },
-                      child: Text(last ? s['done'] : s['next']),
-                    )),
+                    SizedBox(
+                      width: 168,
+                      child: FilledButton(
+                        onPressed: () {
+                          if (last) {
+                            Navigator.of(context).pop();
+                          } else {
+                            setState(() => _step++);
+                          }
+                        },
+                        child: Text(last ? s['done'] : s['next']),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -122,9 +186,12 @@ class _DeductionFlowState extends State<DeductionFlow> {
 }
 
 class _Step {
-  const _Step(this.glyph, this.title, {required this.body});
+  const _Step(this.scene, this.title, this.body,
+      {this.footer = const [], this.mono = false});
 
-  final Glyph glyph;
+  final Scene scene;
   final String title;
   final String body;
+  final List<String> footer;
+  final bool mono;
 }

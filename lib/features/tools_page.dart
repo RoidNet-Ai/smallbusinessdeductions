@@ -8,6 +8,7 @@ import '../models.dart';
 import 'not_deductible_page.dart';
 import '../tax_engine.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 class ToolsPage extends StatelessWidget {
   const ToolsPage({super.key, required this.store});
@@ -18,10 +19,10 @@ class ToolsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tools = [
-      (0, s['toolMileage'], Icons.directions_car_outlined),
-      (1, s['toolHomeOffice'], Icons.chair_outlined),
-      (2, s['toolQuarterly'], Icons.event_repeat_outlined),
-      (3, s['toolNotDeductible'], Icons.block_outlined),
+      (0, s['toolMileage'], Scene.vehicle),
+      (1, s['toolHomeOffice'], Scene.home),
+      (2, s['toolQuarterly'], Scene.taxes),
+      (3, s['toolNotDeductible'], Scene.mistake),
     ];
     return Scaffold(
       body: SafeArea(
@@ -29,6 +30,8 @@ class ToolsPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
           children: [
+            SceneArt(Scene.calculator, height: 150, radius: 20),
+            const SizedBox(height: 16),
             Text(
               s['homeClauses'],
               style: theme.textTheme.headlineSmall?.copyWith(
@@ -43,21 +46,16 @@ class ToolsPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            for (final (index, title, icon) in tools)
+            for (final (index, title, scene) in tools)
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Card(
                   child: ListTile(
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    leading: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(
-                        color: AppConfig.seed.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(icon, color: AppConfig.seed, size: 20),
+                    leading: SizedBox(
+                      width: 52,
+                      child: SceneArt(scene, height: 52, radius: 12),
                     ),
                     title: Text(title, style: theme.textTheme.titleMedium),
                     trailing: const Icon(Icons.chevron_right, size: 20),

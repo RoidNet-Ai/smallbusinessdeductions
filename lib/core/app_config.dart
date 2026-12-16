@@ -11,11 +11,24 @@ class AppConfig {
   static String get packageSuffix =>
       packageName.replaceFirst('com.roidnet.', '');
 
-  /// Aubergine and gold: a ledger, not a dashboard. This app's own identity,
-  /// deliberately nothing like the contract app's navy and copper.
-  static const Color seed = Color(0xFF2B1B3D);
-  static const Color accent = Color(0xFFE8B84B);
-  static const Color paper = Color(0xFFFAF6EF);
+  /// Ledger pine: deep green ink, chalk paper, one persimmon accent for the
+  /// number that matters. This app's own identity, nothing like the other
+  /// RoidNet apps' navy, aubergine or pastel palettes.
+  static const Color seed = Color(0xFF12352C);
+  static const Color accent = Color(0xFFE2542A);
+  static const Color paper = Color(0xFFF3F5F2);
+
+  /// The rest of the palette, so no screen hardcodes a colour.
+  static const Color ink = Color(0xFF101E19);
+  static const Color pineMid = Color(0xFF1E5A4A);
+  static const Color mint = Color(0xFFD3E6DC);
+  static const Color brass = Color(0xFFC08A2B);
+  static const Color card = Color(0xFFFFFFFF);
+  static const Color chalk = Color(0xFFF3F5F2);
+  static const Color hair = Color(0xFFDEE5DF);
+  static const Color muted = Color(0xFF5F6F68);
+  static const Color persimmonSoft = Color(0xFFFBE4DA);
+  static const Color brassSoft = Color(0xFFF7EBD2);
 
   static const String defaultLocale = 'en';
 

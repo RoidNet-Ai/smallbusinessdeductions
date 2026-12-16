@@ -1,0 +1,144 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smallbusinessdeductions/content/guides_more.dart';
+import 'package:smallbusinessdeductions/content/library.dart';
+import 'package:smallbusinessdeductions/core/store.dart';
+import 'package:smallbusinessdeductions/core/strings.dart';
+import 'package:smallbusinessdeductions/core/theme.dart';
+import 'package:smallbusinessdeductions/features/deductions_tab.dart';
+import 'package:smallbusinessdeductions/features/deduction_flow.dart';
+import 'package:smallbusinessdeductions/features/guide_page.dart';
+import 'package:smallbusinessdeductions/features/log_page.dart';
+import 'package:smallbusinessdeductions/features/paywall_page.dart';
+import 'package:smallbusinessdeductions/features/tools_page.dart';
+
+/// The store frames: this app's own screens at the size the art composer
+/// expects. Run with SHOTS=1 flutter test test/store_shots_test.dart.
+Future<void> _loadFont(String family, List<String> paths) async {
+  final loader = FontLoader(family);
+  for (final p in paths) {
+    final bytes = await File(p).readAsBytes();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final run = Platform.environment['SHOTS'] == '1';
+
+  setUpAll(() async {
+    await _loadFont('MaterialIcons', [
+      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+    await _loadFont('Fraunces', ['assets/fonts/Fraunces-Variable.ttf']);
+    await _loadFont('Almarai', [
+      'assets/fonts/Almarai-Regular.ttf',
+      'assets/fonts/Almarai-Bold.ttf',
+      'assets/fonts/Almarai-ExtraBold.ttf',
+    ]);
+  });
+
+  Future<Store> openStore() async {
+    SharedPreferences.setMockInitialValues({});
+    return Store.open();
+  }
+
+  Future<void> frame(
+    WidgetTester tester,
+    String lang,
+    String name,
+    Widget child, {
+    int taps = 0,
+  }) async {
+    if (!run) return;
+    tester.view.physicalSize = const Size(1320, 2868);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    appLocale.value = lang;
+    await tester.pumpWidget(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(lang),
+      locale: Locale(lang),
+      builder: (context, c) => Directionality(
+        textDirection: lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        child: c ?? const SizedBox.shrink(),
+      ),
+      home: child,
+    ));
+    await tester.pump(const Duration(milliseconds: 200));
+    for (var i = 0; i < taps; i++) {
+      await tester.tap(find.text(s['next']));
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../store/frames/$lang/$name.png'),
+    );
+  }
+
+  for (final lang in ['en', 'ar']) {
+    testWidgets('home $lang', (tester) async {
+      final store = await openStore();
+      await frame(tester, lang, '01-deductions', DeductionsTab(store: store));
+    });
+    testWidgets('flow $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '02-flow',
+          DeductionFlow(deduction: allDeductions.first));
+    });
+    testWidgets('flow numbers $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '03-flow-numbers',
+          DeductionFlow(deduction: allDeductions.first),
+          taps: 2);
+    });
+    testWidgets('flow mistake $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '03-flow-mistake',
+          DeductionFlow(deduction: allDeductions.first),
+          taps: 4);
+    });
+    testWidgets('guide $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '03-guide', GuidePage(guide: moreGuides.first));
+    });
+    testWidgets('tools $lang', (tester) async {
+      final store = await openStore();
+      await frame(tester, lang, '04-tools', ToolsPage(store: store));
+    });
+    testWidgets('mileage $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '05-mileage',
+          CalculatorPage(kind: 0, title: s['toolMileage']));
+    });
+    testWidgets('quarterly $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '06-quarterly',
+          CalculatorPage(kind: 2, title: s['toolQuarterly']));
+    });
+    testWidgets('log $lang', (tester) async {
+      final store = await openStore();
+      await frame(tester, lang, '07-log', LogPage(store: store));
+    });
+    testWidgets('pro $lang', (tester) async {
+      final store = await openStore();
+      await frame(tester, lang, '08-pro',
+          PaywallPage(store: store, dismissible: false));
+    });
+    testWidgets('home office $lang', (tester) async {
+      await openStore();
+      await frame(tester, lang, '09-home-office',
+          CalculatorPage(kind: 1, title: s['toolHomeOffice']));
+    });
+    testWidgets('family $lang', (tester) async {
+      final store = await openStore();
+      await frame(tester, lang, 'family',
+          DeductionsTab(store: store, initialGroup: 'depreciation'));
+    });
+  }
+}

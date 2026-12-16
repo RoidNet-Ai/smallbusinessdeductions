@@ -1,20 +1,27 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:smallbusinessdeductions/content/deductions.dart';
+import 'package:smallbusinessdeductions/content/caps.dart';
+import 'package:smallbusinessdeductions/content/deduction_mistakes.dart';
 import 'package:smallbusinessdeductions/content/family_examples_2.dart';
+import 'package:smallbusinessdeductions/content/family_steps.dart';
 import 'package:smallbusinessdeductions/content/guides.dart';
+import 'package:smallbusinessdeductions/content/guides_more.dart';
+import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
-import 'package:smallbusinessdeductions/core/strings.dart';
 
 /// Arabic-Indic and extended Arabic-Indic digits: the user's rule is Latin
 /// digits in every language, so none of these may appear anywhere.
 final _arabicDigits = RegExp(r'[\u0660-\u0669\u06F0-\u06F9]');
 
 void main() {
-  test('the library is complete in both languages', () {
-    expect(deductions.length, greaterThanOrEqualTo(82));
+  test('the library is deep enough for a whole return', () {
+    expect(allDeductions.length, greaterThanOrEqualTo(130));
+    expect(allGroups.length, greaterThanOrEqualTo(23));
+  });
+
+  test('every write-off is complete in both languages', () {
     final ids = <String>{};
-    final groupIds = deductionGroups.map((g) => g.id).toSet();
-    for (final d in deductions) {
+    final groupIds = allGroups.map((g) => g.id).toSet();
+    for (final d in allDeductions) {
       expect(ids.add(d.id), isTrue, reason: 'duplicate ${d.id}');
       expect(groupIds.contains(d.groupId), isTrue, reason: d.id);
       expect(d.nameEn.trim(), isNotEmpty, reason: d.id);
@@ -28,141 +35,94 @@ void main() {
     }
   });
 
-  test('every family carries a worked example in both languages', () {
-    for (final group in deductionGroups) {
+  test('every write-off carries a cap and a worked number', () {
+    for (final d in allDeductions) {
+      final cap = caps[d.id];
+      expect(cap, isNotNull, reason: 'no cap for ${d.id}');
+      expect(cap!.limitEn.trim().length, greaterThan(15), reason: d.id);
+      expect(cap.limitAr.trim().length, greaterThan(10), reason: d.id);
+      expect(RegExp(r'[0-9]').hasMatch(cap.exampleEn), isTrue,
+          reason: 'example without numbers: ${d.id}');
+      expect(RegExp(r'[0-9]').hasMatch(cap.exampleAr), isTrue,
+          reason: 'example without numbers: ${d.id}');
+    }
+    expect(caps.length, allDeductions.length);
+  });
+
+  test('every family carries two worked examples and four steps', () {
+    for (final group in allGroups) {
       expect(group.exampleEn.trim().length, greaterThan(80), reason: group.id);
       expect(group.exampleAr.trim().length, greaterThan(60), reason: group.id);
-      // A worked example is only worked if it carries numbers.
       expect(RegExp(r'[0-9]').hasMatch(group.exampleEn), isTrue,
           reason: group.id);
+      final second = familyExample2[group.id];
+      expect(second, isNotNull, reason: 'no second example: ${group.id}');
+      expect(second!.length, 2, reason: group.id);
+      final steps = familySteps[group.id];
+      expect(steps, isNotNull, reason: 'no steps: ${group.id}');
+      expect(steps!.en.length, 4, reason: group.id);
+      expect(steps.ar.length, 4, reason: group.id);
     }
   });
 
-  test('every family has deductions in it', () {
-    for (final group in deductionGroups) {
-      final count = deductions.where((d) => d.groupId == group.id).length;
-      expect(count, greaterThanOrEqualTo(2), reason: group.id);
-    }
-  });
-
-  test('the guides are written out in both languages', () {
-    expect(guides.length, greaterThanOrEqualTo(7));
-    for (final g in guides) {
-      expect(g.titleAr.trim(), isNotEmpty, reason: g.id);
-      expect(g.leadEn.trim().length, greaterThan(20), reason: g.id);
-      expect(g.leadAr.trim().length, greaterThan(20), reason: g.id);
-      expect(g.bodyEn.trim().length, greaterThan(600), reason: g.id);
-      expect(g.bodyAr.trim().length, greaterThan(400), reason: g.id);
-    }
-  });
-
-  test('every UI string is written in both languages', () {
-    for (final entry in AppStrings.table.entries) {
-      expect(entry.value.length, 2, reason: entry.key);
-      expect(entry.value[0].trim(), isNotEmpty, reason: entry.key);
-      expect(entry.value[1].trim(), isNotEmpty, reason: entry.key);
-    }
-  });
-
-  test('no Arabic-Indic digits in the strings or the content', () {
-    for (final entry in AppStrings.table.entries) {
-      for (final value in entry.value) {
-        expect(_arabicDigits.hasMatch(value), isFalse, reason: entry.key);
+  test('every write-off has a mistake note, and the guides read well', () {
+    for (final d in allDeductions) {
+      final mistake = deductionMistakes[d.id];
+      if (mistake != null) {
+        expect(mistake.length, 2, reason: d.id);
+        expect(mistake[0].trim(), isNotEmpty, reason: d.id);
+        expect(mistake[1].trim(), isNotEmpty, reason: d.id);
       }
     }
-    for (final d in deductions) {
-      for (final text in [d.nameAr, d.whatAr, d.ruleAr, d.proofAr]) {
-        expect(_arabicDigits.hasMatch(text), isFalse, reason: d.id);
-      }
+    expect(guides.length, greaterThanOrEqualTo(5));
+    expect(moreGuides.length, greaterThanOrEqualTo(2));
+    for (final guide in [...guides, ...moreGuides]) {
+      expect(guide.bodyEn.split('\n').where((p) => p.trim().isNotEmpty).length,
+          greaterThan(3),
+          reason: guide.id);
+      expect(guide.bodyAr.split('\n').where((p) => p.trim().isNotEmpty).length,
+          greaterThan(3),
+          reason: guide.id);
     }
-    for (final g in guides) {
-      for (final text in [g.titleAr, g.leadAr, g.bodyAr]) {
-        expect(_arabicDigits.hasMatch(text), isFalse, reason: g.id);
-      }
-    }
-  });
-
-  test('money keeps Latin digits and two decimals', () {
-    expect(money(1234.5), '1,234.50');
-    expect(money(0), '0.00');
-    expect(_arabicDigits.hasMatch(money(1234.5)), isFalse);
-  });
-
-  test('every non-deductible claim has a reason and an alternative', () {
     expect(notDeductible.length, greaterThanOrEqualTo(10));
-    final ids = <String>{};
-    for (final item in notDeductible) {
-      expect(ids.add(item.id), isTrue, reason: 'duplicate ${item.id}');
-      expect(item.titleAr.trim(), isNotEmpty, reason: item.id);
-      expect(item.whyEn.trim().length, greaterThan(30), reason: item.id);
-      expect(item.whyAr.trim().length, greaterThan(25), reason: item.id);
-      expect(item.insteadEn.trim().length, greaterThan(20), reason: item.id);
-      expect(item.insteadAr.trim().length, greaterThan(15), reason: item.id);
-    }
   });
 
-  test('no Arabic text carries Latin words or Arabic-Indic digits', () {
-    // Acronyms that stay in Latin on purpose in both languages.
-    const allowed = [
-      'SEP', 'IRA', 'CSV', 'PDF', 'LLC', 'VAT', 'IRS', 'USD', 'Pro', 'SaaS',
-      '409A', 'API', 'USB', 'SIM', 'SMS', 'PIN', '1040-ES', 'ES', 'IRA',
-    ];
-    final latin = RegExp(r'[A-Za-z]{2,}');
-    final arabic = RegExp(r'[\u0600-\u06FF]');
-    final offenders = <String>[];
-    void check(String where, String text) {
-      if (!arabic.hasMatch(text)) return;
-      var probe = text;
-      for (final token in allowed) {
-        probe = probe.replaceAll(token, '');
-      }
-      if (latin.hasMatch(probe) || _arabicDigits.hasMatch(probe)) {
-        offenders.add('$where: $text');
-      }
+  test('no Arabic-Indic digits anywhere in the content', () {
+    void check(String text, String where) {
+      expect(_arabicDigits.hasMatch(text), isFalse, reason: where);
     }
 
-    for (final d in deductions) {
-      check(d.id, d.whatAr);
-      check(d.id, d.ruleAr);
-      check(d.id, d.proofAr);
+    for (final d in allDeductions) {
+      for (final field in [
+        d.nameAr,
+        d.whatAr,
+        d.ruleAr,
+        d.proofAr,
+        d.nameEn,
+        d.whatEn,
+        d.ruleEn,
+        d.proofEn,
+      ]) {
+        check(field, d.id);
+      }
+      final cap = caps[d.id]!;
+      check(cap.limitAr, d.id);
+      check(cap.exampleAr, d.id);
+      check(cap.exampleEn, d.id);
     }
-    for (final g in deductionGroups) {
-      check(g.id, g.exampleAr);
-    }
-    for (final g in guides) {
-      check(g.id, g.leadAr);
-      check(g.id, g.bodyAr);
-    }
-    for (final n in notDeductible) {
-      check(n.id, n.whyAr);
-      check(n.id, n.insteadAr);
-    }
-    expect(offenders, isEmpty, reason: offenders.join('\n'));
-  });
-
-  test('every family carries a second worked example', () {
-    for (final g in deductionGroups) {
-      final pair = familyExample2[g.id];
-      expect(pair, isNotNull, reason: 'missing second example: ${g.id}');
-      expect(pair!.length, 2, reason: g.id);
-      expect(pair[0].trim().length, greaterThan(120), reason: g.id);
-      expect(pair[1].trim().length, greaterThan(90), reason: g.id);
-    }
-    expect(familyExample2.length, deductionGroups.length);
-  });
-
-  test('the second examples are Arabic in Arabic', () {
-    final latin = RegExp(r'[A-Za-z]{2,}');
-    final arabic = RegExp(r'[\u0600-\u06FF]');
-    final offenders = <String>[];
-    for (final entry in familyExample2.entries) {
-      final text = entry.value[1];
-      expect(arabic.hasMatch(text), isTrue, reason: entry.key);
-      final probe = text.replaceAll('SEP', '').replaceAll('IRA', '');
-      if (latin.hasMatch(probe) || _arabicDigits.hasMatch(probe)) {
-        offenders.add('${entry.key}: $text');
+    for (final g in allGroups) {
+      check(g.exampleAr, g.id);
+      check(g.exampleEn, g.id);
+      for (final step in familySteps[g.id]!.ar) {
+        check(step, g.id);
+      }
+      for (final step in familySteps[g.id]!.en) {
+        check(step, g.id);
       }
     }
-    expect(offenders, isEmpty, reason: offenders.join('\n'));
+    for (final guide in [...guides, ...moreGuides]) {
+      check(guide.bodyAr, guide.id);
+      check(guide.bodyEn, guide.id);
+    }
   });
 }

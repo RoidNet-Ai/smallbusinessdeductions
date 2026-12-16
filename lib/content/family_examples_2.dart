@@ -69,4 +69,28 @@ const Map<String, List<String>> familyExample2 = {
     'Ten clients each get a 30 dollar gift: 25 is deductible per recipient, so 250 of the 300, and the 50 above the limit is not. Printing your logo on a 3 dollar item instead leaves it outside the limit entirely, which is why promotional items exist.',
     'عشرة عملاء تحصل كل واحدة على هدية بـ30 دولاراً: يُخصم 25 لكل مستلم، أي 250 من 300، والـ50 الزائدة لا تُخصم. ولو طبعت شعارك على بند بـ3 دولارات لخرج من الحد كلياً، ولهذا توجد المواد الدعائية.',
   ],
+  'depreciation': [
+    'A bakery buys an oven for 18,000 in 2026 and uses section 179, so 18,000 comes off this year. The same oven bought in 2023 would have been 18,000 over seven years, about 2,570 a year with the half-year rule, and the first year would have carried 1,285.',
+    'مخبز يشتري فرناً بـ18000 في 2026 ويستخدم المادة 179، فيُخصم 18000 هذه السنة. والفرن نفسه لو اشتُري في 2023 لكان 18000 على سبع سنوات، نحو 2570 سنوياً بقاعدة نصف السنة، والسنة الأولى تحمل 1285.',
+  ],
+  'inventory': [
+    'A printer sells 900 posters in a year, buys paper and ink for 4,100, and ends with 600 of stock. Cost of sales is 3,500, so profit is measured on 3,500, not on 4,100: the 600 still on the shelf belongs to next year.',
+    'مطبعة تبيع 900 ملصق في السنة، وتشتري ورقاً وحبراً بـ4100، وتنتهي بـ600 مخزوناً. تكلفة المبيعات 3500، فيُقاس الربح على 3500 لا على 4100: والـ600 الباقية على الرف تخص السنة القادمة.',
+  ],
+  'taxes': [
+    'A contractor pays 300 of city licence, 640 of county property tax on tools, and 45 of interest on a late sales-tax filing. The three come to 985, and the 45 is deductible even though it exists because of a mistake.',
+    'مقاول يدفع 300 رخصة بلدية و640 ضريبة ممتلكات على الأدوات و45 فوائد على تأخير إقرار ضريبة مبيعات. الثلاثة 985، والـ45 قابلة للخصم وإن وُجدت بسبب خطأ.',
+  ],
+  'records': [
+    'A consultant spends 55 a month on postage, 240 on a scanner, 90 on a shredding service and 120 on certified translations. The four come to 1,110, and every one of them would be missing from a claim built in April from memory.',
+    'مستشار يصرف 55 شهرياً على البريد و240 على ماسح و90 على خدمة تقطيع و120 على ترجمات معتمدة. الأربعة 1110، وكل واحد منها كان سيغيب عن مطالبة تُبنى في أبريل من الذاكرة.',
+  ],
+  'shipping': [
+    'A soap maker ships 700 orders: 6.20 of postage each is 4,340, packaging at 0.95 is 665, and 25 returns at 7.50 of return postage is 187.50. Shipping costs 5,192.50 in total, and it is all deductible.',
+    'صانعة صابون تشحن 700 طلب: 6.20 بريداً لكل طلب = 4340، وتغليف بـ0.95 = 665، و25 مرتجعاً بـ7.50 بريد إرجاع = 187.50. إجمالي الشحن 5192.50، وكله قابل للخصم.',
+  ],
+  'digital': [
+    'An app earns 12,000 through a store that keeps 30%, so 3,600 of fees, and the developer also pays 240 for fonts and 99 a month for a course platform. The fees and the tools are 4,428 of cost against 12,000 of sales.',
+    'تطبيق يكسب 12000 عبر متجر يحتفظ بـ30%، أي 3600 رسوماً، ويدفع المطور 240 للخطوط و99 شهرياً لمنصة دورات. الرسوم والأدوات 4428 تكلفة مقابل 12000 مبيعات.',
+  ],
 };

@@ -1,0 +1,145 @@
+import '../models.dart';
+
+/// The longer reads that turn a list of write-offs into a year of work: a full
+/// return worked line by line, the two taxes nobody explains, the records that
+/// answer a letter, and the order to do things between January and April.
+const List<Guide> moreGuides = [
+  Guide(
+    'g-full-return',
+    'One year, line by line: a whole Schedule C',
+    'سنة كاملة، بنداً ببند: إقرار نشاط فردي',
+    'A freelance photographer, 94,800 of receipts, and every line it lands on.',
+    'مصورة مستقلة، إيراد 94,800، وكل بند يقف عليه.',
+    '''This is the shape of a real small-business return in the United States. The business is a sole proprietor, a photographer working alone with a second shooter on weddings. The year is 2026, and every figure below is one you can trace to a page in a folder.
+
+Start with gross receipts. Invoices for the year came to 96,000. One client was refunded 1,200 for a cancelled shoot, so the line reads 94,800. That is the number the tax office starts from, and it is the number your own bank account should agree with by the end of the year.
+
+Advertising, 2,400: the listing fees on two wedding directories and 900 of search ads in the quiet months.
+
+Car and truck, 6,237: 8,400 business miles, split at the two 2026 rates. The 4,200 miles driven from January to June are counted at 0.725, which is 3,045, and the 4,200 from July to December at 0.76, which is 3,192. No fuel receipts, no insurance, no repairs: the rate already covers them.
+
+Commissions and fees, 2,880: a booking platform that takes 3% of everything it brings in.
+
+Contract labor, 6,500: the second shooter, paid per wedding. She was paid over 600, so she gets a 1099-NEC in January and her W-9 is already in the folder.
+
+Depreciation, 4,800: a new camera body and two lenses bought in March for 12,000, expensed in full under the 100% bonus depreciation that applies to property acquired after 19 January 2025. Nothing left to spread.
+
+Insurance, 1,450: gear cover and professional indemnity.
+
+Legal and professional, 1,100: the contract template reviewed by a lawyer, and the accountant's fee for last year's return.
+
+Office expense, 780: cards, printing, and the small things that never get their own line.
+
+Rent, 1,800: studio days hired by the hour for the shoots that need a backdrop.
+
+Repairs, 320: a lens serviced and a light stand replaced.
+
+Supplies, 2,100: memory cards, batteries, backdrop paper, and the props that go home with clients.
+
+Taxes and licenses, 460: the city business licence and the state filing fee.
+
+Travel, 1,900: two out-of-town weddings, flights and two nights each.
+
+Meals, 620: half of the 1,240 spent on client meetings and crew meals during shoots. Half is the rule, so the line carries 620 and the folder holds the bills with the names on them.
+
+Home office, 750: 150 square feet used only for editing, at the simplified 5 dollars a square foot.
+
+Other expenses, 2,400: the editing suite at 1,260 for the year, the phone at 70% business use for 540, and a 600 lighting course.
+
+Add the expense lines and they come to 36,497. Subtract from 94,800 and net profit is 58,303. That is the figure that carries the rest of the return.
+
+Self-employment tax comes next. Take 92.35% of 58,303, which is 53,843, and multiply by 15.3%: 8,238. Half of that, 4,119, is deducted above the line, which is the tax code's way of not taxing the employer half of your own tax.
+
+The qualified business income deduction is 20% of net profit after that half, so 20% of 54,184, which is 10,837. It does not reduce self-employment tax; it reduces income tax.
+
+A SEP contribution of 10,837, which is 20% of the same 54,184, fits inside the 72,000 cap for 2026 and comes off before income tax. It also lowers the QBI figure a little, so the exact number moves by a few hundred dollars either way.
+
+What is left, 43,347, is the adjusted gross income the personal return starts from, before the standard deduction and any other income.
+
+The practical lesson is the order: receipts, then lines, then net profit, then the two taxes, then the set-aside. A photographer who keeps the folder in that order spends an afternoon on the return. One who starts in April with a shoebox spends a fortnight.''',
+    '''هذا شكل إقرار حقيقي لنشاط صغير في الولايات المتحدة. النشاط مالك فردي، مصورة تعمل وحدها مع مصور ثانٍ في الأعراس. السنة 2026، وكل رقم أدناه يمكن تتبعه إلى ورقة في ملف.
+
+نبدأ بالإيراد الإجمالي. فواتير السنة 96,000. وأُعيد 1,200 لعميل أُلغي تصويره، فيصبح البند 94,800. هذا هو الرقم الذي تبدأ منه مصلحة الضرائب، وهو الرقم الذي يجب أن يطابق حسابك البنكي نهاية السنة.
+
+الإعلان 2,400: رسوم الإدراج في دليلَي أعراس و900 إعلانات بحث في الأشهر الهادئة.
+
+السيارة 6,237: 8400 ميل تجاري بسعرَي 2026. الـ4200 ميل من يناير إلى يونيو بسعر 0.725 أي 3045، والـ4200 من يوليو إلى ديسمبر بسعر 0.76 أي 3192. بلا إيصالات وقود ولا تأمين ولا إصلاحات: السعر يغطيها.
+
+العمولات والرسوم 2,880: منصة حجوزات تأخذ 3% من كل ما تجلبه.
+
+العمل المتعاقد 6,500: المصور الثاني، يُدفع له لكل عرس. تجاوز 600 فيُعطى 1099-NEC في يناير، ونموذج W-9 في الملف أصلاً.
+
+الاستهلاك 4,800: جسم كاميرا جديد وعدستان اشتُريت في مارس بـ12,000، حُمّلت كاملة بالاستهلاك الإضافي 100% للممتلكات المشتراة بعد 19 يناير 2025. لا شيء يوزع.
+
+التأمين 1,450: تغطية المعدات والمسؤولية المهنية.
+
+الأتعاب القانونية والمهنية 1,100: مراجعة نموذج عقد لدى محامٍ، وأتعاب المحاسب عن إقرار السنة الماضية.
+
+مصروف المكتب 780: بطاقات وطباعة وأشياء صغيرة لا تُفرد ببند.
+
+الإيجار 1,800: أيام استوديو بالساعة للتصوير الذي يحتاج خلفية.
+
+الإصلاحات 320: صيانة عدسة وتبديل حامل إضاءة.
+
+المستلزمات 2,100: بطاقات ذاكرة وبطاريات وورق خلفيات وإكسسوارات تذهب مع العملاء.
+
+الضرائب والتراخيص 460: رخصة البلدية ورسم الإقرار الولائي.
+
+السفر 1,900: عرسان خارج المدينة، طيران وليلتان لكل رحلة.
+
+الوجبات 620: نصف الـ1240 المصروفة على اجتماعات العملاء ووجبات الفريق في التصوير. النصف هو القاعدة، فالبند 620 والملف يحفظ الفواتير بأسماء الحاضرين.
+
+المكتب المنزلي 750: 150 قدماً مربعة للمونتاج فقط، بالطريقة المبسطة 5 دولارات للقدم.
+
+مصروفات أخرى 2,400: برنامج المونتاج 1,260 للسنة، والهاتف بنسبة 70% أي 540، ودورة إضاءة 600.
+
+بجمع بنود المصروف تصل 36,497. ونطرحها من 94,800 فيكون صافي الربح 58,303. وهو الرقم الذي يحمل بقية الإقرار.
+
+ثم ضريبة العمل الحر. خذ 92.35% من 58,303 أي 53,843 واضربها في 15.3%: 8,238. ونصفها 4,119 يُخصم فوق الخط، وهي طريقة القانون في ألا يفرض ضريبة على حصة صاحب العمل من ضريبتك.
+
+خصم الدخل المؤهل 20% من صافي الربح بعد ذلك النصف، أي 20% من 54,184 = 10,837. لا يخفض ضريبة العمل الحر، بل يخفض ضريبة الدخل.
+
+مساهمة SEP بـ10,837، وهي 20% من الـ54,184 نفسها، تدخل ضمن سقف 72,000 لعام 2026 وتُخصم قبل ضريبة الدخل. وتخفض رقم QBI قليلاً، فيتحرك الرقم الدقيق بمئات الدولارات.
+
+والباقي 43,347 هو الدخل الإجمالي المعدل الذي يبدأ منه الإقرار الشخصي، قبل الخصم النظامي وأي دخل آخر.
+
+والدرس العملي هو الترتيب: إيصالات، فبنود، فصافي ربح، فضريبتان، فمبلغ جنّبه. من يحفظ الملف بهذا الترتيب يقضي بعد الظهر على الإقرار، ومن يبدأ في أبريل بصندوق إيصالات يقضي أسبوعين.''',
+  ),
+  Guide(
+    'g-se-qbi',
+    'The two taxes nobody explains',
+    'الضريبتان اللتان لا يشرحهما أحد',
+    'Self-employment tax is not income tax, and the 20% deduction is not a rebate.',
+    'ضريبة العمل الحر ليست ضريبة دخل، وخصم 20% ليس استرداداً.',
+    '''A sole proprietor pays two different taxes on the same profit, and confusing them is the most expensive mistake in this app.
+
+Self-employment tax is the Social Security and Medicare that an employer would normally split with you. Nobody splits it, so you pay both halves: 12.4% for Social Security up to the annual wage base, and 2.9% for Medicare with no cap at all, which is 15.3% together. It is charged on 92.35% of net profit rather than the whole thing, a small allowance for the half you would have deducted if you had a boss.
+
+It is not affected by the standard deduction, by a retirement contribution, or by the QBI deduction. Profit of 58,303 carries 8,238 of it before anything else happens.
+
+Income tax is the ordinary one, on profit after the half of self-employment tax, after any retirement contribution, after the standard deduction, at whatever bracket the rest of your income reaches.
+
+The qualified business income deduction, section 199A, is 20% of qualified business income: net profit, less half of self-employment tax, less retirement contributions for the business. For most small businesses it is that simple, because the limits only bite above 403,500 of taxable income for a married couple filing jointly, or 201,750 for everyone else in 2026.
+
+Above that threshold the deduction phases out unless the business pays wages or owns property, and a photographer with no employees loses it entirely by 553,500 of joint income. Below it, the arithmetic is a single multiplication.
+
+Two things follow. First, set aside for self-employment tax from the first invoice, because it is due whether or not you made a profit in a later quarter. Second, the QBI deduction is worth planning around: it is why a retirement contribution costs less than it looks, and why the order of the lines on the return matters.
+
+In 2026 the deduction also has a floor of 400 for a business with at least 1,000 of qualified business income, so a very small side business is not left with nothing.''',
+    '''المالك الفردي يدفع ضريبتين مختلفتين على الربح نفسه، والخلط بينهما هو أغلى خطأ في هذا التطبيق.
+
+ضريبة العمل الحر هي التأمينات والرعاية التي يقسمها صاحب العمل عادة معك. لا أحد يقسمها هنا، فتدفع النصفين: 12.4% للتأمينات حتى سقف الأجور السنوي، و2.9% للرعاية بلا سقف، أي 15.3% معاً. وتُفرض على 92.35% من صافي الربح لا على كله، وهو سماح صغير للنصف الذي كنت ستخصمه لو كان لك رئيس.
+
+لا تؤثر فيها الخصومات النظامية ولا مساهمة التقاعد ولا خصم QBI. ربح 58,303 يحمل 8,238 منها قبل أي شيء آخر.
+
+ضريبة الدخل هي العادية، على الربح بعد نصف ضريبة العمل الحر، وبعد أي مساهمة تقاعد، وبعد الخصم النظامي، وبالشريحة التي يصلها بقية دخلك.
+
+خصم الدخل المؤهل، المادة 199A، هو 20% من الدخل المؤهل: صافي الربح ناقص نصف ضريبة العمل الحر ناقص مساهمات التقاعد للنشاط. ولمعظم الأنشطة الصغيرة الأمر بهذه البساطة، لأن الحدود لا تؤثر إلا فوق 403,500 من الدخل الخاضع للزوجين معاً، أو 201,750 لغيرهم في 2026.
+
+وفوق ذلك الحد يتلاشى الخصم ما لم يكن للنشاط أجور أو ممتلكات، ومصورة بلا موظفين تفقده تماماً عند 553,500 للدخل المشترك. أما تحته فالحساب ضربة واحدة.
+
+وينتج عن ذلك أمران. أولاً، جنّب لضريبة العمل الحر من أول فاتورة، لأنها مستحقة سواء ربحت في ربع لاحق أم لا. ثانياً، خصم QBI يستحق التخطيط: هو سبب أن مساهمة التقاعد تكلف أقل مما تبدو، وسبب أن ترتيب بنود الإقرار مهم.
+
+وفي 2026 للخصم حد أدنى 400 لنشاط له 1,000 على الأقل من الدخل المؤهل، فلا يبقى نشاط جانبي صغير بلا شيء.''',
+  ),
+];

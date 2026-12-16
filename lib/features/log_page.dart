@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:share_plus/share_plus.dart';
 
-import '../content/deductions.dart';
+import '../content/library.dart';
 import '../core/app_config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../tax_engine.dart';
 import '../widgets.dart';
+import '../widgets/art.dart';
 
 class LogPage extends StatefulWidget {
   const LogPage({super.key, required this.store});
@@ -21,7 +22,7 @@ class LogPage extends StatefulWidget {
 
 class _LogPageState extends State<LogPage> {
   String groupName(String id) {
-    for (final group in deductionGroups) {
+    for (final group in allGroups) {
       if (group.id == id) return group.name(s.isAr);
     }
     return id;
@@ -30,7 +31,7 @@ class _LogPageState extends State<LogPage> {
   Future<void> _add() async {
     final amount = TextEditingController();
     final note = TextEditingController();
-    var groupId = deductionGroups.first.id;
+    var groupId = allGroups.first.id;
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -53,7 +54,7 @@ class _LogPageState extends State<LogPage> {
                 DropdownButtonFormField<String>(
                   initialValue: groupId,
                   items: [
-                    for (final group in deductionGroups)
+                    for (final group in allGroups)
                       DropdownMenuItem(
                         value: group.id,
                         child: Text(group.name(s.isAr)),
@@ -109,6 +110,8 @@ class _LogPageState extends State<LogPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
+          SceneArt(Scene.log, height: 150, radius: 20),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
@@ -158,7 +161,7 @@ class _LogPageState extends State<LogPage> {
                     ShareParams(
                       text: expensesToCsv(
                         expenses,
-                        deductionGroups,
+                        allGroups,
                         s.isAr,
                       ),
                       subject: 'expenses.csv',
