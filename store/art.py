@@ -226,9 +226,11 @@ def _load_counts():
     import re as _re
     spec = {
         "deductions": (["lib/content/deductions.dart",
-                        "lib/content/deductions_more.dart"], r"^  Deduction\("),
+                        "lib/content/deductions_more.dart",
+                        "lib/content/deductions_extra.dart"], r"^  Deduction\("),
         "families": (["lib/content/deductions.dart",
-                      "lib/content/deductions_more.dart"], r"^  Group\("),
+                      "lib/content/deductions_more.dart",
+                      "lib/content/deductions_extra.dart"], r"^  Group\("),
         "guides": (["lib/content/guides.dart",
                     "lib/content/guides_more.dart"], r"^  Guide\("),
         "cannot": (["lib/content/not_deductible.dart"], r"^  NotDeductible\("),
