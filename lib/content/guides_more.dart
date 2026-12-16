@@ -142,4 +142,62 @@ In 2026 the deduction also has a floor of 400 for a business with at least 1,000
 
 وفي 2026 للخصم حد أدنى 400 لنشاط له 1,000 على الأقل من الدخل المؤهل، فلا يبقى نشاط جانبي صغير بلا شيء.''',
   ),
+  Guide(
+    'g-records',
+    'Records that answer a letter',
+    'سجلات تجيب عن خطاب',
+    'A receipt proves you spent it; a note proves why.',
+    'الإيصال يثبت أنك دفعت، والملاحظة تثبت لماذا.',
+    '''The tax office does not ask whether you had a receipt. It asks what the spending was for, and the receipt alone rarely answers that.
+
+Four things make a record usable. The date, so it lands in the right year. The amount, so the arithmetic holds. The vendor, so the payment can be traced. And the business reason, in your own words, written when you still remember it.
+
+A receipt for 84 at a restaurant with no name on it is a personal meal until you write who was there and what you discussed. A fuel receipt is nothing at all if you are claiming the standard mileage rate, because the rate already covers fuel. The record and the method have to agree.
+
+Keep the original of anything that is not obvious: invoices over a few hundred dollars, contracts, loan agreements, the depreciation schedule, the mileage log. Photograph the rest the week you spend it and keep the photographs in one place, named by date and vendor, so April is a search rather than an excavation.
+
+How long: the United States generally asks for three years after filing, six if income is understated by more than 25%, and indefinitely for a fraudulent return. Four years is a safe habit, seven is safer, and digital storage makes the difference between the two almost nothing.
+
+The test of a good record is simple. Hand the folder to a stranger and ask them to defend the claim. If they can, you are done.''',
+    '''مصلحة الضرائب لا تسأل هل لديك إيصال، بل تسأل فيم صُرف المال، والإيصال وحده نادراً ما يجيب.
+
+أربعة أشياء تجعل السجل قابلاً للاستخدام: التاريخ ليقع في السنة الصحيحة، والمبلغ لتصح الحسابات، والمورد ليُتتبع الدفع، وسبب العمل بكلماتك، مكتوباً وأنت تذكر.
+
+إيصال بـ84 في مطعم بلا اسم عليه يبقى وجبة شخصية حتى تكتب من كان حاضراً وماذا نوقش. وإيصال وقود لا قيمة له إن كنت تطالب بسعر المسافة المعتمد، لأن السعر يغطي الوقود أصلاً. السجل والطريقة يجب أن يتفقا.
+
+احفظ الأصل لكل ما ليس بديهياً: الفواتير التي تزيد على بضع مئات من الدولارات، والعقود، وعقود القروض، وجدول الاستهلاك، وسجل المسافات. وصوّر الباقي في أسبوع إنفاقه، واحفظ الصور في مكان واحد مسمّاة بالتاريخ والمورد، ليكون أبريل بحثاً لا تنقيباً.
+
+والمدة: الولايات المتحدة تطلب عادة ثلاث سنوات بعد التقديم، وستاً إن نقص الدخل بأكثر من 25%، وبلا حد في حالة التقديم الاحتيالي. وأربع سنوات عادة آمنة، وسبع أأمن، والتخزين الرقمي يجعل الفرق بينهما لا شيء.
+
+واختبار السجل الجيد بسيط: أعط الملف لشخص غريب واطلب منه الدفاع عن المطالبة. إن استطاع، فقد انتهيت.''',
+  ),
+  Guide(
+    'g-season',
+    'January to April: the order to do things',
+    'من يناير إلى أبريل: ترتيب العمل',
+    'Four months, four jobs, and none of them is "find every receipt".',
+    'أربعة أشهر وأربع مهام، ولا واحدة منها «ابحث عن كل إيصال».',
+    '''Most small-business tax work fails in April for one reason: it was all left to April. The window runs four months and the work divides cleanly.
+
+January. Close the year. Download the bank and card statements for the twelve months, export the platform payouts, and put the year in one folder. Note the odometer reading, and the stock count if you hold stock. Nothing is calculated yet; this is only gathering, and it takes an evening.
+
+February. Photograph and log. Every receipt gets a date, an amount, a vendor and a reason, filed under its family. If a family has no entries at all, that is information too: either you did not spend there, or you spent there and lost the paper.
+
+March. Work the families you have never claimed. Read the cap on each one before you claim it, because a claim above the cap is the one that gets adjusted and invites a second look at everything else. Check the two or three big decisions: how you claim the car, whether the room qualifies, and how much goes into a retirement plan before the deadline.
+
+April. Add it up and set aside. Net profit, then self-employment tax, then the income tax, then the payment. If the number is a surprise, the fix belongs in next year's January, not in this year's April.
+
+One habit makes the whole sequence cheap: the log on the day you spend. Everything above then becomes checking rather than remembering.''',
+    '''معظم أعمال الضرائب للنشاط الصغير تفشل في أبريل لسبب واحد: تُركت كلها لأبريل. والنافذة أربعة أشهر، والعمل ينقسم بوضوح.
+
+يناير: أغلق السنة. نزّل كشوف المصرف والبطاقات للاثني عشر شهراً، وصدّر دفعات المنصات، وضع السنة في ملف واحد. سجّل قراءة العداد، وجرد المخزون إن كان لديك مخزون. لا يُحسب شيء بعد؛ هذا جمع فقط، ويكفي له مساء.
+
+فبراير: صوّر وسجّل. كل إيصال يأخذ تاريخاً ومبلغاً ومورداً وسبباً، ويُحفظ تحت عائلته. وإن كانت عائلة بلا قيود إطلاقاً فهذه معلومة أيضاً: إما أنك لم تصرف فيها، أو صرفت وضاع المستند.
+
+مارس: اعمل على العائلات التي لم تطالب بها من قبل. اقرأ الحد لكل واحدة قبل المطالبة، لأن المطالبة فوق الحد هي التي تُعدّل وتستدعي نظرة ثانية إلى كل شيء آخر. وافحص القرارات الكبيرة الثلاثة: كيف تطالب بالسيارة، وهل الغرفة تستحق، وكم تضع في خطة التقاعد قبل الموعد.
+
+أبريل: اجمع وجنّب. صافي الربح، ثم ضريبة العمل الحر، ثم ضريبة الدخل، ثم الدفع. وإن كان الرقم مفاجئاً، فالإصلاح مكانه يناير القادم لا أبريل الحالي.
+
+وعادة واحدة تجعل السلسلة كلها رخيصة: السجل يوم الإنفاق. وكل ما فوق يصبح مراجعة لا تذكراً.''',
+  ),
 ];

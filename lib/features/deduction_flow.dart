@@ -83,68 +83,84 @@ class _DeductionFlowState extends State<DeductionFlow> {
                 ],
               ),
             ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                children: [
-                  Text(
-                    d.name(isAr),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                        color: AppConfig.muted, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 10),
-                  SceneArt(step.scene, height: 186, radius: 20),
-                  const SizedBox(height: 18),
-                  Text(
-                    step.title,
-                    style: theme.textTheme.displaySmall?.copyWith(fontSize: 26),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    step.body,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      height: 1.66,
-                      fontSize: step.mono ? 17 : 16.5,
-                      fontWeight: step.mono ? FontWeight.w700 : null,
-                      color: step.mono ? AppConfig.seed : AppConfig.ink,
+Expanded(
+  child: LayoutBuilder(
+    builder: (context, box) {
+      // The picture takes the room the words do not need, so a short step is
+      // a big drawing rather than a page with a hole at the bottom.
+      final chars = step.body.length + step.footer.join(' ').length;
+      final textH = (chars / 34).ceil() * 29.0;
+      final artH = (box.maxHeight - textH - 190).clamp(140.0, 560.0);
+      return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: box.maxHeight - 40),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+              Text(
+                d.name(isAr),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                    color: AppConfig.muted, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 10),
+              SceneArt(step.scene, height: artH, radius: 20),
+              const SizedBox(height: 18),
+              Text(
+                step.title,
+                style: theme.textTheme.displaySmall?.copyWith(fontSize: 26),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                step.body,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  height: 1.66,
+                  fontSize: step.mono ? 17 : 16.5,
+                  fontWeight: step.mono ? FontWeight.w700 : null,
+                  color: step.mono ? AppConfig.seed : AppConfig.ink,
+                ),
+              ),
+              if (step.footer.isNotEmpty) ...[
+                const SizedBox(height: 18),
+                for (var i = 0; i < step.footer.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 22,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(
+                            color: AppConfig.mint,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: theme.textTheme.labelSmall
+                                ?.copyWith(color: AppConfig.seed),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            step.footer[i],
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  if (step.footer.isNotEmpty) ...[
-                    const SizedBox(height: 18),
-                    for (var i = 0; i < step.footer.length; i++)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 22,
-                              height: 22,
-                              alignment: Alignment.center,
-                              decoration: const BoxDecoration(
-                                color: AppConfig.mint,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Text(
-                                '${i + 1}',
-                                style: theme.textTheme.labelSmall
-                                    ?.copyWith(color: AppConfig.seed),
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                step.footer[i],
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
                 ],
-              ),
-            ),
+          ],
+        ),
+      ),
+      );
+    },
+  ),
+),
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
               decoration: const BoxDecoration(

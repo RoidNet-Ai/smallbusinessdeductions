@@ -71,8 +71,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                 SliverToBoxAdapter(
                   child: SectionTitle(
                     s['familiesTitle'],
-                    trailing: s['familiesN']
-                        .replaceAll('{n}', '${allGroups.length}'),
+                    trailing: s.families(allGroups.length),
                   ),
                 ),
                 SliverToBoxAdapter(
@@ -268,7 +267,7 @@ class _FamilyCard extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              s['familyCount'].replaceAll('{n}', '$count'),
+              s.writeOffs(count),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: AppConfig.accent,
                 fontWeight: FontWeight.w700,

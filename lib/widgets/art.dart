@@ -748,12 +748,14 @@ class _ScenePainter extends CustomPainter {
 /// A small drawing toolkit so every scene is built from the same shapes.
 class _Pen {
   _Pen(this.c, Size size)
-      : s = size.height,
-        w = size.width;
+      : s = math.min(size.width, size.height),
+        w = size.width,
+        h = size.height;
 
   final Canvas c;
   final double s;
   final double w;
+  final double h;
 
   Color get chalk => AppConfig.chalk;
   Color get cardColor => AppConfig.card;
@@ -789,8 +791,9 @@ class _Pen {
   /// light disc, and a soft horizontal rule that reads as a table edge.
   void wash() {
     ox = (w - s) / 2;
+    oy = (h - s) / 2;
     const bg = Color(0xFFE9F0EA);
-    c.drawRect(Rect.fromLTWH(0, 0, w, s), _fill(bg));
+    c.drawRect(Rect.fromLTWH(0, 0, w, h), _fill(bg));
     c.drawCircle(_o(0.5, 0.5), s * 0.52, _fill(const Color(0xFFDDEBE1)));
     c.drawCircle(_o(0.86, 0.16), s * 0.16, _fill(const Color(0xFFD2E5D9)));
   }

@@ -252,7 +252,6 @@ class AppStrings {
       'ما يغطيه، والرقم الذي يحدّه، ومثال محلول، وما تحفظه.',
     ],
     'familiesTitle': ['Browse by family', 'تصفح حسب العائلة'],
-    'familyCount': ['{n} write-offs', '{n} خصماً'],
     'allDeductions': ['All write-offs', 'كل الخصومات'],
     'stepsTitle': ['How to claim it', 'كيف تطالب به'],
     'numbersTitle': ['Worked out in numbers', 'محسوب بالأرقام'],
@@ -262,7 +261,6 @@ class AppStrings {
     'readLabel': ['Read', 'اقرأ'],
     'openFamily': ['Open the family', 'افتح العائلة'],
     'searchHintN': ['Search {n} write-offs', 'ابحث في {n} خصماً'],
-    'familiesN': ['{n} families', '{n} عائلات'],
     'proGate': ['In Pro', 'ضمن Pro'],
     'onboardingKicker': ['Start here', 'ابدأ من هنا'],
     'toolLeadShort': ['Three calculators and the list of what fails.', 'ثلاث حاسبات وقائمة بما يسقط.'],
@@ -277,6 +275,14 @@ class AppStrings {
     return isAr ? row[1] : row[0];
   }
 
+  /// "5 write-offs" in English, «5 خصوم» in Arabic, with the agreement right.
+  String writeOffs(int n) =>
+      isAr ? arCount(n, 'خصوم', 'خصماً') : '$n write-offs';
+
+  /// "23 families" / «23 عائلة».
+  String families(int n) =>
+      isAr ? arCount(n, 'عائلات', 'عائلة') : '$n families';
+
   String get appName => this['appName'];
   String get tagline => this['appTagline'];
   String get disclaimerText => this['disclaimer'];
@@ -287,6 +293,14 @@ class AppStrings {
 final ValueNotifier<String> appLocale = ValueNotifier<String>('en');
 
 AppStrings get s => AppStrings(appLocale.value);
+
+/// Arabic counts: three to ten take the plural, eleven and above take the
+/// singular accusative, and the number stays in Latin digits.
+String arCount(int n, String plural, String singular) {
+  final rest = n % 100;
+  if (rest >= 3 && rest <= 10) return '$n $plural';
+  return '$n $singular';
+}
 
 /// Numbers are Latin digits in both languages, always.
 String num0(num value) => value.toStringAsFixed(0);
