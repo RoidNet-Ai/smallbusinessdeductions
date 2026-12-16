@@ -13,7 +13,7 @@ const List<Guide> extraGuides = [
     'أول سنة تطالب فيها بسيارة تحدد كل سنة تملكها فيها، وأحد الاختيارين لا رجعة فيه.',
     '''Two methods exist for a car used in the business, and they are not a preference you can change each spring. One pays a fixed rate per business mile. The other adds up what the car actually cost you: fuel, insurance, repairs, registration, and depreciation on the car.
 
-The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December, on the IRS standard mileage rates page, which names IR-2025-128 for the first half and IR-2026-29 for the second. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tires and registration are inside it, so a receipt for any of them cannot be claimed again.
+The rate for 2026 is 72.5 cents a mile for January through June, and 76 cents from July through December. Notice 2026-10 set the year at 72.5 cents, and Announcement 2026-11 modified that notice and raised the business rate from 1 July, which is why one year carries two figures. Parking and tolls are claimed on top of that, because they are not part of the rate. Fuel, oil, insurance, repairs, tires and registration are inside it, so a receipt for any of them cannot be claimed again.
 
 The decision is all in the first year. The rule in the tax office's own words: to use the standard rate for a car you own, you must choose it in the first year the car is available for use in your business, and then in later years you can choose the standard rate or actual expenses. That is IRS Topic 510, which restates Publication 463.
 
@@ -34,7 +34,7 @@ One more thing that decides it for many people. The standard rate is capped by n
 Keep the log from the first day either way. Date, destination, business reason, miles. Without it neither method survives a question, and the log is the only part of this that cannot be rebuilt later.''',
     '''طريقتان لسيارة تُستخدم في النشاط، وليستا تفضيلاً يتغير كل ربيع. الأولى تدفع سعراً ثابتاً لكل ميل تجاري. والثانية تجمع ما كلفتك السيارة فعلاً: الوقود والتأمين والإصلاحات والتسجيل والاستهلاك، ثم تقارن المجموع بما يعطيه سعر الميل.
 
-سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حسب صفحة المسافات المعتمدة لدى مصلحة الضرائب، وهي تذكر \u2068IR-2025-128\u2069 للنصف الأول و\u2068IR-2026-29\u2069 للنصف الثاني. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
+سعر 2026 هو 72.5 سنتاً للميل من يناير إلى يونيو، و76 سنتاً من يوليو إلى ديسمبر، حدد الإشعار \u20682026-10\u2069 سعر السنة عند 72.5 سنتاً، ثم عدّل الإعلان \u20682026-11\u2069 ذلك الإشعار ورفع سعر العمل من 1 يوليو، ولهذا تحمل السنة الواحدة رقمين. وتُضاف المواقف والرسوم فوق ذلك لأنها ليست داخل السعر. أما الوقود والزيت والتأمين والإصلاحات والإطارات والتسجيل فداخل السعر، فلا تُخصم فاتورة أي منها مرة أخرى.
 
 القرار كله في سنة البداية. والقاعدة بنص المصلحة: لاستخدام السعر المعتمد لسيارة تملكها يجب أن تختاره في أول سنة تكون فيها السيارة متاحة للاستخدام في نشاطك، ثم تختار في السنوات التالية السعر المعتمد أو التكاليف الفعلية. هذا نص الموضوع 510 لدى المصلحة الذي يعيد صياغة المنشور 463.
 

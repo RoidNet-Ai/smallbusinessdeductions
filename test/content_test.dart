@@ -89,6 +89,7 @@ void main() {
       'maximis', 'utilis', 'summaris', 'criticis', 'authoris', 'capitalis',
       'standardis', 'specialis', 'subsidis', 'optimis', 'categoris',
       'memoris', 'itemis', 'finalis', 'normalis', 'analyse', 'practise',
+      'enrolment', 'instalment', 'judgement', 'grey', 'programme', 'travelling',
     ];
     final files = [
       ...Directory('lib/content')

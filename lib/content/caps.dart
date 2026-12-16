@@ -249,7 +249,7 @@ const Map<String, Cap> caps = {
     'ليلتان عمل بـ160 = 320؛ وليلة شخصية إضافية بـ160 = 0.',
   ),
   'd-travel-meals': Cap(
-    '50% of meals while travelling for business, and the meal has to be away from your home area.',
+    '50% of meals while traveling for business, and the meal has to be away from your home area.',
     '50% من الوجبات أثناء سفر العمل، ويجب أن تكون الوجبة خارج منطقتك.',
     'Meals of 96 over two days = 48 deductible.',
     'وجبات بـ96 على يومين = 48 قابلة للخصم.',

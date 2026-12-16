@@ -72,11 +72,11 @@ Pick one method and stay with it for the year. Switching back and forth to get t
     'الضرائب الربع سنوية بلا ذعر',
     'Work out the share of each payment that was never yours.',
     'احسب حصة كل دفعة لم تكن لك أصلاً.',
-    '''When you are self-employed nobody withholds tax for you, so you pay it in instalments during the year. The figure is an estimate: profit so far, annualised, with tax on top.
+    '''When you are self-employed nobody withholds tax for you, so you pay it in installments during the year. The figure is an estimate: profit so far, annualised, with tax on top.
 
 Start with net profit for the quarter, meaning what came in minus real business costs. Self-employment tax comes first in most systems: in the United States it is 15.3% on 92.35% of net profit, which is Social Security at 12.4% and Medicare at 2.9%. Then income tax applies at your own marginal rate on the same profit.
 
-A practical habit: every time a client pays, move a fixed share, often 25% to 30%, into a separate account. When the instalment is due the money is already there, and the calculation only tells you whether the share was right.
+A practical habit: every time a client pays, move a fixed share, often 25% to 30%, into a separate account. When the installment is due the money is already there, and the calculation only tells you whether the share was right.
 
 Keep the estimate honest. Underpaying by a lot can bring a penalty; overpaying just means a refund. If profit swings hard, recalculate each quarter rather than holding to a January guess.''',
     '''حين تعمل مستقلاً لا أحد يحجز الضريبة لك، فتدفعها أقساطاً خلال السنة. والرقم تقديري: الربح حتى الآن، مُسنَّماً على السنة، مع الضريبة فوقه.
