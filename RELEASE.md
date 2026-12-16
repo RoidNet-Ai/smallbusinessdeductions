@@ -2,8 +2,9 @@
 
 ## 1.0.0 (unreleased)
 
-First build: 64 deductions in 14 families with rules and proof, 5 guides,
-3 calculators, an expense log with CSV export, in English and Arabic.
+First build: 82 deductions in 17 families with rules, proof and two worked
+examples per family, 7 guides, a not-deductible screen, 3 calculators and an
+expense log with CSV export, in English and Arabic.
 
 Blocked before any store submission:
 
