@@ -93,7 +93,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
                           return _FamilyCard(
                             group: group,
                             count: count,
-                            width: (MediaQuery.sizeOf(context).width - 42) / 2,
+                            width: (MediaQuery.sizeOf(context).width - 50) / 2,
                             onTap: () => setState(() => _group = group.id),
                           );
                         },
@@ -257,7 +257,7 @@ class _RailFade extends StatelessWidget {
         begin: rtl ? Alignment.centerRight : Alignment.centerLeft,
         end: rtl ? Alignment.centerLeft : Alignment.centerRight,
         colors: const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
-        stops: const [0, 0.88, 1],
+        stops: const [0, 0.96, 1],
       ).createShader(rect),
       child: child,
     );

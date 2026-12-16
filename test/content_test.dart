@@ -5,6 +5,7 @@ import 'package:smallbusinessdeductions/content/deduction_mistakes.dart';
 import 'package:smallbusinessdeductions/content/family_examples_2.dart';
 import 'package:smallbusinessdeductions/content/family_steps.dart';
 import 'package:smallbusinessdeductions/content/guides.dart';
+import 'package:smallbusinessdeductions/content/guides_extra.dart';
 import 'package:smallbusinessdeductions/content/guides_more.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
@@ -84,7 +85,7 @@ void main() {
     for (final d in allDeductions) {
       ids.add(d.id);
     }
-    for (final g in [...guides, ...moreGuides]) {
+    for (final g in [...guides, ...moreGuides, ...extraGuides]) {
       ids.add(g.id);
     }
     for (final group in allGroups) {
@@ -123,7 +124,7 @@ void main() {
     }
     expect(guides.length, greaterThanOrEqualTo(5));
     expect(moreGuides.length, greaterThanOrEqualTo(2));
-    for (final guide in [...guides, ...moreGuides]) {
+    for (final guide in [...guides, ...moreGuides, ...extraGuides]) {
       expect(guide.bodyEn.split('\n').where((p) => p.trim().isNotEmpty).length,
           greaterThan(3),
           reason: guide.id);
@@ -167,7 +168,7 @@ void main() {
         check(step, g.id);
       }
     }
-    for (final guide in [...guides, ...moreGuides]) {
+    for (final guide in [...guides, ...moreGuides, ...extraGuides]) {
       check(guide.bodyAr, guide.id);
       check(guide.bodyEn, guide.id);
     }
