@@ -61,8 +61,10 @@ class _DeductionsTabState extends State<DeductionsTab> {
                     child: TextField(
                       onChanged: (value) => setState(() => _query = value),
                       decoration: InputDecoration(
-                        hintText: s['searchHintN']
-                            .replaceAll('{n}', '${library.length}'),
+                        hintText: s['searchHintN'].replaceAll(
+                          '{n}',
+                          '${library.length}',
+                        ),
                         prefixIcon: const Icon(Icons.search, size: 20),
                       ),
                     ),
@@ -77,41 +79,50 @@ class _DeductionsTabState extends State<DeductionsTab> {
                 SliverToBoxAdapter(
                   child: SizedBox(
                     height: 176,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: allGroups.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 10),
-                      itemBuilder: (context, i) {
-                        final group = allGroups[i];
-                        final count = library
-                            .where((d) => d.groupId == group.id)
-                            .length;
-                        return _FamilyCard(
-                          group: group,
-                          count: count,
-                          onTap: () => setState(() => _group = group.id),
-                        );
-                      },
+                    child: _RailFade(
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: allGroups.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
+                        itemBuilder: (context, i) {
+                          final group = allGroups[i];
+                          final count = library
+                              .where((d) => d.groupId == group.id)
+                              .length;
+                          return _FamilyCard(
+                            group: group,
+                            count: count,
+                            onTap: () => setState(() => _group = group.id),
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
                 SliverToBoxAdapter(child: SectionTitle(s['guideTitle'])),
                 SliverToBoxAdapter(
                   child: SizedBox(
-                    height: 178,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: _reads.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 10),
-                      itemBuilder: (context, i) => _ReadCard(guide: _reads[i]),
+                    height: 124,
+                    child: _RailFade(
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        itemCount: _reads.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 10),
+                        itemBuilder: (context, i) => _ReadCard(
+                          guide: _reads[i],
+                          width: MediaQuery.sizeOf(context).width - 34,
+                        ),
+                      ),
                     ),
                   ),
                 ),
                 SliverToBoxAdapter(
                   child: SectionTitle(
-                    _group == 'all' ? s['allDeductions'] : groupById(_group).name(isAr),
+                    _group == 'all'
+                        ? s['allDeductions']
+                        : groupById(_group).name(isAr),
                     trailing: '${visible.length}',
                   ),
                 ),
@@ -144,7 +155,8 @@ class _DeductionsTabState extends State<DeductionsTab> {
                       separatorBuilder: (_, _) => const SizedBox(height: 10),
                       itemBuilder: (context, i) {
                         final deduction = visible[i];
-                        final locked = !pro &&
+                        final locked =
+                            !pro &&
                             !Billing.freeGroups.contains(deduction.groupId);
                         return _DeductionTile(
                           deduction: deduction,
@@ -228,6 +240,29 @@ class _Hero extends StatelessWidget {
   }
 }
 
+/// A rail whose trailing edge fades out, so the next card looks like it
+/// continues off the screen instead of a word being sliced at the edge.
+class _RailFade extends StatelessWidget {
+  const _RailFade({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (rect) => LinearGradient(
+        begin: rtl ? Alignment.centerRight : Alignment.centerLeft,
+        end: rtl ? Alignment.centerLeft : Alignment.centerRight,
+        colors: const [Color(0xFFFFFFFF), Color(0xFFFFFFFF), Color(0x00FFFFFF)],
+        stops: const [0, 0.88, 1],
+      ).createShader(rect),
+      child: child,
+    );
+  }
+}
+
 class _FamilyCard extends StatelessWidget {
   const _FamilyCard({
     required this.group,
@@ -281,46 +316,66 @@ class _FamilyCard extends StatelessWidget {
 }
 
 class _ReadCard extends StatelessWidget {
-  const _ReadCard({required this.guide});
+  const _ReadCard({required this.guide, required this.width});
 
   final Guide guide;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     return InkWell(
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => GuidePage(guide: guide)),
-      ),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => GuidePage(guide: guide))),
       borderRadius: BorderRadius.circular(18),
       child: Container(
-        width: 236,
+        width: width,
         decoration: BoxDecoration(
           color: AppConfig.card,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: AppConfig.hair),
         ),
         padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SceneArt(Scene.book, height: 56, radius: 12),
-            const SizedBox(height: 8),
-            Expanded(
-              child: Text(
-                guide.title(isAr),
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.titleSmall?.copyWith(height: 1.22),
-              ),
+            SizedBox(
+              width: 92,
+              child: SceneArt(Scene.book, height: 92, radius: 12),
             ),
-            const SizedBox(height: 4),
-            Text(
-              s['readLabel'],
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: AppConfig.accent,
-                fontWeight: FontWeight.w700,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    guide.title(isAr),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(height: 1.22),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    guide.lead(isAr),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppConfig.muted,
+                      height: 1.3,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    s['readLabel'],
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: AppConfig.accent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -355,24 +410,33 @@ class _FamilyPanel extends StatelessWidget {
         children: [
           SceneArt(sceneForFamily(group.id), height: 116, radius: 14),
           const SizedBox(height: 12),
-          Text(s['workedExample'],
-              style: theme.textTheme.labelSmall
-                  ?.copyWith(color: AppConfig.accent)),
+          Text(
+            s['workedExample'],
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: AppConfig.accent,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(group.example(isAr), style: theme.textTheme.bodyMedium),
           if (second != null && second.length == 2) ...[
             const SizedBox(height: 12),
-            Text(s['workedExample2'],
-                style: theme.textTheme.labelSmall
-                    ?.copyWith(color: AppConfig.accent)),
+            Text(
+              s['workedExample2'],
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: AppConfig.accent,
+              ),
+            ),
             const SizedBox(height: 4),
             Text(second[isAr ? 1 : 0], style: theme.textTheme.bodyMedium),
           ],
           if (steps.isNotEmpty) ...[
             const SizedBox(height: 14),
-            Text(s['stepsTitle'],
-                style: theme.textTheme.labelSmall
-                    ?.copyWith(color: AppConfig.accent)),
+            Text(
+              s['stepsTitle'],
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: AppConfig.accent,
+              ),
+            ),
             const SizedBox(height: 6),
             for (var i = 0; i < steps.length; i++)
               Padding(
@@ -390,14 +454,14 @@ class _FamilyPanel extends StatelessWidget {
                       ),
                       child: Text(
                         '${i + 1}',
-                        style: theme.textTheme.labelSmall
-                            ?.copyWith(color: AppConfig.seed),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: AppConfig.seed,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(steps[i],
-                          style: theme.textTheme.bodyMedium),
+                      child: Text(steps[i], style: theme.textTheme.bodyMedium),
                     ),
                   ],
                 ),
@@ -439,8 +503,11 @@ class _DeductionTile extends StatelessWidget {
           children: [
             SizedBox(
               width: 62,
-              child: SceneArt(sceneForFamily(deduction.groupId),
-                  height: 62, radius: 12),
+              child: SceneArt(
+                sceneForFamily(deduction.groupId),
+                height: 62,
+                radius: 12,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(

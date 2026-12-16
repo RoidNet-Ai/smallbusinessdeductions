@@ -143,7 +143,7 @@ In 2026 the deduction also has a floor of 400 for a business with at least 1,000
 وفي 2026 للخصم حد أدنى 400 لنشاط له 1,000 على الأقل من الدخل المؤهل، فلا يبقى نشاط جانبي صغير بلا شيء.''',
   ),
   Guide(
-    'g-records',
+    'g-records-letter',
     'Records that answer a letter',
     'سجلات تجيب عن خطاب',
     'A receipt proves you spent it; a note proves why.',

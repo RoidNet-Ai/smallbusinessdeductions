@@ -65,6 +65,25 @@ void main() {
     }
   });
 
+  test('every id is unique across every content file', () {
+    final ids = <String>[];
+    for (final d in allDeductions) {
+      ids.add(d.id);
+    }
+    for (final g in [...guides, ...moreGuides]) {
+      ids.add(g.id);
+    }
+    for (final group in allGroups) {
+      ids.add('group-${group.id}');
+    }
+    final dupes = <String>{};
+    final seen = <String>{};
+    for (final id in ids) {
+      if (!seen.add(id)) dupes.add(id);
+    }
+    expect(dupes, isEmpty, reason: dupes.join(', '));
+  });
+
   test('every mistake key is a real write-off, and the wording matches', () {
     final ids = {for (final d in allDeductions) d.id};
     for (final key in deductionMistakes.keys) {
