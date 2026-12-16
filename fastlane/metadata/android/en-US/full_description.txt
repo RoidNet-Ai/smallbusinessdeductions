@@ -1,26 +1,42 @@
-Small Business Tax Deductions is the write-off reference you can actually use: 82 deductions in 17 families, each with what it covers, the rule that limits it, two worked examples, and the record that defends it if anyone asks.
+Every write-off a small business can claim, with the number that caps it, the arithmetic worked out in dollars, and the proof that answers the question later.
 
-Everything is offline, in English and Arabic, with no account and no sign-up.
+Built for freelancers, contractors and one-person businesses filing a Schedule C in the United States.
 
-82 DEDUCTIONS, 17 FAMILIES
-Vehicle and mileage, home office, equipment and supplies, software and tools, marketing, professional fees, business travel, meals, education, insurance, retirement and health, bank and finance, start-up costs, contractors, premises, payroll, and gifts and promo. Each entry is short and specific: what counts, what the limit is, and what to keep.
+WHAT IS INSIDE
 
-TWO WORKED EXAMPLES PER FAMILY
-Every family shows the arithmetic twice, with different numbers, so you can see which method wins before you use it: the actual-cost home office against the simplified one, the mileage rate against real running costs, ten gifts against the 25 dollar limit.
+150 write-offs across 23 families, from mileage and the home office to depreciation, inventory, shipping and platform fees.
 
-THE TOOLS THAT DO THE MATHS
-Mileage at the published rate, with the US business rate built in for 2023 through 2026 and your own rate allowed. The simplified home office at 5 dollars a square foot, capped at 300 square feet. A quarterly set-aside estimate that adds self-employment tax and income tax at your own rate, so the money is there when the instalment is due.
+Every write-off in five short steps: what it covers, the cap, the worked numbers, what to keep, the mistake to avoid.
 
-SEVEN GUIDES
-How a deduction actually works, the rate or the real costs for mileage, simplified or actual for the home office, quarterly tax without the panic, what to keep and for how long, the folder that answers a letter, and the first year month by month.
+Two worked examples for every family, with the dollars shown.
 
-WHAT YOU CANNOT CLAIM
-Ten claims that fail in an audit, why each one fails, and the honest alternative, from commuting to a room that is not used only for work.
+A whole return walked line by line: 94,800 of receipts down to the self-employment tax and the 20% qualified business income deduction.
 
-AN EXPENSE LOG
-Log an expense in one tap, see totals by family, and export a CSV at the end of the year for whoever files for you. It stays on the phone.
+A second return for a product business: stock, shipping and platform fees, from 114,000 of sales to 8,346 of profit.
 
-FREE AND PRO
-The vehicle and home-office families, the guides, the not-deductible screen and the whole log are free forever. Pro opens the other fifteen families and removes ads.
+Three calculators: mileage at the published 2026 rates, the simplified home office, and a quarterly set-aside that splits self-employment tax from income tax.
 
-This app is general guidance, not tax advice. Rules and rates differ by country and change every year: check the current figure with your tax office or accountant before you file.
+An expense log with a CSV export for your accountant.
+
+A list of what does not hold up, and the honest alternative for each one.
+
+English and Arabic, with Latin digits in both. Everything stays on your phone: no account, no upload.
+
+WHY THE NUMBERS MATTER
+
+A deduction is not a discount on your tax. It lowers the profit you are taxed on, so a 1,000 write-off at a 22% rate saves 220, not 1,000. The app shows that arithmetic on every entry, so you can see what a claim is worth before you spend an afternoon finding receipts.
+
+WHY ONE YEAR SHOWS TWO MILEAGE RATES
+
+The IRS raised the business rate from 72.5 to 76 cents on 1 July 2026. The rate follows the month you drove, and the app says so wherever a rate appears.
+
+FOR THE JANUARY TO APRIL WINDOW
+
+January: pick the year and open the mileage log.
+February: photograph receipts into the log by family.
+March: work the families you have not claimed before, and check the caps.
+April: the quarterly estimate shows what to set aside before the deadline.
+
+IMPORTANT
+
+This app is general guidance, not tax advice. Rules, caps and rates differ by country and change every year. Check the current figure with the IRS or your accountant before you file. Figures are US federal rules for the 2026 tax year.

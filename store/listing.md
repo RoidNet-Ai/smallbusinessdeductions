@@ -109,3 +109,15 @@ store/frames holds this app's own screens in both languages; store/art.py
 composes them on the approved pattern at 1320x2868, 1179x2556 and 2072x2752,
 plus header, search and the Play feature graphic. Play phone shots sit on a
 1080x1920 canvas because Play rejects a ratio above 2:1.
+
+## Draft metadata files
+
+Written as drafts only, nothing uploaded or submitted:
+- `fastlane/metadata/android/en-US|ar/` title, short description, full description
+- `fastlane/metadata/ios/en-US|ar/` name, subtitle, keywords, description,
+  promotional text, release notes
+
+Play title 29 characters, short description 60, full description 2,254
+(characters, under the 4,000 cap). iOS name 30, subtitle 26, keyword field 95
+characters with no word from the name or subtitle. No superlatives, no
+"ad-free", the plain not-tax-advice warning kept in both languages.
