@@ -23,9 +23,27 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import palette as P  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, "assets", "fonts")
 LOCALE_DIR = {"en": "en-US", "ar": "ar"}
+
+
+_BRAND = None
+
+
+def brand_colours():
+    """The sheet's colours, from this app's own theme rather than the config.
+
+    art_config.json keeps the copy; the colour comes from lib/core/app_config.dart
+    so this sheet cannot wear another app's palette.
+    """
+    global _BRAND
+    if _BRAND is None:
+        _BRAND = P.brand('seed', 'accent')
+    return _BRAND
 
 
 def font(name, size):
@@ -257,7 +275,7 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None,
     headline = fill(headline)
     subline = fill(subline)
     is_ar = lang == "ar"
-    brand = cfg["brand"]
+    brand = brand_colours()
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
     w, h = size
     img = glow(img, w * 0.86, h * 0.06, w * 0.55, brand["glow"], 70)
@@ -298,7 +316,7 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None,
 
 def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
     is_ar = lang == "ar"
-    brand = cfg["brand"]
+    brand = brand_colours()
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
     w, h = size
     img = glow(img, w * 0.72, h * 0.1, w * 0.5, brand["glow"], 66)
@@ -329,7 +347,7 @@ def compose_feature(size, cfg, lang, headline, subline):
     headline = fill(headline)
     subline = fill(subline)
     is_ar = lang == "ar"
-    brand = cfg["brand"]
+    brand = brand_colours()
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
     w, h = size
     img = glow(img, w * 0.9, h * 0.1, w * 0.5, brand["glow"], 60)
