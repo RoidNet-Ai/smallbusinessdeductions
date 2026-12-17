@@ -28,7 +28,16 @@ import palette as P  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT_DIR = os.path.join(ROOT, "assets", "fonts")
-LOCALE_DIR = {"en": "en-US", "ar": "ar"}
+# Play's locale code for Arabic is "ar"; Apple's is "ar-SA". The two
+# stores are fed from different folders, so the split is deliberate.
+SHOT_DIR = {"en": "en-US", "ar": "ar-SA"}
+PLAY_DIR = {"en": "en-US", "ar": "ar"}
+
+
+# Play takes eight screenshots and Apple ten. The two dropped for Play are
+# the frames whose message another frame already makes; the App Store set
+# above is unchanged, so it still carries them.
+PLAY_SKIP = ('05-mileage', '09-home-office')
 
 
 _BRAND = None
@@ -376,7 +385,8 @@ def main():
 
     langs = [args.only] if args.only else ["en", "ar"]
     for lang in langs:
-        locale = LOCALE_DIR[lang]
+        locale = SHOT_DIR[lang]
+        play_locale = PLAY_DIR[lang]
         frames_dir = os.path.join(ROOT, "store", "frames", lang)
         out_phone = os.path.join(ROOT, "fastlane", "screenshots", locale, "designed")
         out_1179 = os.path.join(ROOT, "fastlane", "screenshots", locale,
@@ -415,20 +425,22 @@ def main():
         # Play rejects anything longer than 2:1, and the designed frame is
         # 2.17:1, so each one is set on a brand canvas at 1080x1920.
         play_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
-                                locale, "images", "phoneScreenshots")
+                                play_locale, "images", "phoneScreenshots")
         os.makedirs(play_dir, exist_ok=True)
         for old in os.listdir(play_dir):
             os.remove(os.path.join(play_dir, old))
-        for index in range(1, len(cfg["frames"]) + 1):
+        published = [(i, f) for i, f in enumerate(cfg["frames"], start=1)
+                     if f["file"] not in PLAY_SKIP]
+        for play_index, (index, _frame) in enumerate(published, start=1):
             shot = Image.open(os.path.join(out_phone, f"{index:02d}.png"))
             canvas = gradient((1080, 1920), cfg["brand"]["top"],
                               cfg["brand"]["bottom"])
             scaled = shot.resize((int(shot.width * 1920 / shot.height), 1920),
                                  Image.LANCZOS)
             canvas.paste(scaled, ((1080 - scaled.width) // 2, 0))
-            canvas.save(os.path.join(play_dir, f"{index:02d}.png"))
+            canvas.save(os.path.join(play_dir, f"{play_index:02d}.png"))
         feature_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
-                                   locale, "images")
+                                   play_locale, "images")
         os.makedirs(feature_dir, exist_ok=True)
         compose_feature((1024, 500), cfg, lang, cfg["feature"][lang]["headline"],
                         cfg["feature"][lang]["subline"]).save(
