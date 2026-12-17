@@ -63,7 +63,11 @@ class Billing {
       Package? match(String id) {
         for (final p in available) {
           final storeId = p.storeProduct.identifier;
-          if (storeId == id || storeId.startsWith('$id:')) return p;
+          if (storeId == id ||
+              storeId.startsWith('$id:') ||
+              storeId.endsWith('.$id')) {
+            return p;
+          }
         }
         return null;
       }
