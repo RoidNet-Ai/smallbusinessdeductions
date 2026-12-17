@@ -12,6 +12,17 @@ if (keystorePropertiesFile.exists()) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// The AdMob application id for this app. It is empty when the property is
+// absent or malformed: with an empty id the manifest carries no usable
+// publisher and AdConfig.isConfigured is false, so the SDK is never
+// initialised and the app runs with ads off. A build never falls back to
+// Google's test publisher.
+val admobAppId: String =
+    (project.findProperty("ADMOB_APP_ID_ANDROID") as String?)
+        ?.trim()
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: ""
+
 android {
     namespace = "com.roidnet.smallbusinessdeductions"
     compileSdk = 37
@@ -25,6 +36,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.roidnet.smallbusinessdeductions"
+        manifestPlaceholders["admobAppId"] = admobAppId
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

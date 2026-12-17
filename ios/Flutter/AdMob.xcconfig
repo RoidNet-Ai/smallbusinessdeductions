@@ -1,0 +1,5 @@
+// The AdMob application id for this app, from its own record on the AdMob
+// account (pub-1953373847953177). Empty means ads stay off; Info.plist
+// reads it as GADApplicationIdentifier through Debug.xcconfig and
+// Release.xcconfig.
+ADMOB_APP_ID = ca-app-pub-1953373847953177~1752827996
