@@ -4,6 +4,10 @@ import 'package:material_ui/material_ui.dart';
 class AppConfig {
   AppConfig._();
 
+  static final scheduleCInstructions = Uri.https(
+    'www.irs.gov', '/instructions/i1040sc', {'utm_source': 'smallbusinessdeductions'},
+  );
+
   static const String appNameEn = 'Small Business Tax Deductions';
   static const String appNameAr = 'خصومات المشاريع الصغيرة';
 

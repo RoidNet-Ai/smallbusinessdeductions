@@ -115,7 +115,7 @@ Once a year, Form 940 covers federal unemployment. The tax is 6.0 percent of the
 
 By 31 January, or the next business day when that falls on a weekend, each employee gets a W-2, and the same figures go to the Social Security Administration with a W-3. A copy of every W-2 goes in the folder that answers a letter.
 
-Anyone you pay as a contractor rather than an employee is a different track: no withholding, and a 1099-NEC once they pass 600 dollars in the year, with a W-9 collected before the first payment. Getting that wrong, calling an employee a contractor, is the expensive mistake: the employment taxes come back with penalties attached.
+For contractor payments in 2026, check whether the general 2,000 Form 1099-NEC threshold and rules on payment method apply. Keep payee records and confirm whether the worker is a contractor rather than an employee.
 
 Add workers compensation cover before the first day of work. In most states it is required from the first employee, and it is the one item on this list that cannot be fixed after an injury.
 
@@ -134,7 +134,7 @@ Then put the dates on one page and keep it where you will see it: the quarterly 
 
 وقبل 31 يناير، أو أول يوم عمل بعده إن وقع في عطلة نهاية الأسبوع، يأخذ كل موظف نموذجه W-2، وتذهب الأرقام نفسها إلى إدارة الضمان الاجتماعي مع النموذج W-3. ونسخة من كل W-2 تدخل الملف الذي يجيب عن أي خطاب.
 
-ومن تدفع له كمتعاقد لا كموظف مسار آخر: لا حجز، ونموذج 1099 إذا تجاوز 600 دولار في السنة، مع جمع W-9 قبل أول دفعة. والخطأ هنا، أي أن تسمي الموظف متعاقداً، هو الخطأ المكلف: تعود ضرائب التوظيف ومعها غرامات.
+في دفعات المتعاقدين لعام 2026، تحقّق من انطباق الحد العام البالغ 2,000 لنموذج Form 1099-NEC ومن قواعد طريقة الدفع. احفظ سجلات المستفيدين وتحقّق من تصنيف العامل كمتعاقد لا موظف.
 
 وأضف تأمين إصابات العمل قبل أول يوم عمل. في معظم الولايات هو مطلوب من أول موظف، وهو البند الوحيد في هذه القائمة الذي لا يمكن إصلاحه بعد وقوع الإصابة.
 

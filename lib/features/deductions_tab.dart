@@ -5,6 +5,7 @@ import '../content/family_examples_2.dart';
 import '../content/guides.dart';
 import '../content/guides_more.dart';
 import '../content/library.dart';
+import '../content/return_examples.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
@@ -54,7 +55,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
           builder: (context, pro, _) {
             return CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(child: _Hero(count: library.length)),
+                const SliverToBoxAdapter(child: _Hero()),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
@@ -187,53 +188,42 @@ class _DeductionsTabState extends State<DeductionsTab> {
   }
 }
 
-List<Guide> get _reads => [...guides.take(2), ...moreGuides.take(2)];
+List<Guide> get _reads => [...guides.take(2), ...moreGuides.where((g) => g.id == productReturn.id || g.id == 'g-se-qbi')];
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.count});
-
-  final int count;
+  const _Hero();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppConfig.seed,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+      child: Material(
+        color: AppConfig.seed,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              s['heroKicker'],
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: AppConfig.brass,
-                letterSpacing: 1.4,
+            const SceneArt(Scene.hero, height: 138, radius: 0),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s['returnLandingTitle'], style: theme.textTheme.headlineSmall?.copyWith(color: Colors.white)),
+                  const SizedBox(height: 6),
+                  Text(s['returnLandingSub'], style: theme.textTheme.bodyMedium?.copyWith(color: Colors.white)),
+                  const SizedBox(height: 10),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => GuidePage(guide: photographyReturn.guide),
+                    )),
+                    child: Text(s['returnWalkthrough']),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 10),
-            Text(
-              s['heroTitle'],
-              style: theme.textTheme.displaySmall?.copyWith(
-                color: Colors.white,
-                fontSize: 30,
-                height: 1.06,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              s['heroSub'],
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: Colors.white.withValues(alpha: 0.78),
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: 6),
-            SceneArt(Scene.hero, height: 150, radius: 16),
           ],
         ),
       ),

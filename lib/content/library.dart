@@ -20,6 +20,7 @@ List<Deduction> get allDeductions => [
       ...shippingDeductions,
       ...digitalDeductions,
       ...extraDeductions,
+      ...returnDeductions,
     ];
 
 Group groupById(String id) => allGroups.firstWhere(

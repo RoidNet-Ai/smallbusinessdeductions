@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/return_examples.dart';
 import '../core/app_config.dart';
 import '../core/strings.dart';
 import '../models.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
+import 'return_walkthrough.dart';
 
 /// A long read: one picture, one lead, then the paragraphs with air between
 /// them so a page of tax prose stays readable on a phone.
@@ -15,6 +17,8 @@ class GuidePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final example = returnExampleFor(guide.id);
+    if (example != null) return ReturnWalkthrough(example: example);
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final paragraphs = guide

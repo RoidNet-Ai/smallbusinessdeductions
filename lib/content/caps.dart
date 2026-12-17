@@ -14,6 +14,31 @@ class Cap {
 }
 
 const Map<String, Cap> caps = {
+  'd-live-interpreter': Cap(
+    'Use the business portion only and check contractor reporting separately for the correct year.',
+    'احتسب حصة العمل فقط، وراجع متطلبات الإبلاغ عن المتعاقدين منفصلةً للسنة الصحيحة.',
+    'Two business demo sessions at 175 each = 350. A separate 90 personal interpreting session is excluded.',
+    'جلستا عرض للعمل بسعر 175 لكل منهما = 350. لا تدخل جلسة ترجمة شخصية منفصلة بقيمة 90.',
+  ),
+  'd-market-booth-rent': Cap(
+    'Do not include a refundable deposit in the rent expense. Separate any amount covering multiple years.',
+    'لا تدخل التأمين القابل للرد في مصروف الإيجار. افصل أي دفعة تغطي أكثر من سنة.',
+    'Booth rent of 440 plus a refundable 100 deposit means 440 of rent, not 540.',
+    'إيجار جناح 440 وتأمين قابل للرد 100 يعنيان إيجارًا قدره 440، لا 540.',
+  ),
+  'd-demo-captioning': Cap(
+    'Count only business deliverables and any business-use portion you can support with records.',
+    'احتسب مخرجات العمل والأجزاء التجارية التي تستطيع إثباتها بالسجلات فقط.',
+    'Three customer-demo files at 80 each = 240; a 60 transcript for a personal event is left out.',
+    '3 ملفات لعروض العملاء بسعر 80 للملف = 240. لا يدخل تفريغ فعالية شخصية بقيمة 60.',
+  ),
+  'd-test-equipment-rental': Cap(
+    'Use the business share only. A refundable security deposit is not a rental charge.',
+    'احتسب حصة العمل فقط. مبلغ التأمين القابل للرد ليس رسم إيجار.',
+    'A sensor rented for 3 business days at 95 per day = 285, excluding a refundable 150 deposit.',
+    'استئجار جهاز استشعار لمدة 3 أيام عمل بسعر 95 لليوم = 285، دون تأمين قابل للرد قدره 150.',
+  ),
+
   'd-mileage': Cap(
     'No dollar cap. You cannot switch to the rate after claiming actual costs for the same car, or after taking bonus depreciation on it.',
     'لا يوجد سقف مبلغ. لا يمكنك التحول إلى السعر بعد المطالبة بالتكاليف الفعلية للسيارة نفسها، أو بعد أخذ استهلاك إضافي عليها.',
@@ -399,14 +424,14 @@ const Map<String, Cap> caps = {
     'مساعد افتراضي بـ15 للساعة لعشرين ساعة شهرياً = 3600 سنوياً.',
   ),
   'd-commissions': Cap(
-    'No cap, and a commission paid to a contractor over 600 in a year needs a 1099-NEC.',
-    'لا سقف، والعمولة المدفوعة لمتعاقد تزيد على 600 في السنة تتطلب نموذج 1099-NEC.',
+    'Check Form 1099-NEC separately. For 2026 the general threshold for qualifying nonemployee payments is 2,000, subject to the IRS rules on payees and payment methods.',
+    'راجع Form 1099-NEC منفصلًا. الحد العام للدفعات المؤهلة لغير الموظفين في 2026 هو 2,000، وفق قواعد IRS المتعلقة بالمستفيدين وطريقة الدفع.',
     'A 2,000 sale at 10% commission = 200.',
     'بيع بـ2000 بعمولة 10% = 200.',
   ),
   'd-freelancers': Cap(
-    'No cap for freelancers you hire, but each one paid 600 or more needs a 1099-NEC and a W-9 on file.',
-    'لا سقف للمستقلين الذين توظفهم، لكن كل من دُفع له 600 أو أكثر يحتاج 1099-NEC ونموذج W-9.',
+    'Check Form 1099-NEC separately. For 2026 the general threshold for qualifying nonemployee payments is 2,000, subject to the IRS rules on payees and payment methods.',
+    'راجع Form 1099-NEC منفصلًا. الحد العام للدفعات المؤهلة لغير الموظفين في 2026 هو 2,000، وفق قواعد IRS المتعلقة بالمستفيدين وطريقة الدفع.',
     'A 1,500 designer and a 700 copywriter = 2,200, and two 1099s in January.',
     'مصمم بـ1500 وكاتب بـ700 = 2200، ونموذجا 1099 في يناير.',
   ),
@@ -621,18 +646,6 @@ const Map<String, Cap> caps = {
     '2,000 of supplies plus 160 of sales tax = 2,160 of cost.',
     'مستلزمات بـ2000 مع 160 ضريبة مبيعات = 2160 تكلفة.',
   ),
-  'd-tax-penalties': Cap(
-    'No cap, but the penalty is not deductible against the tax it relates to.',
-    'لا سقف، لكن الغرامة لا تُخصم من الضريبة التي تتعلق بها.',
-    'A 25 late-filing penalty and 8 of interest = 33 deductible as a business cost.',
-    'غرامة تأخير 25 وفوائد 8 = 33 تُخصم كتكلفة تجارية.',
-  ),
-  'd-estimate-penalty': Cap(
-    'No cap, and it is avoidable: four equal payments of last year\'s tax is the safe harbour for most small businesses.',
-    'لا سقف، ويمكن تجنبها: أربع دفعات متساوية بقيمة ضريبة السنة الماضية هي مبلغ الأمان لمعظم الأنشطة الصغيرة.',
-    'Underpaying by 3,000 across the year cost 96 in penalty = 96 deductible.',
-    'نقص الدفع بـ3000 على مدار السنة كلف 96 غرامة = 96 قابلة للخصم.',
-  ),
   'd-permits': Cap(
     'No cap for a permit the business needs; a multi-year permit can be spread over its term.',
     'لا سقف لتصريح يحتاجه النشاط؛ والتصريح متعدد السنوات يوزع على مدته.',
@@ -791,8 +804,8 @@ const Map<String, Cap> caps = {
     'تخزين ونطاق بـ25 شهرياً = 300 سنوياً.',
   ),
   'd-affiliate': Cap(
-    'No cap, but one person paid over 600 in a year needs a 1099-NEC.',
-    'لا سقف، لكن من يُدفع له أكثر من 600 في السنة يحتاج 1099-NEC.',
+    'Check Form 1099-NEC separately. For 2026 the general threshold for qualifying nonemployee payments is 2,000, subject to the IRS rules on payees and payment methods.',
+    'راجع Form 1099-NEC منفصلًا. الحد العام للدفعات المؤهلة لغير الموظفين في 2026 هو 2,000، وفق قواعد IRS المتعلقة بالمستفيدين وطريقة الدفع.',
     '40 sales at 25 of commission = 1,000 of payouts.',
     '40 بيعاً بعمولة 25 = 1000 دفعات.',
   ),
@@ -804,8 +817,8 @@ const Map<String, Cap> caps = {
     'إيجار 420 شهرياً لسيارة تُستخدم 80% للعمل = 336 شهرياً، أي 4032 في السنة.',
   ),
   'd-vehicle-registration': Cap(
-    'Business share only. Penalties for late registration are deductible; parking fines are not.',
-    'حصة النشاط فقط. غرامات تأخير التسجيل تُخصم، ومخالفات الوقوف لا تُخصم.',
+    'Business share of an eligible registration charge only. Do not include late penalties or parking fines.',
+    'حصة النشاط من رسم التسجيل المؤهل فقط. لا تشمل غرامات التأخير أو مخالفات الوقوف.',
     'Registration 180 and inspection 45 on a car used 60% for work = 135.',
     'تسجيل 180 وفحص 45 لسيارة تُستخدم 60% للعمل = 135.',
   ),
@@ -822,8 +835,8 @@ const Map<String, Cap> caps = {
     'جناح 1200 وبناء منصة 900 وبطاقات 150 = 2250 للمعرض.',
   ),
   'd-influencer': Cap(
-    'No cap for the fee, but one creator paid 600 or more in a year needs a 1099-NEC.',
-    'لا سقف للأجر، لكن منشئ المحتوى الذي يُدفع له 600 أو أكثر في السنة يحتاج 1099-NEC.',
+    'Check Form 1099-NEC separately. For 2026 the general threshold for qualifying nonemployee payments is 2,000, subject to the IRS rules on payees and payment methods.',
+    'راجع Form 1099-NEC منفصلًا. الحد العام للدفعات المؤهلة لغير الموظفين في 2026 هو 2,000، وفق قواعد IRS المتعلقة بالمستفيدين وطريقة الدفع.',
     'Three posts at 400 = 1,200, plus 180 of product given free.',
     'ثلاثة منشورات بـ400 = 1200، مع 180 منتجاً مجانياً.',
   ),

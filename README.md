@@ -8,7 +8,7 @@ build, the art and the copy.
 
 ## What is in it
 
-- 150 deductions in 23 families (vehicle, home office, equipment, software,
+- 152 deductions in 23 families (vehicle, home office, equipment, software,
   marketing, professional fees, travel, meals, education, insurance,
   retirement, bank and finance, start-up, contractors, premises, payroll,
   gifts, depreciation, inventory, business taxes, records and admin, shipping,
@@ -24,7 +24,7 @@ build, the art and the copy.
   room, a trip with a weekend inside it, one account for the business, the
   two numbers that stop the underpayment penalty, the receipt habit, and the
   yearly sweep of subscriptions.
-- A not-deductible screen: 10 claims that fail, with the alternative.
+- A not-deductible screen: 11 claims that fail, with the alternative.
 - 3 calculators: mileage at the published rate (2023 to 2026, both 2026 rates),
   the simplified home office (5 dollars a square foot, capped at 300), and a
   quarterly set-aside estimate (self-employment tax plus income tax at the

@@ -21,6 +21,10 @@ class AppStrings {
     'homeTools': ['Rates', 'الأسعار'],
     'homeSaved': ['Saved', 'المحفوظات'],
     'homeChecklist': ['Guides', 'الأدلة'],
+    'returnWalkthrough': ['Work through Schedule C', 'خطوات Schedule C'],
+    'returnLandingTitle': ['From receipts to net profit', 'من الإيصالات إلى صافي الربح'],
+    'returnLandingSub': ['Follow a 2026 US example, one step at a time.', 'تابع مثالًا أمريكيًا لعام 2026، خطوة بخطوة.'],
+    'returnIrsSource': ['IRS Schedule C instructions', 'تعليمات Schedule C من IRS'],
     'settings': ['Settings', 'الإعدادات'],
     'language': ['Language', 'اللغة'],
     'english': ['English', 'الإنجليزية'],
@@ -152,8 +156,8 @@ class AppStrings {
       'فئتان كاملتان من الخصومات والأدلة والسجل مجانية للأبد.',
     ],
     'paywallPro': [
-      'Pro opens all 150 write-offs, with the cap that limits each one, the numbers worked out, and the proof to keep.',
-      'يفتح Pro الخصومات كلها، 150 خصماً، مع الحد الذي يقيّد كل واحد منها، والأرقام محلولة، والإثبات الذي تحفظه.',
+      'Pro opens all {n} write-offs, with the cap that limits each one, the numbers worked out, and the proof to keep.',
+      'يفتح Pro الخصومات كلها، {n} خصماً، مع الحد الذي يقيّد كل واحد منها، والأرقام محلولة، والإثبات الذي تحفظه.',
     ],
     'paywallYearly': ['Yearly', 'سنوي'],
     'paywallLifetime': ['Lifetime', 'مدى الحياة'],
@@ -233,8 +237,8 @@ class AppStrings {
     'toolNotDeductible': ['Not deductible', 'غير القابل للخصم'],
     'notDeductibleTitle': ['What you cannot claim', 'ما لا يمكن المطالبة به'],
     'notDeductibleLead': [
-      'Ten claims that fail in an audit, why each one fails, and the honest alternative.',
-      'عشر مطالبات تسقط في التدقيق، ولماذا تسقط كل واحدة، والبديل الصادق.'
+      '{n} claims that fail in an audit, why each one fails, and the honest alternative.',
+      '{n} مطالبة لا تصمد في التدقيق، ولماذا تفشل كل واحدة، والبديل الصادق.'
     ],
     'insteadLabel': ['Instead', 'البديل'],
     'workedExample2': ['A second case', 'حالة ثانية'],

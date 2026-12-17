@@ -1,6 +1,22 @@
 /// The mistake people make on each of the most-used deductions, and the fix.
 /// Keyed by deduction id; every line is authored, not generated.
 const Map<String, List<String>> deductionMistakes = {
+  'd-live-interpreter': [
+    'The mistake: counting the entire language-services bill. The fix: separate business sessions from personal sessions.',
+    'الخطأ: احتساب فاتورة خدمات اللغة كلها. الصواب: افصل جلسات العمل عن الجلسات الشخصية.',
+  ],
+  'd-market-booth-rent': [
+    'The mistake: recording the total payment as rent. The fix: leave the refundable deposit separate and keep the event invoice.',
+    'الخطأ: تسجيل المبلغ المدفوع كله كإيجار. الصواب: افصل التأمين القابل للرد واحفظ فاتورة المعرض.',
+  ],
+  'd-demo-captioning': [
+    'The mistake: treating a whole creative bundle as captioning. The fix: keep separate prices and verify which amounts are current expenses.',
+    'الخطأ: اعتبار حزمة إنتاج كاملة رسوم ترجمة نصية. الصواب: افصل الأسعار وتحقّق مما يُعدّ مصروفًا للسنة الحالية.',
+  ],
+  'd-test-equipment-rental': [
+    'The mistake: treating purchase installments as rent. The fix: read the ownership terms before classifying the payments.',
+    'الخطأ: تسجيل أقساط الشراء كأجرة. الصواب: راجع بنود الملكية قبل تصنيف المدفوعات.',
+  ],
   'd-mileage': [
     'The mistake: writing the log at year end from memory. The fix: one line per trip, written the day you drive.',
     'الخطأ: كتابة السجل آخر السنة من الذاكرة. الصواب: سطر لكل رحلة يُكتب يوم القيادة.',
@@ -125,14 +141,6 @@ const Map<String, List<String>> deductionMistakes = {
     'The mistake: deducting the sales tax you collected from customers and sent on. The fix: only tax you paid on your own business purchases counts.',
     'الخطأ: خصم ضريبة المبيعات التي جمعتها من العملاء وأرسلتها. الصواب: تُخصم الضريبة التي دفعتها أنت على مشتريات نشاطك فقط.',
   ],
-  'd-tax-penalties': [
-    'The mistake: claiming a penalty that came from a personal return. The fix: penalties and interest on business taxes are deductible; the same charges on your own return are not.',
-    'الخطأ: خصم غرامة نشأت من إقرارك الشخصي. الصواب: الغرامات والفوائد على ضرائب النشاط تُخصم، أما مثلها على إقرارك الشخصي فلا.',
-  ],
-  'd-estimate-penalty': [
-    'The mistake: claiming the underpayment penalty on your personal estimates as a business cost. The fix: only the business share of what you paid late, and only the business part of the penalty.',
-    'الخطأ: خصم غرامة نقص الدفعات المقدرة الشخصية كتكلفة نشاط. الصواب: حصة النشاط فقط مما دفعته متأخراً، وحصة النشاط من الغرامة.',
-  ],
   'd-permits': [
     'The mistake: claiming a drivers license or a personal license fee. The fix: the permit has to be required for the work you do, and renewed for that work.',
     'الخطأ: خصم رخصة قيادة أو رسم رخصة شخصية. الصواب: التصريح يجب أن يكون مطلوباً للعمل الذي تؤديه ومجدّداً من أجله.',
@@ -206,8 +214,8 @@ const Map<String, List<String>> deductionMistakes = {
     'الخطأ: خصم استضافة لصور وملفات شخصية. الصواب: المساحة التي تحفظ ملفات تسلّمها للعملاء، وحصتها المستخدمة فعلاً لذلك.',
   ],
   'd-affiliate': [
-    'The mistake: paying affiliates with no record of who was paid and for what. The fix: a form from each payee before the first payment, and a 1099-NEC once they pass 600 in a year.',
-    'الخطأ: دفع عمولات بلا سجل لمن دُفع وبأي مقابل. الصواب: نموذج من كل مستفيد قبل أول دفعة، ونموذج 1099 إذا تجاوز 600 في السنة.',
+    'The mistake: paying affiliates without tracking how they were paid. The fix: keep payee and payment records and check the correct-year IRS 1099-NEC instructions.',
+    'الخطأ: دفع عمولات من دون تسجيل المستفيدين وطريقة الدفع. الصواب: احتفظ بسجل المستفيدين وراجع تعليمات مصلحة الضرائب لنموذج 1099 للسنة الصحيحة.',
   ],
   'd-app-development': [
     'The mistake: expensing a whole build that will earn for years, or claiming hours you never paid. The fix: money spent only, and a build with lasting value spread over its life.',
@@ -534,8 +542,8 @@ const Map<String, List<String>> deductionMistakes = {
     'الخطأ: خصم أقساط الإيجار والسعر المعتمد معاً. الصواب: التكاليف الفعلية للسيارة المستأجرة أو السعر طوال الإيجار، لا الاثنان.',
   ],
   'd-vehicle-registration': [
-    'The mistake: claiming the registration of a car used mostly personally. The fix: the business share, and a penalty for late registration is still deductible.',
-    'الخطأ: خصم تسجيل سيارة معظم استخدامها شخصي. الصواب: حصة النشاط، وغرامة التأخير تبقى قابلة للخصم.',
+    'The mistake: claiming the registration of a car used mostly personally. The fix: use the business share of eligible registration fees and keep fines and late penalties out.',
+    'الخطأ: خصم تسجيل سيارة معظم استخدامها شخصي. الصواب: حصة النشاط من رسوم التسجيل المؤهلة فقط، دون الغرامات.',
   ],
   'd-equipment-rental': [
     'The mistake: claiming a long rental that ends in ownership as a rent. The fix: that is a purchase and is depreciated, not expensed.',

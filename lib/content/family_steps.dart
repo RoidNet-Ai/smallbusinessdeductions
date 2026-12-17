@@ -199,13 +199,13 @@ const Map<String, FamilySteps> familySteps = {
       'Get a W-9 from each contractor before the first payment, not after the year ends.',
       'Keep the invoice and the proof of payment together, so each payment has two documents behind it.',
       'Add up what each person was paid in the year, once, in one place.',
-      'Send a 1099-NEC to anyone paid 600 or more, and keep a copy in the same folder.',
+      'Check Form 1099-NEC separately. For 2026 the general threshold for qualifying nonemployee payments is 2,000, subject to the IRS rules on payees and payment methods.',
     ],
     [
       'احصل على W-9 من كل متعاقد قبل أول دفعة، لا بعد نهاية السنة.',
       'احفظ الفاتورة وإثبات الدفع معاً، فلكل دفعة مستندان وراءها.',
       'اجمع ما دُفع لكل شخص في السنة، مرة واحدة وفي مكان واحد.',
-      'وأرسل 1099 إلى كل من تجاوز 600، واحفظ نسخة في المجلد نفسه.',
+      'راجع Form 1099-NEC منفصلًا. الحد العام للدفعات المؤهلة لغير الموظفين في 2026 هو 2,000، وفق قواعد IRS المتعلقة بالمستفيدين وطريقة الدفع.',
     ],
   ),
   'premises': FamilySteps(
@@ -283,13 +283,13 @@ const Map<String, FamilySteps> familySteps = {
       'List every business tax you pay, and the day each one is due. State income, property, sales and payroll are separate lines.',
       'Keep the notice and the payment confirmation together. The notice says what the charge is; the confirmation says you paid it.',
       'Deduct the business ones on the business return, in the year they relate to. A state tax paid in January can belong to December.',
-      'Never deduct federal income tax, or a penalty from your own return. A penalty on a business tax is deductible; the same charge on a personal one is not.',
+      'Keep federal income tax and underpayment penalties out of Schedule C. Separate eligible business taxes from government fines and penalties.',
     ],
     [
       'اكتب كل ضريبة نشاط تدفعها واليوم الذي تُستحق فيه. فضريبة الولاية والعقار والمبيعات والرواتب بنود منفصلة.',
       'احفظ الإشعار وتأكيد الدفع معاً. الإشعار يقول ما هي التكلفة، والتأكيد يقول إنك دفعت.',
       'اخصم الضرائب التجارية في إقرار النشاط في السنة التي تخصها. فضريبة ولاية تُدفع في يناير قد تخص ديسمبر.',
-      'لا تخصم ضريبة الدخل الفيدرالية ولا غرامة من إقرارك الشخصي. غرامة ضريبة النشاط تُخصم، ومثلها على الضريبة الشخصية لا يُخصم.',
+      'لا تدخل ضريبة الدخل الفيدرالية أو غرامة نقص السداد في Schedule C. افصل ضرائب النشاط المؤهلة للخصم عن الغرامات الحكومية.',
     ],
   ),
   'records': FamilySteps(

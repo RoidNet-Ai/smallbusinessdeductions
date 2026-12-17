@@ -111,7 +111,7 @@ class _PaywallPageState extends State<PaywallPage> {
           Text(s['paywallTitle'], style: theme.textTheme.displaySmall),
           const SizedBox(height: 10),
           Text(
-            s['paywallPro'],
+            s['paywallPro'].replaceAll('{n}', '${allDeductions.length}'),
             style: theme.textTheme.bodyLarge?.copyWith(
               color: const Color(0xFF4A443A),
             ),

@@ -24,7 +24,8 @@ class NotDeductiblePage extends StatelessWidget {
             SceneArt(Scene.mistake, height: 132, radius: 20),
             const SizedBox(height: 14),
             Text(
-              s['notDeductibleLead'],
+              s['notDeductibleLead']
+                  .replaceAll('{n}', '${notDeductible.length}'),
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: const Color(0xFF5E6659)),
             ),
