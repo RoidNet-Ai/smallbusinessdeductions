@@ -102,16 +102,16 @@
       }
     },
     {
-      "file": "08-pro",
+      "file": "family",
       "en": {
         "headline": "The whole library, *unlocked*",
         "subline": "{deductions} write-offs, with the examples and records.",
-        "keyword": "PRO"
+        "keyword": "FULL LIBRARY"
       },
       "ar": {
         "headline": "المكتبة كاملة *مفتوحة*",
         "subline": "{deductions} خصماً، بحدودها وأرقامها.",
-        "keyword": "PRO"
+        "keyword": "المكتبة كاملة"
       }
     },
     {
