@@ -165,7 +165,7 @@ class _PaywallPageState extends State<PaywallPage> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _PlanCard(
-                  title: package.storeProduct.identifier == IapConfig.lifetime
+                  title: isLifetime(package)
                       ? s['paywallLifetime']
                       : s['paywallYearly'],
                   price: _price(package),
@@ -191,6 +191,13 @@ class _PaywallPageState extends State<PaywallPage> {
       ),
     );
   }
+}
+
+/// True for the lifetime unlock, whatever the store calls it: Google Play
+/// uses the bare id and the App Store puts the bundle prefix in front.
+bool isLifetime(Package package) {
+  final id = package.storeProduct.identifier;
+  return id == IapConfig.lifetime || id.endsWith('.${IapConfig.lifetime}');
 }
 
 class _PlanCard extends StatelessWidget {
@@ -229,10 +236,12 @@ class _PlanCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: highlight ? Colors.white : AppConfig.seed,
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: highlight ? Colors.white : AppConfig.seed,
+                          ),
                         ),
                       ),
                       if (highlight) ...[

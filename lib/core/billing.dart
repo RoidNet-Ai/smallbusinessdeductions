@@ -55,7 +55,13 @@ class Billing {
   /// The packages this app sells, in the order the paywall shows them.
   /// Empty when billing is unconfigured or the store has nothing yet; the
   /// paywall then says so instead of inventing a price.
+  /// Test hook: the packages a widget test walks the paywall with, so the
+  /// sheet can be rendered without a store. Null in every real run.
+  @visibleForTesting
+  static List<Package>? debugPackages;
+
   static Future<List<Package>> packages() async {
+    if (debugPackages != null) return debugPackages!;
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
