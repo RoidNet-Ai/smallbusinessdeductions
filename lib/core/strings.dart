@@ -132,7 +132,7 @@ class AppStrings {
     ],
     'disclaimer': [
       'General guidance, not tax advice. The write-offs, caps and rates in this app are United States federal rules: state rules and other countries differ, and the figures change every year. The app does not know your entity type, filing status or state, so treat its totals as a starting point rather than a finished return, and check the current figure with your tax office or accountant before you file.',
-      'إرشاد عام وليس استشارة ضريبية. تختلف القواعد والأسعار بين الدول وتتغير كل عام: تحقق من الرقم الحالي من مصلحة الضرائب أو محاسبك قبل التقديم.',
+      'إرشاد عام وليس استشارة ضريبية. الخصومات والحدود والمعدلات في هذا التطبيق قواعد فيدرالية أمريكية؛ وتختلف قواعد الولايات والدول الأخرى، وتتغير الأرقام كل عام. ولا يعرف التطبيق نوع الكيان ولا الحالة الضريبية ولا الولاية، فاعتبر إجمالاته نقطة بداية لا إقرارًا نهائيًا، وتحقق من الرقم الحالي من مصلحة الضرائب أو محاسبك قبل التقديم.',
     ],
     'legalNote': ['Legal', 'قانوني'],
     'settingsGeneral': ['General', 'عام'],
