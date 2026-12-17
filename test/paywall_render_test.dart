@@ -68,6 +68,14 @@ void main() {
     expect(find.text(s['paywallUnavailable']!), findsNothing);
   });
 
+  testWidgets('a long price in a wide currency still fits the plan card', (
+    tester,
+  ) async {
+    await _pump(tester, [_package(IapConfig.lifetime, 'SAR 1,234.00')]);
+    expect(find.textContaining('1,234.00'), findsOneWidget);
+    expect(find.text(s['paywallUnavailable']!), findsNothing);
+  });
+
   testWidgets('with nothing from the store the paywall says so', (
     tester,
   ) async {

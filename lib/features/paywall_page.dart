@@ -234,18 +234,21 @@ class _PlanCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  // A Wrap, not a Row: the "best value" badge moves to its
+                  // own line instead of pushing the card wider than the
+                  // screen when the plan name and the price are long.
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
                     children: [
-                      Flexible(
-                        child: Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: highlight ? Colors.white : AppConfig.seed,
-                          ),
+                      Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          color: highlight ? Colors.white : AppConfig.seed,
                         ),
                       ),
-                      if (highlight) ...[
-                        const SizedBox(width: 8),
+                      if (highlight)
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 8,
@@ -263,16 +266,24 @@ class _PlanCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ],
                     ],
                   ),
                 ],
               ),
             ),
-            Text(
-              price,
-              style: theme.textTheme.titleLarge?.copyWith(
-                color: highlight ? Colors.white : AppConfig.seed,
+            const SizedBox(width: 8),
+            // A wide currency ("SAR 1,234.00", "CHF 1’299.00") must shrink to
+            // the space left, never push the card wider than the screen.
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: Text(
+                  price,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: highlight ? Colors.white : AppConfig.seed,
+                  ),
+                ),
               ),
             ),
           ],
