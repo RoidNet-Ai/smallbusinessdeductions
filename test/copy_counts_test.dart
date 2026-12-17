@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +8,21 @@ import 'package:smallbusinessdeductions/core/billing.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
+  // The store sheet prints these numbers and refuses to print its own: the
+  // render reads store/counts.json and stops when it disagrees with the content.
+  test('writes store/counts.json for the store sheet', () {
+    final forSheet = <String, String>{
+      'deductions': '${allDeductions.length}',
+      'families': '${allGroups.length}',
+      'guides': '${allGuides.length}',
+      'cannot': '${notDeductible.length}',
+    };
+    File('store/counts.json')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(
+          '${const JsonEncoder.withIndent('  ').convert(forSheet)}\n');
+  });
+
   final counts = <String, int>{
     'deduction': allDeductions.length,
     'deductions': allDeductions.length,
