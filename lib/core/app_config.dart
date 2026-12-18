@@ -63,6 +63,9 @@ class AppConfig {
 
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
+  static const String appStoreId = '6848825555';
+  static String get appStoreUrl =>
+      'https://apps.apple.com/app/id$appStoreId';
   static const String playSubscriptionsUrl =
       'https://play.google.com/store/account/subscriptions';
   static const String appStoreSubscriptionsUrl =
