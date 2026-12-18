@@ -76,12 +76,24 @@ if env("SUBMIT") != "true":
                     for i in back.get("included", [])])
     print("PREPARE ONLY: no review submission created")
     raise SystemExit(0)
-s, sub = asc("POST", "/v1/reviewSubmissions",
-             {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-                       "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
-print("create submission", s, sub.get("data", {}).get("id") or sub)
-assert s < 400
-sid = sub["data"]["id"]
+s, subs_list = asc("GET", f"/v1/apps/{APP_ID}/reviewSubmissions?limit=20")
+sid = None
+for x in subs_list.get("data", []):
+    st = x.get("attributes", {}).get("state")
+    print("existing submission", x["id"], st)
+    if st in ("READY_FOR_REVIEW", "PREPARE_FOR_SUBMISSION"):
+        s2, items = asc("GET", f"/v1/reviewSubmissions/{x['id']}/items?limit=50")
+        print(" items", s2, len(items.get("data", [])))
+        if items.get("data"):
+            sid = x["id"]
+if not sid:
+    s, sub = asc("POST", "/v1/reviewSubmissions",
+                 {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                           "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
+    print("create submission", s, sub.get("data", {}).get("id") or sub)
+    assert s < 400
+    sid = sub["data"]["id"]
+print("using submission", sid)
 def add_item(rel_type, rel_id):
     body = {"data": {"type": "reviewSubmissionItems",
                      "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
