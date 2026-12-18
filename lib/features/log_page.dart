@@ -373,25 +373,32 @@ class _LogPageState extends State<LogPage> {
               ),
               if (expenses.isNotEmpty) ...[
                 const SizedBox(width: 10),
-                OutlinedButton.icon(
-                  onPressed: () async {
-                    final result = await SharePlus.instance.share(
-                      ShareParams(
-                        text: expensesToCsv(
-                        expenses,
-                        allGroups,
-                        s.isAr,
-                      ),
-                        subject: 'expenses.csv',
-                      ),
-                    );
-                    // Value moment: the export for the accountant is done.
-                    if (result.status == ShareResultStatus.success) {
-                      await maybeAskReviewAfterValueMoment();
-                    }
-                  },
-                  icon: const Icon(Icons.ios_share, size: 20),
-                  label: Text(s['exportCsv']),
+                // Both buttons are flex children on purpose. The theme gives
+                // every button a full-width minimum (Size.fromHeight(54)), and
+                // a Row hands a non-flex child unbounded width, so an
+                // OutlinedButton left bare here asks for infinite width and the
+                // screen fails to lay out as soon as the log has one entry.
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final result = await SharePlus.instance.share(
+                        ShareParams(
+                          text: expensesToCsv(
+                            expenses,
+                            allGroups,
+                            s.isAr,
+                          ),
+                          subject: 'expenses.csv',
+                        ),
+                      );
+                      // Value moment: the export for the accountant is done.
+                      if (result.status == ShareResultStatus.success) {
+                        await maybeAskReviewAfterValueMoment();
+                      }
+                    },
+                    icon: const Icon(Icons.ios_share, size: 20),
+                    label: Text(s['exportCsv']),
+                  ),
                 ),
               ],
             ],
