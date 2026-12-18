@@ -40,10 +40,10 @@ class AppConfig {
       'https://roidnet.com/links/app-privacy.html?utm_source=$packageSuffix';
   static String get termsOfUseUrl =>
       'https://roidnet.com/links/app-terms.html?utm_source=$packageSuffix';
-  static String get ourAppsUrl =>
-      'https://roidnet.com/links/apps.html?utm_source=$packageSuffix';
-  static String get whatsappChannelUrl =>
-      'https://roidnet.com/l/wa-channel/?utm_source=$packageSuffix';
+  /// The developer website, shown only in About/settings (owner rule
+  /// 2026-12-18: the app leads with its own identity everywhere else).
+  static String get websiteUrl =>
+      'https://roidnet.com/?utm_source=$packageSuffix';
   static const String supportEmail = 'info@roidnet.com';
   static const String developerName = 'RoidNet';
   static const String whatsappNumber = '+963933025098';
@@ -51,9 +51,12 @@ class AppConfig {
   static String getWhatsappUrl(String languageCode) {
     final isArabic = languageCode == 'ar';
     final appName = isArabic ? appNameAr : appNameEn;
+    // Arabic UI: development-services message. English/US UI: WhatsApp is
+    // only a secondary support route in settings, so the message asks for
+    // app support and never sells development services.
     final message = isArabic
         ? 'السلام عليكم، أرغب بتطوير تطبيقات مخصصة لعملي، وأريد الاستفسار عن الخدمات والأسعار ومدة التنفيذ. أنا قادم من تطبيق ($appName).'
-        : 'Hello, I would like to develop custom apps for my business. Please tell me about your services, prices and timeline. I am coming from the ($appName) app.';
+        : 'Hello, I need help with the ($appName) app.';
     return 'https://wa.me/${whatsappNumber.replaceAll('+', '').replaceAll(' ', '')}'
         '?text=${Uri.encodeComponent(message)}';
   }

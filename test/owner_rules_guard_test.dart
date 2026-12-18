@@ -37,11 +37,41 @@ void main() {
     expect(bad, isEmpty, reason: bad.join(', '));
   });
 
-  test('WhatsApp message is the approved development text', () {
+  test('contact by market: Arabic WhatsApp services, English support', () {
     final config = File('lib/core/app_config.dart').readAsStringSync();
+    // Arabic UI keeps the development-services message.
     expect(config.contains('أرغب بتطوير تطبيقات'), isTrue);
-    expect(config.contains('custom apps'), isTrue);
+    // English/US UI never sells development services on WhatsApp; it is a
+    // secondary support route behind the support email.
+    expect(config.contains('custom apps'), isFalse);
+    expect(config.contains('I need help with'), isTrue);
+    expect(config.contains('info@roidnet.com'), isTrue);
     expect(config.contains('ملاحظات تطبيق'), isFalse);
+  });
+
+  test('app identity first: developer name only in settings About', () {
+    // No RoidNet branding on home, onboarding, paywall or any feature
+    // screen; settings shows it once, with the website link.
+    for (final file in libFiles) {
+      if (file.path.contains('features') &&
+          !file.path.endsWith('settings_tab.dart')) {
+        expect(file.readAsStringSync().contains('RoidNet'), isFalse,
+            reason: file.path);
+        expect(file.readAsStringSync().contains('developerName'), isFalse,
+            reason: file.path);
+      }
+    }
+    final settings =
+        File('lib/features/settings_tab.dart').readAsStringSync();
+    expect(settings.contains('AppConfig.developerName'), isTrue);
+    expect(settings.contains('AppConfig.websiteUrl'), isTrue);
+    // English branch: email tile comes before the WhatsApp tile.
+    final englishBranch = settings.indexOf('] else ...[');
+    final emailAt = settings.indexOf("s['settingsEmail']", englishBranch);
+    final whatsappAt =
+        settings.indexOf("s['settingsWhatsappChat']", englishBranch);
+    expect(emailAt, greaterThan(englishBranch));
+    expect(whatsappAt, greaterThan(emailAt));
   });
 
   test('all five ad formats are wired with a native MediaView factory', () {

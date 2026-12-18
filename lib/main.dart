@@ -6,6 +6,7 @@ import 'core/ads/ads_init.dart';
 import 'core/ads/fullscreen_ads.dart';
 import 'core/app_config.dart';
 import 'core/billing.dart';
+import 'core/reminders.dart';
 import 'core/store.dart';
 import 'core/strings.dart';
 import 'core/theme.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
   unawaited(AdsInit.start());
   unawaited(FullscreenAds.preloadAll());
   unawaited(Billing.start(store));
+  if (store.remindersOn) unawaited(Reminders.schedule());
   runApp(DeductionsApp(store: store, firstRunFlow: true));
 }
 

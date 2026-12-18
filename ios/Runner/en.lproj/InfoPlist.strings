@@ -1,2 +1,4 @@
 "CFBundleDisplayName" = "Tax Deductions";
 "CFBundleName" = "Tax Deductions";
+"NSCameraUsageDescription" = "Take a photo of a receipt to keep with an expense. The photo stays on this phone.";
+"NSPhotoLibraryUsageDescription" = "Choose a receipt photo to keep with an expense. The photo stays on this phone.";

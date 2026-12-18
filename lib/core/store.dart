@@ -98,6 +98,46 @@ class Store {
   bool get logExplained => _prefs.getBool('logExplained') ?? false;
   Future<void> setLogExplained() => _prefs.setBool('logExplained', true);
 
+  /// The business type picked on the checklist ('freelancer', 'driver', ...).
+  String get businessType => _prefs.getString('businessType') ?? 'freelancer';
+  Future<void> setBusinessType(String id) =>
+      _prefs.setString('businessType', id);
+
+  bool get checklistExplained =>
+      _prefs.getBool('checklistExplained') ?? false;
+  Future<void> setChecklistExplained() =>
+      _prefs.setBool('checklistExplained', true);
+
+  /// Checklist marks, stored as 'typeId:deductionId:have' or ':dont'.
+  /// A deduction with no mark is simply not answered yet.
+  Map<String, String> checklistMarks(String typeId) {
+    final marks = <String, String>{};
+    for (final row in _prefs.getStringList('checklist') ?? const <String>[]) {
+      final parts = row.split(':');
+      if (parts.length == 3 && parts[0] == typeId) marks[parts[1]] = parts[2];
+    }
+    return marks;
+  }
+
+  /// Set or clear one mark. [mark] is 'have', 'dont', or null to clear.
+  Future<void> setChecklistMark(
+      String typeId, String deductionId, String? mark) async {
+    final rows = [...(_prefs.getStringList('checklist') ?? const <String>[])];
+    rows.removeWhere((row) => row.startsWith('$typeId:$deductionId:'));
+    if (mark != null) rows.add('$typeId:$deductionId:$mark');
+    await _prefs.setStringList('checklist', rows);
+  }
+
+  bool get quarterlyExplained =>
+      _prefs.getBool('quarterlyExplained') ?? false;
+  Future<void> setQuarterlyExplained() =>
+      _prefs.setBool('quarterlyExplained', true);
+
+  /// Whether the optional local due-date reminders are on.
+  bool get remindersOn => _prefs.getBool('remindersOn') ?? false;
+  Future<void> setRemindersOn(bool value) =>
+      _prefs.setBool('remindersOn', value);
+
   /// Totals per family, biggest first. Used by the log and by the CSV.
   Map<String, double> get totalsByGroup {
     final totals = <String, double>{};

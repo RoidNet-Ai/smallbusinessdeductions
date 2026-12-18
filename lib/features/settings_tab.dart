@@ -129,28 +129,46 @@ class _SettingsTabState extends State<SettingsTab> {
                     ),
                   ),
                   const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.apps),
-                    title: Text(s['settingsOurApps']),
-                    onTap: () => _open(AppConfig.ourAppsUrl),
-                  ),
+                  // Contact by market (owner rule 2026-12-18): Arabic UI
+                  // leads with WhatsApp; English/US UI leads with the
+                  // support email, WhatsApp secondary in settings only.
+                  if (s.isAr) ...[
+                    ListTile(
+                      leading: const Icon(Icons.chat_bubble_outline),
+                      title: Text(s['settingsWhatsappChat']),
+                      onTap: () => _open(AppConfig.getWhatsappUrl(s.locale)),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.mail_outline),
+                      title: Text(s['settingsEmail']),
+                      onTap: () =>
+                          _open('mailto:${AppConfig.supportEmail}'),
+                    ),
+                  ] else ...[
+                    ListTile(
+                      leading: const Icon(Icons.mail_outline),
+                      title: Text(s['settingsEmail']),
+                      subtitle: Text(AppConfig.supportEmail),
+                      onTap: () =>
+                          _open('mailto:${AppConfig.supportEmail}'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.chat_bubble_outline),
+                      title: Text(s['settingsWhatsappChat']),
+                      onTap: () => _open(AppConfig.getWhatsappUrl(s.locale)),
+                    ),
+                  ],
                   const Divider(height: 1),
+                  // The developer name and website live here in About only,
+                  // never on home, onboarding, paywall or store images.
                   ListTile(
-                    leading: const Icon(Icons.chat_bubble_outline),
-                    title: Text(s['settingsWhatsappChat']),
-                    onTap: () => _open(AppConfig.getWhatsappUrl(s.locale)),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.campaign_outlined),
-                    title: Text(s['settingsWhatsapp']),
-                    onTap: () => _open(AppConfig.whatsappChannelUrl),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.mail_outline),
-                    title: Text(s['settingsSupport']),
-                    onTap: () => _open('mailto:${AppConfig.supportEmail}'),
+                    leading: const Icon(Icons.language_outlined),
+                    title: Text(
+                        '${s['settingsDeveloper']} ${AppConfig.developerName}'),
+                    subtitle: Text(s['settingsWebsite']),
+                    onTap: () => _open(AppConfig.websiteUrl),
                   ),
                 ],
               ),

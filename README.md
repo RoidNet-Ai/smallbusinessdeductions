@@ -29,9 +29,20 @@ build, the art and the copy.
   the simplified home office (5 dollars a square foot, capped at 300), and a
   quarterly set-aside estimate (self-employment tax plus income tax at the
   user's rate).
-- An expense log with per-family totals and a CSV export for the accountant.
+- An expense log with per-family totals, a receipt photo on every entry
+  (copied into the app folder on the device only, deleted with the entry),
+  and PDF and CSV exports for the accountant.
+- A checklist per business type (freelancer, driver, restaurant, online
+  shop, trades, services, other) over the same 152 deductions: mark
+  "I have this" or "Not for me", saved on the device; marking never
+  unlocks a locked write-off.
+- The 4 IRS quarterly estimated-payment dates (15 Apr / 15 Jun / 15 Sep /
+  15 Jan, moved past weekends and legal holidays), next one first, with an
+  optional local reminder 7 days and 1 day before. No account, no payment
+  is ever sent by the app.
 - Free slice (owner rule): the first 35% of every family, all 22 guides,
-  the calculators and the log. A rewarded ad opens one locked write-off for
+  the calculators, the checklist, the quarterly dates and the log. A
+  rewarded ad opens one locked write-off for
   good. Pro opens everything and removes ads. Closing the first paywall
   shows the discount offer (pro_yearly_discount / pro_lifetime_discount).
 

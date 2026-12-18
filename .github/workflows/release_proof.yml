@@ -131,4 +131,4 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           SEND_PATH="smallbusinessdeductions-v${VERSION}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$SEND_PATH"
-          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 smallbusinessdeductions v${VERSION} — 152 خصمًا ضريبيًا لأصحاب الأعمال الصغيرة، المجاني مفتوح والمدفوع مقفل. جرّبها."
+          python .github/scripts/send_to_telegram.py "$SEND_PATH" "🚀 smallbusinessdeductions v${VERSION} — جديد: صورة إيصال لكل قيد بالسجل (على الهاتف فقط)، قائمة فحص حسب نوع النشاط، مواعيد دفعات IRS ربع السنوية مع تذكير اختياري، وتصدير PDF للمحاسب. 152 خصمًا، المجاني مفتوح والمدفوع مقفل. جرّبها."
