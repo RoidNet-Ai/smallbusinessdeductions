@@ -40,7 +40,7 @@ void main() {
         'cents': cents,
         'note': note,
         'date': '2026-12-14T09:12:00.000',
-        if (receipt != null) 'receiptFile': receipt,
+        'receiptFile': receipt,
       });
 
   Future<void> pumpLog(WidgetTester tester, List<String> rows) async {

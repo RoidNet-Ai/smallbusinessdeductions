@@ -45,7 +45,7 @@ from sheet import gates as G  # noqa: E402
 # Play takes eight screenshots and Apple ten. The two dropped for Play are
 # the frames whose message another frame already makes; the App Store set
 # above is unchanged, so it still carries them.
-PLAY_SKIP = ('16-settings', '05-mileage')
+PLAY_SKIP = ('05-mileage', '09-home-office')
 
 
 _BRAND = None
@@ -251,6 +251,38 @@ def phone(base, screen_path, left, top, width, bezel=16, radius=None):
     base.alpha_composite(body, (int(left), int(top)))
 
 
+def tablet(base, screen_path, left, top, width, bezel=22):
+    """The iPad screen in a tablet body: a thin even bezel, no island, and the
+    screen bleeding off the bottom like the phone frames.
+
+    The capture under it is the app's own tablet layout (store/frames-ipad),
+    held at a readable column on a 1032-point viewport, not a phone screen
+    stretched to fit.
+    """
+    screen = trim_to_content(Image.open(screen_path).convert("RGB"))
+    inner_w = int(width - bezel * 2)
+    inner_h = int(screen.height * inner_w / screen.width)
+    screen = screen.resize((inner_w, inner_h), Image.LANCZOS)
+    radius = int(width * 0.030)
+    body = Image.new("RGBA", (int(width), int(inner_h + bezel * 2)), (0, 0, 0, 0))
+    bdraw = ImageDraw.Draw(body)
+    bdraw.rounded_rectangle([0, 0, body.width - 1, body.height - 1],
+                            radius=radius, fill=(255, 255, 255, 255))
+    bdraw.rounded_rectangle([bezel, bezel, bezel + inner_w - 1, bezel + inner_h - 1],
+                            radius=int(radius * 0.7), fill=(12, 12, 14, 255))
+    mask = Image.new("L", (inner_w, inner_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, inner_w - 1, inner_h - 1], radius=int(radius * 0.7), fill=255)
+    body.paste(screen, (bezel, bezel), mask)
+    shadow = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    sdraw.rounded_rectangle(
+        [left + 8, top + 30, left + body.width + 8, top + body.height + 30],
+        radius=radius, fill=(0, 0, 0, 110))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(40))
+    base.alpha_composite(shadow)
+    base.alpha_composite(body, (int(left), int(top)))
+
 
 
 # Counts come from store/counts.json, which the app's own test writes from the
@@ -272,7 +304,7 @@ def fill(text):
 
 
 def compose(size, cfg, screen_path, lang, headline, subline, title=None,
-            keyword=None):
+            keyword=None, device="phone"):
     headline = fill(headline)
     subline = fill(subline)
     is_ar = lang == "ar"
@@ -309,9 +341,14 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None,
     if title:
         # Header/search art: the phone sits on the right, text on the left.
         pass
-    phone_w = int(w * 0.80)
-    top = max(y + int(h * 0.035), int(h * 0.30))
-    phone(img, screen_path, (w - phone_w) / 2, top, phone_w)
+    if device == "tablet":
+        device_w = int(w * 0.88)
+        top = max(y + int(h * 0.030), int(h * 0.24))
+        tablet(img, screen_path, (w - device_w) / 2, top, device_w)
+    else:
+        phone_w = int(w * 0.80)
+        top = max(y + int(h * 0.035), int(h * 0.30))
+        phone(img, screen_path, (w - phone_w) / 2, top, phone_w)
     return img.convert("RGB")
 
 
@@ -430,8 +467,14 @@ def main():
                     copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_phone, name))
             compose((1179, 2556), cfg, screen, lang, copy["headline"],
                     copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_1179, name))
-            compose((2064, 2752), cfg, screen, lang, copy["headline"],
-                    copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_ipad, name))
+            ipad_screen = os.path.join(ROOT, "store", "frames-ipad", lang,
+                                       f"{frame['file']}.png")
+            if not os.path.exists(ipad_screen):
+                sys.exit(f"missing tablet capture: {ipad_screen}")
+            ipad = compose((2064, 2752), cfg, ipad_screen, lang,
+                           copy["headline"], copy["subline"],
+                           keyword=copy.get("keyword"), device="tablet")
+            ipad.save(os.path.join(out_ipad, name))
             print("frame", locale, name, copy["headline"].replace("*", ""))
 
         header_dir = os.path.join(ROOT, "store", "ios", "header")

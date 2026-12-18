@@ -134,7 +134,7 @@ String _expense(String id, String group, int cents, String note, String date,
       'cents': cents,
       'note': note,
       'date': date,
-      if (receipt != null) 'receiptFile': receipt,
+      'receiptFile': receipt,
     });
 
 void main() {
@@ -242,6 +242,18 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile(outPath ?? '../store/frames/$lang/$name.png'),
     );
+    if (outPath == null) {
+      // The same screen on a tablet: iPad Pro 13in is 1032x1376 points at 2x.
+      // The layout has to hold a readable column at that width instead of
+      // stretching the phone's, so this is a second capture, not a resize.
+      tester.view.physicalSize = const Size(2064, 2752);
+      tester.view.devicePixelRatio = 2;
+      await tester.pump(const Duration(milliseconds: 200));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('../store/frames-ipad/$lang/$name.png'),
+      );
+    }
   }
 
   for (final lang in ['en', 'ar']) {

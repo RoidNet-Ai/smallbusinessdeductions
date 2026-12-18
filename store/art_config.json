@@ -102,19 +102,6 @@
       }
     },
     {
-      "file": "16-settings",
-      "en": {
-        "headline": "Support and the legal pages, *in one place*",
-        "subline": "Email or WhatsApp from inside the app, your language, and the privacy page.",
-        "keyword": "SETTINGS"
-      },
-      "ar": {
-        "headline": "الدعم والصفحات القانونية *في مكان واحد*",
-        "subline": "بريد أو واتساب من داخل التطبيق، ولغتك، وصفحة الخصوصية.",
-        "keyword": "الإعدادات"
-      }
-    },
-    {
       "file": "05-mileage",
       "en": {
         "headline": "76 cents a mile, *to the mile*",
@@ -125,6 +112,19 @@
         "headline": "76 سنتاً للميل *بالحساب*",
         "subline": "سعرا 2026، مقسومان عند تغيير يوليو.",
         "keyword": "المسافات"
+      }
+    },
+    {
+      "file": "09-home-office",
+      "en": {
+        "headline": "The room, *worked out*",
+        "subline": "Simplified or actual, with the cap and the arithmetic shown.",
+        "keyword": "HOME OFFICE"
+      },
+      "ar": {
+        "headline": "الغرفة *محسوبة*",
+        "subline": "مبسّطة أو فعلية، بحدّها وحسابها ظاهراً.",
+        "keyword": "المكتب المنزلي"
       }
     },
     {
