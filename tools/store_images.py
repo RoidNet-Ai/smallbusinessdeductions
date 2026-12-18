@@ -191,4 +191,119 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
+elif MODE == "asc": pass  # handled at end of file
 else: print("unknown MODE", MODE); sys.exit(2)
+
+# ---------- ASC upload (appended; MODE=asc handled below) ----------
+def upload_asset(path, category):
+    data = open(path, "rb").read()
+    body = {"data": {"type": "appAssetLibraryImages",
+        "attributes": {"fileName": os.path.basename(path), "fileSize": len(data),
+                       "category": category},
+        "relationships": {"assetLibrary": {"data": {"type": "appAssetLibraries",
+                                                    "id": APP_ID}}}}}
+    s, d = asc("POST", "/v1/appAssetLibraryImages", body)
+    print("reserve", path, category, s, d.get("data", {}).get("id") or d, flush=True)
+    assert s < 400, d
+    img = d["data"]; iid = img["id"]
+    for op in img["attributes"].get("uploadOperations", []):
+        chunk = data[op["offset"]:op["offset"] + op["length"]]
+        req = urllib.request.Request(op["url"], data=chunk, method=op["method"],
+            headers={h["name"]: h["value"] for h in op.get("requestHeaders", [])})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            print(" put part", r.status, len(chunk), flush=True)
+    s, d = asc("PATCH", f"/v1/appAssetLibraryImages/{iid}",
+               {"data": {"type": "appAssetLibraryImages", "id": iid,
+                         "attributes": {"uploaded": True}}})
+    print(" commit", s, d.get("data", {}).get("attributes", {}).get("state") or d, flush=True)
+    assert s < 400, d
+    for _ in range(40):
+        s, d = asc("GET", f"/v1/appAssetLibraryImages/{iid}")
+        state = d.get("data", {}).get("attributes", {}).get("state")
+        print(" state", state, flush=True)
+        if state in ("PREPARE_FOR_SUBMISSION", "COMPLETE", "READY_FOR_REVIEW",
+                     "WAITING_FOR_REVIEW", "APPROVED"):
+            break
+        if state in ("FAILED", "REJECTED"):
+            raise AssertionError(f"asset {path} state {state}: {d}")
+        time.sleep(5)
+    return iid
+
+def place(lid, iid, ptype, group):
+    body = {"data": {"type": "appAssetLibraryPlacements",
+        "attributes": {"placementType": ptype, "placementGroup": group},
+        "relationships": {
+            "appStoreVersionLocalization": {"data": {
+                "type": "appStoreVersionLocalizations", "id": lid}},
+            "image": {"data": {"type": "appAssetLibraryImages", "id": iid}}}}}
+    s, d = asc("POST", "/v1/appAssetLibraryPlacements", body)
+    print("place", ptype, group, s,
+          d.get("data", {}).get("id") or d, flush=True)
+    assert s < 400, d
+    return d["data"]["id"]
+
+def upload_review(path, endpoint, rtype, relname, reltype, pid):
+    data = open(path, "rb").read()
+    body = {"data": {"type": rtype,
+        "attributes": {"fileName": os.path.basename(path), "fileSize": len(data)},
+        "relationships": {relname: {"data": {"type": reltype, "id": pid}}}}}
+    s, d = asc("POST", endpoint, body)
+    print("review reserve", endpoint, os.path.basename(path), s,
+          d.get("data", {}).get("id") or d, flush=True)
+    assert s < 400, d
+    img = d["data"]; iid = img["id"]
+    for op in img["attributes"].get("uploadOperations", []):
+        chunk = data[op["offset"]:op["offset"] + op["length"]]
+        req = urllib.request.Request(op["url"], data=chunk, method=op["method"],
+            headers={h["name"]: h["value"] for h in op.get("requestHeaders", [])})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            print(" put part", r.status, len(chunk), flush=True)
+    md5 = hashlib.md5(data).hexdigest()
+    s, d = asc("PATCH", f"{endpoint}/{iid}",
+               {"data": {"type": rtype, "id": iid,
+                         "attributes": {"uploaded": True, "sourceFileChecksum": md5}}})
+    print(" review commit", s, json.dumps(d)[:300], flush=True)
+    assert s < 400, d
+    return iid
+
+def asc_images():
+    vid, locs = version_and_locs()
+    # clear existing placements first (idempotent rerun)
+    for locale, lid in locs.items():
+        s, pl = asc("GET", f"/v1/appStoreVersionLocalizations/{lid}/placements?limit=200")
+        for p in pl.get("data", []):
+            s, d = asc("DELETE", f"/v1/appAssetLibraryPlacements/{p['id']}")
+            print("delete placement", locale, p["id"], s, flush=True)
+    sets = [("designed", "IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE"),
+            ("designed-1179x2556", "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE"),
+            ("ipad13", "IPAD_13_PROFILE")]
+    for locale, lid in locs.items():
+        for folder, group in sets:
+            files = sorted(glob.glob(f"fastlane/screenshots/{locale}/{folder}/*.png"))
+            print("set", locale, folder, group, len(files), flush=True)
+            assert len(files) == 10, files
+            for f in files:
+                iid = upload_asset(f, "APP_SCREENSHOTS_AND_PREVIEWS")
+                place(lid, iid, "APP_SCREENSHOT", group)
+        lang = "en" if locale == "en-US" else "ar"
+        for ptype, path in [("PRODUCT_PAGE_HEADER_ASSET", f"store/ios/header/header_{lang}.png"),
+                            ("APP_STORE_SEARCH_RESULTS_ASSET", f"store/ios/search/search_{lang}.png")]:
+            iid = upload_asset(path, "CREATIVE_ASSETS")
+            place(lid, iid, ptype, "DEFAULT_PROFILE")
+    subs, iaps = products()
+    for p in subs:
+        name = p["attributes"]["productId"].split(".")[-1]
+        upload_review(f"store/review/{name}.png",
+                      "/v1/subscriptionAppStoreReviewScreenshots",
+                      "subscriptionAppStoreReviewScreenshots",
+                      "subscription", "subscriptions", p["id"])
+    for p in iaps:
+        name = p["attributes"]["productId"].split(".")[-1]
+        upload_review(f"store/review/{name}.png",
+                      "/v1/inAppPurchaseAppStoreReviewScreenshots",
+                      "inAppPurchaseAppStoreReviewScreenshots",
+                      "inAppPurchaseV2", "inAppPurchases", p["id"])
+    probe()
+
+if MODE == "asc":
+    asc_images()
