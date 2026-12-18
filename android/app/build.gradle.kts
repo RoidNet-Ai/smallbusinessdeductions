@@ -19,8 +19,8 @@ if (keystorePropertiesFile.exists()) {
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID") ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
-        ?.takeIf { it.startsWith("ca-app-pub-") }
-        ?: "ca-app-pub-3940256099942544~3347511713"
+        ?.takeIf { it.startsWith("ca-app-pub-") && !it.startsWith("ca-app-pub-3940256099942544") }
+        ?: ""
 
 android {
     namespace = "com.roidnet.smallbusinessdeductions"
