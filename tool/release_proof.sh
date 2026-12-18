@@ -87,6 +87,20 @@ PYEOF
   echo "tap picker image at $xy"; adb shell input tap $xy; sleep 4
 }
 
+
+launch_app() {
+  for i in 1 2 3 4 5; do
+    adb shell am start -W -n "$PKG/.MainActivity" || true
+    sleep 6
+    dump_ui && if grep -qi "Stop leaving money\|Deductions\|Settings" "$OUT/ui.xml"; then echo "OK: app foreground (try $i)"; return 0; fi
+    echo "launch try $i not foreground yet; trying launcher intent"
+    adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+    sleep 6
+    dump_ui && if grep -qi "Stop leaving money\|Deductions\|Settings" "$OUT/ui.xml"; then echo "OK: app foreground via launcher (try $i)"; return 0; fi
+  done
+  echo "::error::app did not come to foreground"; FAIL=1; return 1
+}
+
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put secure accessibility_enabled 1 || true
 python3 - <<'PYEOF'
@@ -98,15 +112,19 @@ def chunk(t,d):
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
 open('/tmp/receipt_proof.png','wb').write(png)
 PYEOF
-adb shell mkdir -p /sdcard/Pictures
-adb push /tmp/receipt_proof.png /sdcard/Pictures/receipt_proof.png >/dev/null
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/receipt_proof.png >/dev/null 2>&1 || true
+for DEST in /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png; do
+  adb push /tmp/receipt_proof.png "$DEST" && echo "seeded $DEST" && break
+done
+adb shell ls -l /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png 2>/dev/null || true
+for DEST in /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png; do
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$DEST" >/dev/null 2>&1 || true
+done
 sleep 3
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 adb install "$APK" || { echo "::error::install failed"; exit 1; }
 adb logcat -c || true
-adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
-sleep 10
+launch_app
+sleep 4
 shot 01_onboarding
 see_text "Stop leaving money"
 tap_text "Continue"; sleep 2
@@ -199,8 +217,8 @@ shot 19_pdf_share
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Restart: receipt and checklist mark must survive.
 adb shell am force-stop "$PKG"; sleep 2
-adb shell am start -W -n "$PKG/.MainActivity" >/dev/null 2>&1 || true
-sleep 8
+launch_app
+sleep 4
 adb shell input tap 675 2260; sleep 4
 shot 20_log_after_restart
 see_text "View receipt"
