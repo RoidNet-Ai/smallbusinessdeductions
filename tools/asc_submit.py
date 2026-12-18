@@ -91,6 +91,9 @@ def add_item(rel_type, rel_id):
     return s
 add_item("appStoreVersion", vid)
 s, groups = asc("GET", f"/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptions&limit=50")
+for g in groups.get("data", []):
+    print("group", g["id"], g.get("attributes", {}).get("referenceName"))
+    add_item("subscriptionGroup", g["id"])
 for inc in groups.get("included", []):
     if inc.get("type") == "subscriptions":
         print("subscription", inc["id"], inc.get("attributes", {}).get("productId"), inc.get("attributes", {}).get("state"))
@@ -103,6 +106,15 @@ s, r = asc("PATCH", f"/v1/reviewSubmissions/{sid}",
            {"data": {"type": "reviewSubmissions", "id": sid,
                      "attributes": {"submitted": True}}})
 print("submit", s, r if s >= 400 else "ok")
+assert s < 400, r
+import time as _t
+for _ in range(20):
+    s, back = asc("GET", f"/v1/reviewSubmissions/{sid}")
+    state = back.get("data", {}).get("attributes", {}).get("state")
+    print("submission state", state, flush=True)
+    if state in ("WAITING_FOR_REVIEW", "IN_REVIEW", "COMPLETE"):
+        break
+    _t.sleep(15)
 s, back = asc("GET", f"/v1/reviewSubmissions/{sid}")
 print("readback", s, back.get("data", {}).get("attributes"))
 s, back = asc("GET", f"/v1/appStoreVersions/{vid}")
