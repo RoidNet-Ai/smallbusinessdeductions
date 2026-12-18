@@ -5,7 +5,9 @@ import '../core/app_config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
+import 'checklist_page.dart';
 import 'not_deductible_page.dart';
+import 'quarterly_page.dart';
 import '../tax_engine.dart';
 import '../widgets.dart';
 import '../widgets/art.dart';
@@ -23,6 +25,8 @@ class ToolsPage extends StatelessWidget {
       (1, s['toolHomeOffice'], Scene.home),
       (2, s['toolQuarterly'], Scene.taxes),
       (3, s['toolNotDeductible'], Scene.mistake),
+      (4, s['toolChecklist'], Scene.log),
+      (5, s['toolQuarterlyDates'], Scene.taxes),
     ];
     return Scaffold(
       body: SafeArea(
@@ -63,7 +67,12 @@ class ToolsPage extends StatelessWidget {
                       MaterialPageRoute(
                         builder: (_) => index == 3
                             ? const NotDeductiblePage()
-                            : CalculatorPage(kind: index, title: title),
+                            : index == 4
+                                ? ChecklistPage(store: store)
+                                : index == 5
+                                    ? QuarterlyPage(store: store)
+                                    : CalculatorPage(
+                                        kind: index, title: title),
                       ),
                     ),
                   ),

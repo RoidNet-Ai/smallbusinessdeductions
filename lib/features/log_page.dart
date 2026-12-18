@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
+import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../content/library.dart';
 import '../core/app_config.dart';
+import '../core/pdf_export.dart';
+import '../core/receipts.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
@@ -101,6 +106,7 @@ class _LogPageState extends State<LogPage> {
       cents: (value * 100).round(),
       note: note.text.trim(),
       date: existing?.date ?? DateTime.now(),
+      receiptFile: existing?.receiptFile,
     );
     if (existing == null) {
       await widget.store.addExpense(expense);
@@ -136,8 +142,148 @@ class _LogPageState extends State<LogPage> {
       ),
     );
     if (confirmed != true) return;
+    await ReceiptStore.deleteFor(expense.id);
     await widget.store.removeExpense(expense.id);
     if (mounted) setState(() {});
+  }
+
+
+  /// Pick a receipt photo (camera or gallery) and keep a copy on this
+  /// phone only. Replacing removes the old photo first.
+  Future<void> _pickReceipt(Expense expense) async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(s['receiptCamera']),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(s['receiptGallery']),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              child: Text(s['receiptOnPhone']),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null) return;
+    final picked = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 2000,
+      imageQuality: 85,
+    );
+    if (picked == null) return;
+    final name = await ReceiptStore.save(expense.id, picked.path);
+    await widget.store.updateExpense(expense.copyWith(receiptFile: name));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _viewReceipt(Expense expense) async {
+    final file = await ReceiptStore.fileFor(expense.receiptFile);
+    if (file == null || !mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => Dialog(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: InteractiveViewer(
+                child: Image.file(file, fit: BoxFit.contain),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(s['close']),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _deleteReceipt(Expense expense) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s['receiptDeleteTitle']),
+        content: Text(s['receiptDeleteBody']),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s['cancel']),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s['delete']),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await ReceiptStore.deleteFor(expense.id);
+    await widget.store.updateExpense(expense.copyWith(clearReceipt: true));
+    if (mounted) setState(() {});
+  }
+
+  Widget _receiptRow(Expense expense) {
+    if (expense.receiptFile == null) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          TextButton.icon(
+            onPressed: () => _pickReceipt(expense),
+            icon: const Icon(Icons.receipt_long_outlined, size: 18),
+            label: Text(s['receiptAdd']),
+          ),
+        ],
+      );
+    }
+    return FutureBuilder<File?>(
+      future: ReceiptStore.fileFor(expense.receiptFile),
+      builder: (context, snapshot) {
+        final file = snapshot.data;
+        return Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (file != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.file(
+                  file,
+                  width: 44,
+                  height: 44,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            TextButton(
+              onPressed: () => _viewReceipt(expense),
+              child: Text(s['receiptView']),
+            ),
+            TextButton(
+              onPressed: () => _pickReceipt(expense),
+              child: Text(s['receiptReplace']),
+            ),
+            TextButton(
+              onPressed: () => _deleteReceipt(expense),
+              child: Text(
+                s['receiptDelete'],
+                style: const TextStyle(color: Color(0xFFB3261E)),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -243,6 +389,25 @@ class _LogPageState extends State<LogPage> {
               ],
             ],
           ),
+          if (expenses.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => SharePlus.instance.share(
+                ShareParams(
+                  files: [
+                    XFile.fromData(
+                      expensesToPdf(expenses, allGroups),
+                      name: 'expenses.pdf',
+                      mimeType: 'application/pdf',
+                    ),
+                  ],
+                  subject: 'expenses.pdf',
+                ),
+              ),
+              icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
+              label: Text(s['exportPdf']),
+            ),
+          ],
           if (totals.isNotEmpty) ...[
             SectionTitle(s['byFamily']),
             Wrap(
@@ -326,6 +491,7 @@ class _LogPageState extends State<LogPage> {
                           style: theme.textTheme.bodySmall
                               ?.copyWith(color: AppConfig.muted),
                         ),
+                        _receiptRow(expense),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [

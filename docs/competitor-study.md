@@ -35,8 +35,15 @@ or sign-out, a choking free tier (30 trips / 5 receipts), and no refunds.
   the proof to keep and the common mistake, two whole returns walked line by
   line, 2026 figures with the mid-year mileage split explained, and a full
   Arabic version (no Arabic competitor found).
-- Honest limits, stated in the app: no GPS, no receipt scanning, no bank
-  linking, no filing; general guidance, not tax advice, US federal rules.
+- Honest limits, stated in the app: no GPS, no receipt scanning (OCR), no
+  bank linking, no filing; general guidance, not tax advice, US federal rules.
+- Practical tools added 2026-12-18 (1.1.0), still no GPS/bank/filing:
+  a receipt photo on every log entry kept on-device only (rivals cap free
+  receipts or lose them on sign-out), a checklist per business type over
+  the same 152 write-offs, the 4 IRS quarterly due dates with an optional
+  local reminder (weekend/holiday moves applied), and a PDF export for the
+  accountant next to CSV. Prices unchanged: the tools close the light-
+  tracker gap without moving into Keeper/Everlance territory.
 
 ## Prices set from this study
 

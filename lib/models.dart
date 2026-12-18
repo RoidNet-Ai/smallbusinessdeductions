@@ -88,6 +88,7 @@ class Expense {
     required this.cents,
     required this.note,
     required this.date,
+    this.receiptFile,
   });
 
   final String id;
@@ -95,6 +96,11 @@ class Expense {
   final int cents;
   final String note;
   final DateTime date;
+
+  /// File name (not a full path) of the receipt photo kept in the app's
+  /// own documents folder on this device. Null when there is no photo.
+  /// A bare name survives the container path changing between installs.
+  final String? receiptFile;
 
   double get amount => cents / 100;
 
@@ -104,6 +110,7 @@ class Expense {
         'cents': cents,
         'note': note,
         'date': date.toIso8601String(),
+        if (receiptFile != null) 'receiptFile': receiptFile,
       };
 
   static Expense fromJson(Map<String, dynamic> json) => Expense(
@@ -112,6 +119,16 @@ class Expense {
         cents: (json['cents'] as num?)?.toInt() ?? 0,
         note: json['note'] as String? ?? '',
         date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
+        receiptFile: json['receiptFile'] as String?,
+      );
+
+  Expense copyWith({String? receiptFile, bool clearReceipt = false}) => Expense(
+        id: id,
+        groupId: groupId,
+        cents: cents,
+        note: note,
+        date: date,
+        receiptFile: clearReceipt ? null : (receiptFile ?? this.receiptFile),
       );
 }
 

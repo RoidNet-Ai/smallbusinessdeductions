@@ -36,7 +36,9 @@ numbers, what to keep, the mistake to avoid
 self-employment tax and the 20% qualified business income deduction
 ✅ Three calculators: mileage at the published 2026 rates, the simplified home
 office, and a quarterly set-aside that splits self-employment tax from income tax
-✅ An expense log with a CSV export for your accountant
+✅ An expense log with a receipt photo on every entry (on your phone only), and PDF and CSV exports for your accountant
+✅ A checklist for your kind of business (freelancer, driver, restaurant, online shop, trades, services): mark "I have this" or "Not for me"
+✅ The 4 IRS quarterly payment dates, next one first, with an optional reminder on your phone; the app never sends a payment
 ✅ A list of what does not hold up, and the honest alternative for each one
 ✅ English and Arabic, with Latin digits in both
 ✅ Everything on your phone: no account, no upload
@@ -71,7 +73,9 @@ dollars, and the proof to keep.
 - A full Schedule C walked line by line
 - Fifteen longer reads, from the mileage lock-in to a first employee
 - Mileage, home office and quarterly set-aside calculators
-- Expense log with CSV export
+- Expense log with receipt photos (on your phone only), PDF and CSV exports
+- Checklist for your kind of business
+- IRS quarterly payment dates with an optional reminder
 - English and Arabic
 
 General guidance, not tax advice. Confirm current figures with a professional.
@@ -94,7 +98,9 @@ tax,writeoffs,deduction,selfemployed,1099,schedulec,mileage,homeoffice,quarterly
 ✅ مثالان محلولان لكل فئة بالأرقام
 ✅ إقرار كامل بنداً ببند: من 94,800 إيراداً عبر Schedule C إلى Form 1040
 ✅ ثلاث حاسبات: المسافات بأسعار 2026، والمكتب المنزلي المبسط، ومبلغ الجنّب الربع سنوي
-✅ سجل مصروفات مع تصدير CSV لمحاسبك
+✅ سجل مصروفات مع صورة إيصال لكل قيد (على هاتفك فقط)، وتصدير PDF وCSV لمحاسبك
+✅ قائمة فحص لنوع نشاطك (مستقل، سائق، مطعم، متجر إلكتروني، حرفي، خدمات): علّم «عندي» أو «ما عندي»
+✅ مواعيد دفعات IRS ربع السنوية الأربع، التالي أولاً، مع تذكير اختياري على هاتفك؛ التطبيق لا يرسل أي دفعة
 ✅ قائمة بما لا يصمد في التدقيق، والبديل الصادق لكل بند
 ✅ الإنجليزية والعربية، بأرقام لاتينية في اللغتين
 ✅ كل شيء على هاتفك: بلا حساب وبلا رفع

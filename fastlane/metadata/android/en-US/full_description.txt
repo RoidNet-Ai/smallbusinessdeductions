@@ -16,7 +16,11 @@ A second return for a product business: stock, shipping and platform fees, from 
 
 Three calculators: mileage at the published 2026 rates, the simplified home office, and a quarterly set-aside that splits self-employment tax from income tax.
 
-An expense log with a CSV export for your accountant.
+An expense log with a receipt photo on every entry (kept on your phone only), and PDF and CSV exports for your accountant.
+
+A checklist for your kind of business (freelancer, driver, restaurant, online shop, trades, services): the write-offs it usually has, marked "I have this" or "Not for me".
+
+The 4 IRS quarterly payment dates, the next one first, with an optional reminder on your phone. The app never sends a payment.
 
 A list of what does not hold up, and the honest alternative for each one.
 

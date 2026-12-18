@@ -63,8 +63,8 @@ class AppStrings {
     ],
     'onboardingTitle3': ['Log it the day you spend it', 'سجّلها يوم تنفقها'],
     'onboardingBody3': [
-      'One tap to log an expense by family, a running total, and a CSV you can send to your accountant at the end of the year.',
-      'لمسة واحدة لتسجيل مصروف بعائلته، وإجمالي جارٍ، وملف CSV ترسله لمحاسبك نهاية العام.',
+      'Log an expense with a photo of its receipt, keep a running total, and send a PDF or CSV to your accountant at the end of the year.',
+      'سجّل المصروف مع صورة إيصاله، وتابع الإجمالي، وأرسل ملف PDF أو CSV لمحاسبك نهاية العام.',
     ],
     'disclaimer': [
       'General guidance, not tax advice. The write-offs, caps and rates in this app are United States federal rules: state rules and other countries differ, and the figures change every year. The app does not know your entity type, filing status or state, so treat its totals as a starting point rather than a finished return, and check the current figure with your tax office or accountant before you file.',
@@ -78,10 +78,8 @@ class AppStrings {
     'settingsShare': ['Tell a business owner', 'أخبر صاحب نشاط'],
     'settingsPrivacy': ['Privacy policy', 'سياسة الخصوصية'],
     'settingsTerms': ['Terms of use', 'شروط الاستخدام'],
-    'settingsOurApps': ['More apps', 'تطبيقات أخرى'],
     'settingsSupport': ['Contact us', 'اتصل بنا'],
     'settingsVersion': ['Version', 'الإصدار'],
-    'settingsWhatsapp': ['WhatsApp channel', 'قناة واتساب'],
     'paywallTitle': ['Everything unlocked', 'كل شيء مفتوح'],
     'paywallFree': [
       'The first part of every category, all the guides, the calculators and the log are free, forever.',
@@ -117,8 +115,8 @@ class AppStrings {
     'toolHomeOffice': ['Home office deduction', 'خصم المكتب المنزلي'],
     'toolQuarterly': ['Quarterly tax estimate', 'تقدير الضريبة الربع سنوية'],
     'toolsLead': [
-      'Three calculations that cover most of the work: miles, the room, and what to set aside.',
-      'ثلاث حسابات تغطي معظم العمل: المسافات، والغرفة، وما يجب أن تجنبه.',
+      'Calculators for miles, the room and what to set aside, plus a checklist for your kind of business and the quarterly payment dates.',
+      'حاسبات للمسافات والغرفة وما تجنّبه، وقائمة فحص لنوع نشاطك، ومواعيد الدفعات ربع السنوية.',
     ],
     'ratesTitle': ['Mileage rates', 'أسعار المسافات'],
     'ratesNote': [
@@ -186,7 +184,7 @@ class AppStrings {
     'searchHintN': ['Search {n} write-offs', 'ابحث في {n} خصماً'],
     'proGate': ['In Pro', 'ضمن Pro'],
     'onboardingKicker': ['Start here', 'ابدأ من هنا'],
-    'toolLeadShort': ['Three calculators and the list of what fails.', 'ثلاث حاسبات وقائمة بما يسقط.'],
+    'toolLeadShort': ['Calculators, your checklist, payment dates, and what fails.', 'حاسبات وقائمة فحص ومواعيد دفعات وقائمة بما يسقط.'],
     'logLeadShort': ['Log it the day you spend it.', 'سجّلها يوم تنفقها.'],
     'discountTitle': ['Wait — a lower price', 'انتظر — سعر أقل'],
     'discountBody': [
@@ -220,12 +218,73 @@ class AppStrings {
     'settingsWhatsappChat': ['Chat on WhatsApp', 'محادثة واتساب'],
     'logExplainTitle': ['How the log works', 'كيف يعمل السجل'],
     'logExplainBody': [
-      'Add each expense the day you spend it: amount, category, and a short note. Example: 45 for fuel, in Vehicle. You can edit or delete any entry, and export the year as CSV for your accountant.',
-      'أضف كل مصروف يوم تنفقه: المبلغ والفئة وملاحظة قصيرة. مثال: 45 للوقود في فئة المركبة. يمكنك تعديل أي قيد أو حذفه، وتصدير السنة ملف CSV لمحاسبك.',
+      'Add each expense the day you spend it: amount, category, and a short note. Example: 45 for fuel, in Vehicle. Add a photo of the receipt to any entry; it stays on this phone only. You can edit or delete any entry, and export the year as PDF or CSV for your accountant.',
+      'أضف كل مصروف يوم تنفقه: المبلغ والفئة وملاحظة قصيرة. مثال: 45 للوقود في فئة المركبة. أضف صورة الإيصال لأي قيد؛ تبقى على هذا الهاتف فقط. يمكنك تعديل أي قيد أو حذفه، وتصدير السنة ملف PDF أو CSV لمحاسبك.',
     ],
     'gotIt': ['Got it', 'فهمت'],
     'editExpense': ['Edit expense', 'تعديل المصروف'],
     'deleteExpenseTitle': ['Delete this expense?', 'حذف هذا المصروف؟'],
+    'exportPdf': ['Export PDF', 'تصدير PDF'],
+    'receiptAdd': ['Add receipt photo', 'أضف صورة الإيصال'],
+    'receiptView': ['View receipt', 'عرض الإيصال'],
+    'receiptReplace': ['Replace receipt', 'استبدال الإيصال'],
+    'receiptDelete': ['Delete receipt', 'حذف الإيصال'],
+    'receiptCamera': ['Take a photo', 'التقط صورة'],
+    'receiptGallery': ['Choose from gallery', 'اختر من المعرض'],
+    'receiptOnPhone': [
+      'The photo stays on this phone only. It is never uploaded.',
+      'تبقى الصورة على هذا الهاتف فقط. لا تُرفع أبداً.',
+    ],
+    'receiptDeleteTitle': ['Delete this receipt photo?', 'حذف صورة الإيصال هذه؟'],
+    'receiptDeleteBody': [
+      'The photo is deleted from this phone. The expense entry stays.',
+      'تُحذف الصورة من هذا الهاتف. ويبقى قيد المصروف.',
+    ],
+    'toolChecklist': ['Checklist for your business', 'قائمة فحص لنشاطك'],
+    'toolQuarterlyDates': ['Quarterly payment dates', 'مواعيد الدفعات ربع السنوية'],
+    'checklistLead': [
+      'Pick your kind of business. These are the write-offs it usually has.',
+      'اختر نوع نشاطك. هذه الخصومات التي تكون عنده عادة.',
+    ],
+    'checklistExplainTitle': ['How this list works', 'كيف تعمل هذه القائمة'],
+    'checklistExplainBody': [
+      'For each write-off, tap "I have this" or "Not for me". Example: a driver taps "I have this" on Business mileage. Your answers are saved on this phone. Marking an item does not unlock it; locked write-offs still need Pro.',
+      'لكل خصم اضغط «عندي» أو «ما عندي». مثال: السائق يضغط «عندي» على مسافات العمل. تُحفظ إجاباتك على هذا الهاتف. والتعليم لا يفتح الخصم؛ المقفل يبقى يحتاج Pro.',
+    ],
+    'checkHave': ['I have this', 'عندي'],
+    'checkDont': ['Not for me', 'ما عندي'],
+    'checkProgress': ['{done} of {total} answered', 'أجبت عن {done} من {total}'],
+    'quarterlyLead': [
+      'If you work for yourself in the US, you pay tax during the year, in 4 parts. These are the dates.',
+      'إذا كنت تعمل لحسابك في أمريكا، تدفع الضريبة خلال السنة على 4 دفعات. هذه مواعيدها.',
+    ],
+    'quarterlyExplainTitle': ['What are these payments?', 'ما هذه الدفعات؟'],
+    'quarterlyExplainBody': [
+      'They are called estimated tax payments. You send part of your tax 4 times a year, instead of all of it at once. Example: for 2026 the dates are 15 Apr, 15 Jun, 15 Sep 2026 and 15 Jan 2027. This app only reminds you of the dates; it does not send any payment.',
+      'اسمها دفعات الضريبة التقديرية. ترسل جزءاً من ضريبتك 4 مرات في السنة بدل دفعة واحدة كبيرة. مثال: مواعيد 2026 هي 15 Apr و15 Jun و15 Sep 2026 و15 Jan 2027. هذا التطبيق يذكّرك بالمواعيد فقط؛ لا يرسل أي دفعة.',
+    ],
+    'quarterlyNext': ['Next payment date', 'موعد الدفعة التالية'],
+    'quarterlyMoved': [
+      'Moved from {date}: that day is a weekend or a holiday, so the next work day counts.',
+      'نُقل من {date}: ذلك اليوم عطلة أو نهاية أسبوع، فيُحسب يوم العمل التالي.',
+    ],
+    'reminderSwitch': ['Remind me before each date', 'ذكّرني قبل كل موعد'],
+    'reminderSwitchSub': [
+      'A note on this phone 7 days and 1 day before, at 9 in the morning. No account. Turn it off any time.',
+      'تنبيه على هذا الهاتف قبل 7 أيام وقبل يوم واحد، الساعة 9 صباحاً. بلا حساب. أوقفه متى شئت.',
+    ],
+    'reminderDenied': [
+      'Notifications are off for this app. Turn them on in phone settings, then try again.',
+      'الإشعارات مغلقة لهذا التطبيق. فعّلها من إعدادات الهاتف ثم حاول مرة أخرى.',
+    ],
+    'reminderTitle': ['Quarterly tax payment soon', 'دفعة الضريبة ربع السنوية قريبة'],
+    'reminderBody': [
+      'The next IRS estimated payment is due {date}, in {days} day(s).',
+      'الدفعة التقديرية التالية لمصلحة الضرائب موعدها {date}، بعد {days} يوم.',
+    ],
+    'settingsEmail': ['Email support', 'الدعم بالبريد'],
+    'settingsDeveloper': ['Made by', 'من تطوير'],
+    'settingsWebsite': ['Website', 'الموقع'],
     'deleteExpenseBody': [
       'This deletes {name} ({amount}) from your log. Nothing else changes.',
       'سيُحذف {name} ({amount}) من سجلك. ولن يتغير شيء آخر.',

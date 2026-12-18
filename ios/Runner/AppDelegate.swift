@@ -1,4 +1,5 @@
 import Flutter
+import UserNotifications
 import GoogleMobileAds
 import UIKit
 import google_mobile_ads
@@ -14,6 +15,61 @@ import google_mobile_ads
       engineBridge.pluginRegistry,
       factoryId: "listTile",
       nativeAdFactory: AppDelegate.nativeAdFactory)
+    registerReminders(engineBridge)
+  }
+
+  /// Optional local quarterly-payment reminders. No account, no server:
+  /// UNUserNotificationCenter shows them on this phone only.
+  private func registerReminders(_ engineBridge: FlutterImplicitEngineBridge) {
+    guard let registrar = engineBridge.pluginRegistry.registrar(
+      forPlugin: "QuarterlyReminders") else { return }
+    let channel = FlutterMethodChannel(
+      name: "com.roidnet.smallbusinessdeductions/reminders",
+      binaryMessenger: registrar.messenger())
+    channel.setMethodCallHandler { call, result in
+      let center = UNUserNotificationCenter.current()
+      switch call.method {
+      case "requestPermission":
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+          DispatchQueue.main.async { result(granted) }
+        }
+      case "schedule":
+        let args = call.arguments as? [String: Any]
+        let items = args?["items"] as? [[String: Any]] ?? []
+        center.getPendingNotificationRequests { pending in
+          let old = pending.map { $0.identifier }
+            .filter { $0.hasPrefix("quarterly-") }
+          center.removePendingNotificationRequests(withIdentifiers: old)
+          for item in items {
+            guard let id = (item["id"] as? NSNumber)?.intValue,
+                  let whenMs = (item["when"] as? NSNumber)?.doubleValue
+            else { continue }
+            let content = UNMutableNotificationContent()
+            content.title = item["title"] as? String ?? ""
+            content.body = item["body"] as? String ?? ""
+            content.sound = .default
+            let date = Date(timeIntervalSince1970: whenMs / 1000)
+            let parts = Calendar.current.dateComponents(
+              [.year, .month, .day, .hour, .minute], from: date)
+            let trigger = UNCalendarNotificationTrigger(
+              dateMatching: parts, repeats: false)
+            center.add(UNNotificationRequest(
+              identifier: "quarterly-\(id)", content: content,
+              trigger: trigger))
+          }
+          DispatchQueue.main.async { result(nil) }
+        }
+      case "cancelAll":
+        center.getPendingNotificationRequests { pending in
+          let old = pending.map { $0.identifier }
+            .filter { $0.hasPrefix("quarterly-") }
+          center.removePendingNotificationRequests(withIdentifiers: old)
+          DispatchQueue.main.async { result(nil) }
+        }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 }
 

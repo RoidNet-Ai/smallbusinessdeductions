@@ -1,5 +1,20 @@
 # Release notes
 
+## 1.1.0+4 (owner test, not submitted)
+
+Practical tools layer, no GPS, no bank linking, no filing: receipt photo
+per log entry kept on the device only (view/replace/delete, deleted with
+the entry), checklist per business type over the 152 deductions with
+saved "I have this / Not for me" marks that never unlock locked content,
+IRS quarterly due dates with weekend/holiday moves and an optional local
+reminder, PDF export for the accountant next to CSV. Contact by market
+(owner rule 2026-12-18): Arabic WhatsApp development-services message,
+English support email first with WhatsApp secondary in settings for app
+support; developer name and website in About/settings only. Store
+descriptions and answers updated in fastlane + docs/store-answers.md;
+privacy answers unchanged (nothing new is collected). Store images go to
+Omar in musa #19. Not submitted to any store before Muhammad tests it.
+
 ## 1.0.0 (unreleased)
 
 First build: 82 deductions in 17 families with rules, proof and two worked
