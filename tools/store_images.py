@@ -191,7 +191,7 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
-elif MODE in ("asc", "probe2", "probe3"): pass
+elif MODE in ("asc", "probe2", "probe3", "fix-subs"): pass
 else: print("unknown MODE", MODE); sys.exit(2)
 
 # ---------- ASC upload (appended; MODE=asc handled below) ----------
@@ -373,3 +373,64 @@ def probe3():
 
 if MODE == "probe3":
     probe3()
+
+def fix_subs():
+    s, terr = asc("GET", "/v1/territories?limit=200")
+    tids = [t["id"] for t in terr.get("data", [])]
+    print("territories", s, len(tids))
+    subs, iaps = products()
+    for p in subs:
+        pid = p["id"]; name = p["attributes"]["productId"]
+        # availability: all territories
+        body = {"data": {"type": "subscriptionAvailabilities",
+            "attributes": {"availableInNewTerritories": True},
+            "relationships": {
+                "subscription": {"data": {"type": "subscriptions", "id": pid}},
+                "availableTerritories": {"data": [
+                    {"type": "territories", "id": t} for t in tids]}}}}
+        s, d = asc("POST", "/v1/subscriptionAvailabilities", body)
+        print(name, "availability POST", s, json.dumps(d)[:300], flush=True)
+        # prices: equalize from USA price point
+        s, prices = asc("GET", f"/v1/subscriptions/{pid}/prices?limit=200&include=subscriptionPricePoint,territory")
+        have = set()
+        usa_pp = None
+        inc = {x["id"]: x for x in prices.get("included", [])}
+        for row in prices.get("data", []):
+            rel = row.get("relationships", {})
+            t = rel.get("territory", {}).get("data", {}).get("id")
+            if t: have.add(t)
+            pp = rel.get("subscriptionPricePoint", {}).get("data", {}).get("id")
+            if t == "USA": usa_pp = pp
+        print(name, "prices have", len(have), sorted(have)[:5], "usa_pp", bool(usa_pp))
+        assert usa_pp
+        eq = []
+        path = f"/v1/subscriptionPricePoints/{usa_pp}/equalizations?limit=200"
+        while path:
+            s, d = asc("GET", path)
+            assert s < 400, d
+            eq += d.get("data", [])
+            nxt = d.get("links", {}).get("next")
+            path = nxt.replace("https://api.appstoreconnect.apple.com", "") if nxt else None
+        print(name, "equalizations", len(eq), flush=True)
+        made = skipped = failed = 0
+        for pp in eq:
+            # territory from price point id payload is opaque; use relationships if present
+            t = pp.get("relationships", {}).get("territory", {}).get("data", {}).get("id")
+            if t and t in have:
+                skipped += 1; continue
+            body = {"data": {"type": "subscriptionPrices",
+                "attributes": {"startDate": None, "preserveCurrentPrice": False},
+                "relationships": {
+                    "subscription": {"data": {"type": "subscriptions", "id": pid}},
+                    "subscriptionPricePoint": {"data": {
+                        "type": "subscriptionPricePoints", "id": pp["id"]}}}}}
+            s, d = asc("POST", "/v1/subscriptionPrices", body)
+            if s < 400: made += 1
+            else:
+                failed += 1
+                if failed <= 3: print(name, "price POST fail", s, d, flush=True)
+        print(name, "prices made", made, "skipped", skipped, "failed", failed, flush=True)
+    probe2()
+
+if MODE == "fix-subs":
+    fix_subs()
