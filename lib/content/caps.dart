@@ -214,8 +214,8 @@ const Map<String, Cap> caps = {
     'إعادة بناء بـ3000 = 1000 سنوياً لثلاث سنوات. أما الصيانة الشهرية بـ60 فهي تكلفة تشغيل.',
   ),
   'd-accountant': Cap(
-    'No cap, including the part of the fee that covers your personal return.',
-    'لا سقف، بما فيه الجزء الذي يغطي إقرارك الشخصي.',
+    'No cap on the business part. The part of the fee that covers your personal return is not deductible.',
+    'لا سقف على جزء النشاط. أما الجزء الذي يغطي إقرارك الشخصي فلا يُخصم.',
     'Year-end accounts 900 plus 250 for a mid-year question = 1,150.',
     'إقفال السنة 900 زائد 250 لسؤال في منتصف العام = 1150.',
   ),

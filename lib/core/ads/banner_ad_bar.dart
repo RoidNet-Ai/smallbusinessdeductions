@@ -48,6 +48,7 @@ class _BannerAdBarState extends State<BannerAdBar> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          debugPrint('Ads: banner loaded');
           if (!mounted) return;
           setState(() => _loaded = true);
         },

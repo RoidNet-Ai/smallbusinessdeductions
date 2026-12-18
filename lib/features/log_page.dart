@@ -28,15 +28,21 @@ class _LogPageState extends State<LogPage> {
     return id;
   }
 
-  Future<void> _add() async {
-    final amount = TextEditingController();
-    final note = TextEditingController();
-    var groupId = allGroups.first.id;
+  Future<void> _add() => _edit(null);
+
+  /// Add a new expense, or edit an existing one keeping its values, id
+  /// and date. Clear text actions only (owner rule).
+  Future<void> _edit(Expense? existing) async {
+    final amount = TextEditingController(
+      text: existing == null ? '' : existing.amount.toStringAsFixed(2),
+    );
+    final note = TextEditingController(text: existing?.note ?? '');
+    var groupId = existing?.groupId ?? allGroups.first.id;
     final saved = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text(s['addExpense']),
+          title: Text(existing == null ? s['addExpense'] : s['editExpense']),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -88,15 +94,49 @@ class _LogPageState extends State<LogPage> {
     if (saved != true) return;
     final value = double.tryParse(amount.text.replaceAll(',', '.').trim()) ?? 0;
     if (value <= 0) return;
-    await widget.store.addExpense(
-      Expense(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        groupId: groupId,
-        cents: (value * 100).round(),
-        note: note.text.trim(),
-        date: DateTime.now(),
+    final expense = Expense(
+      id: existing?.id ??
+          DateTime.now().microsecondsSinceEpoch.toString(),
+      groupId: groupId,
+      cents: (value * 100).round(),
+      note: note.text.trim(),
+      date: existing?.date ?? DateTime.now(),
+    );
+    if (existing == null) {
+      await widget.store.addExpense(expense);
+    } else {
+      await widget.store.updateExpense(expense);
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _delete(Expense expense) async {
+    final name = expense.note.isEmpty
+        ? groupName(expense.groupId)
+        : expense.note;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(s['deleteExpenseTitle']),
+        content: Text(
+          s['deleteExpenseBody']
+              .replaceAll('{name}', name)
+              .replaceAll('{amount}', money(expense.amount)),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s['cancel']),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s['delete']),
+          ),
+        ],
       ),
     );
+    if (confirmed != true) return;
+    await widget.store.removeExpense(expense.id);
     if (mounted) setState(() {});
   }
 
@@ -144,6 +184,36 @@ class _LogPageState extends State<LogPage> {
               ],
             ),
           ),
+          if (!widget.store.logExplained) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppConfig.mint,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    s['logExplainTitle'],
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(color: AppConfig.seed),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(s['logExplainBody'], style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    onPressed: () async {
+                      await widget.store.setLogExplained();
+                      if (mounted) setState(() {});
+                    },
+                    child: Text(s['gotIt']),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const SizedBox(height: 14),
           Row(
             children: [
@@ -156,7 +226,7 @@ class _LogPageState extends State<LogPage> {
               ),
               if (expenses.isNotEmpty) ...[
                 const SizedBox(width: 10),
-                IconButton.outlined(
+                OutlinedButton.icon(
                   onPressed: () => SharePlus.instance.share(
                     ShareParams(
                       text: expensesToCsv(
@@ -168,7 +238,7 @@ class _LogPageState extends State<LogPage> {
                     ),
                   ),
                   icon: const Icon(Icons.ios_share, size: 20),
-                  tooltip: s['exportCsv'],
+                  label: Text(s['exportCsv']),
                 ),
               ],
             ],
@@ -223,40 +293,58 @@ class _LogPageState extends State<LogPage> {
             )
           else
             for (final expense in expenses)
-              Dismissible(
+              Padding(
                 key: ValueKey(expense.id),
-                onDismissed: (_) async {
-                  await widget.store.removeExpense(expense.id);
-                  if (mounted) setState(() {});
-                },
-                background: Container(
-                  alignment: AlignmentDirectional.centerEnd,
-                  padding: const EdgeInsets.only(right: 20),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFB3261E),
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: const Icon(Icons.delete_outline, color: Colors.white),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Card(
-                    child: ListTile(
-                      title: Text(
-                        expense.note.isEmpty
-                            ? groupName(expense.groupId)
-                            : expense.note,
-                        style: theme.textTheme.titleSmall,
-                      ),
-                      subtitle: Text(
-                        '${expense.date.year}-${expense.date.month.toString().padLeft(2, '0')}-${expense.date.day.toString().padLeft(2, '0')}  ·  ${groupName(expense.groupId)}',
-                      ),
-                      trailing: Text(
-                        money(expense.amount),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: AppConfig.seed,
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                expense.note.isEmpty
+                                    ? groupName(expense.groupId)
+                                    : expense.note,
+                                style: theme.textTheme.titleSmall,
+                              ),
+                            ),
+                            Text(
+                              money(expense.amount),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: AppConfig.seed,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${expense.date.year}-${expense.date.month.toString().padLeft(2, '0')}-${expense.date.day.toString().padLeft(2, '0')}  ·  ${groupName(expense.groupId)}',
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: AppConfig.muted),
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            TextButton(
+                              onPressed: () => _edit(expense),
+                              child: Text(s['edit']),
+                            ),
+                            TextButton(
+                              onPressed: () => _delete(expense),
+                              child: Text(
+                                s['delete'],
+                                style: const TextStyle(
+                                  color: Color(0xFFB3261E),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),

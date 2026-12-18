@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/ads/ads_init.dart';
-import 'core/ads/interstitial.dart';
+import 'core/ads/fullscreen_ads.dart';
 import 'core/app_config.dart';
 import 'core/billing.dart';
 import 'core/store.dart';
@@ -18,7 +18,7 @@ Future<void> main() async {
   final store = await Store.open();
   appLocale.value = store.locale;
   unawaited(AdsInit.start());
-  unawaited(Interstitial.preload());
+  unawaited(FullscreenAds.preloadAll());
   unawaited(Billing.start(store));
   runApp(DeductionsApp(store: store, firstRunFlow: true));
 }

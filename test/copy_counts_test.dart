@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
-import 'package:smallbusinessdeductions/core/billing.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
@@ -62,10 +61,17 @@ void main() {
     expect(wrong, isEmpty, reason: wrong.join('\n'));
   });
 
-  test('the free slice in the copy matches the paywall', () {
-    expect(Billing.freeGroups.length, 2);
-    final readme = File('README.md').readAsStringSync();
-    expect(readme.contains('vehicle and home-office families'), isTrue);
+  test('the free slice is the first 35% of every family', () {
+    final free = freeDeductionIds;
+    expect(free.length, greaterThan(allDeductions.length ~/ 4));
+    expect(free.length, lessThan(allDeductions.length ~/ 2));
+    for (final group in allGroups) {
+      final family =
+          allDeductions.where((d) => d.groupId == group.id).toList();
+      final open = family.where((d) => free.contains(d.id)).length;
+      expect(open, (family.length * 35 / 100).ceil(),
+          reason: '${group.id}: $open of ${family.length} free');
+    }
   });
 
   test('the frame copy carries no typed counts', () {

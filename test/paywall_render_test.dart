@@ -52,20 +52,20 @@ void main() {
   testWidgets('with store packages the paywall sells, and never says '
       'purchases are unavailable', (tester) async {
     await _pump(tester, [
-      _package(IapConfig.yearly, r'$19.99'),
-      _package(IapConfig.lifetime, r'$49.99'),
+      _package(IapConfig.yearly, r'$29.99'),
+      _package(IapConfig.lifetime, r'$59.99'),
     ]);
-    expect(find.textContaining('49.99'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.textContaining('59.99'), findsOneWidget);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
   });
 
   testWidgets('the App Store product ids are matched too', (tester) async {
     await _pump(tester, [
-      _package('com.roidnet.smallbusinessdeductions.pro_yearly', r'$19.99'),
-      _package('com.roidnet.smallbusinessdeductions.pro_lifetime', r'$49.99'),
+      _package('com.roidnet.smallbusinessdeductions.pro_yearly', r'$29.99'),
+      _package('com.roidnet.smallbusinessdeductions.pro_lifetime', r'$59.99'),
     ]);
-    expect(find.textContaining('49.99'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.textContaining('59.99'), findsOneWidget);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
   });
 
   testWidgets('a long price in a wide currency still fits the plan card', (
@@ -73,14 +73,14 @@ void main() {
   ) async {
     await _pump(tester, [_package(IapConfig.lifetime, 'SAR 1,234.00')]);
     expect(find.textContaining('1,234.00'), findsOneWidget);
-    expect(find.text(s['paywallUnavailable']!), findsNothing);
+    expect(find.text(s['paywallUnavailable']), findsNothing);
   });
 
   testWidgets('with nothing from the store the paywall says so', (
     tester,
   ) async {
     await _pump(tester, const []);
-    expect(find.text(s['paywallUnavailable']!), findsOneWidget);
-    expect(find.textContaining('49.99'), findsNothing);
+    expect(find.text(s['paywallUnavailable']), findsOneWidget);
+    expect(find.textContaining('59.99'), findsNothing);
   });
 }

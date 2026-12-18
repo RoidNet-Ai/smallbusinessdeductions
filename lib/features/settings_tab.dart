@@ -137,6 +137,12 @@ class _SettingsTabState extends State<SettingsTab> {
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.chat_bubble_outline),
+                    title: Text(s['settingsWhatsappChat']),
+                    onTap: () => _open(AppConfig.getWhatsappUrl(s.locale)),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.campaign_outlined),
                     title: Text(s['settingsWhatsapp']),
                     onTap: () => _open(AppConfig.whatsappChannelUrl),
                   ),

@@ -10,27 +10,47 @@ import '../content/library.dart';
 import '../core/store.dart';
 import '../widgets/art.dart';
 import '../core/strings.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-/// The offer. It opens on what Pro unlocks, not on a countdown: nobody buys
-/// contract software because a timer said so.
+/// The offer. Closing the first paywall immediately shows the discount
+/// offer with its real discount products (owner rule); closing that goes
+/// home. If no discount products are available, closing goes home.
 Future<void> showPaywall(
   BuildContext context,
   Store store, {
   bool once = false,
-}) {
-  return Navigator.of(context).push(
+}) async {
+  final navigator = Navigator.of(context);
+  await navigator.push(
     MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => PaywallPage(store: store, dismissible: true),
     ),
   );
+  if (Billing.isPro.value) return;
+  final discount = await Billing.discountPackages();
+  if (discount.isEmpty || !context.mounted) return;
+  await navigator.push(
+    MaterialPageRoute(
+      fullscreenDialog: true,
+      builder: (_) => PaywallPage(store: store, dismissible: true, discount: true),
+    ),
+  );
 }
 
 class PaywallPage extends StatefulWidget {
-  const PaywallPage({super.key, required this.store, this.dismissible = true});
+  const PaywallPage({
+    super.key,
+    required this.store,
+    this.dismissible = true,
+    this.discount = false,
+  });
 
   final Store store;
   final bool dismissible;
+
+  /// True for the discount offer shown when the first paywall is closed.
+  final bool discount;
 
   @override
   State<PaywallPage> createState() => _PaywallPageState();
@@ -47,7 +67,9 @@ class _PaywallPageState extends State<PaywallPage> {
   }
 
   Future<void> _load() async {
-    final packages = await Billing.packages();
+    final packages = widget.discount
+        ? await Billing.discountPackages()
+        : await Billing.packages();
     if (!mounted) return;
     setState(() {
       _packages = packages;
@@ -89,7 +111,7 @@ class _PaywallPageState extends State<PaywallPage> {
       (Icons.description_outlined, s['homeTemplates'], '${allDeductions.length}'),
       (Icons.rule_folder_outlined, s['familiesTitle'], '${allGroups.length}'),
       (Icons.menu_book_outlined, s['guideTitle'], '$reads'),
-      (Icons.calculate_outlined, s['homeTools'], '4'),
+      (Icons.calculate_outlined, s['homeTools'], '3'),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -108,7 +130,18 @@ class _PaywallPageState extends State<PaywallPage> {
         children: [
           SceneArt(Scene.welcome, height: 128, radius: 20),
           const SizedBox(height: 16),
-          Text(s['paywallTitle'], style: theme.textTheme.displaySmall),
+          Text(
+            widget.discount ? s['discountTitle'] : s['paywallTitle'],
+            style: theme.textTheme.displaySmall,
+          ),
+          if (widget.discount) ...[
+            const SizedBox(height: 8),
+            Text(
+              s['discountBody'],
+              style: theme.textTheme.bodyLarge
+                  ?.copyWith(color: AppConfig.accent, fontWeight: FontWeight.w700),
+            ),
+          ],
           const SizedBox(height: 10),
           Text(
             s['paywallPro'].replaceAll('{n}', '${allDeductions.length}'),
@@ -169,8 +202,7 @@ class _PaywallPageState extends State<PaywallPage> {
                       ? s['paywallLifetime']
                       : s['paywallYearly'],
                   price: _price(package),
-                  highlight:
-                      package.storeProduct.identifier == IapConfig.lifetime,
+                  highlight: isLifetime(package),
                   onTap: () => _buy(package),
                 ),
               ),
@@ -178,6 +210,32 @@ class _PaywallPageState extends State<PaywallPage> {
           TextButton(
             onPressed: _restore,
             child: Text(s['paywallRestore']),
+          ),
+          Text(
+            s['paywallTerms'],
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: const Color(0xFF7A7266),
+              height: 1.5,
+            ),
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(AppConfig.termsOfUseUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(s['settingsTerms']),
+              ),
+              TextButton(
+                onPressed: () => launchUrl(
+                  Uri.parse(AppConfig.privacyPolicyUrl),
+                  mode: LaunchMode.externalApplication,
+                ),
+                child: Text(s['settingsPrivacy']),
+              ),
+            ],
           ),
           const SizedBox(height: 8),
           Text(
@@ -197,7 +255,10 @@ class _PaywallPageState extends State<PaywallPage> {
 /// uses the bare id and the App Store puts the bundle prefix in front.
 bool isLifetime(Package package) {
   final id = package.storeProduct.identifier;
-  return id == IapConfig.lifetime || id.endsWith('.${IapConfig.lifetime}');
+  return id == IapConfig.lifetime ||
+      id.endsWith('.${IapConfig.lifetime}') ||
+      id == IapConfig.lifetimeDiscount ||
+      id.endsWith('.${IapConfig.lifetimeDiscount}');
 }
 
 class _PlanCard extends StatelessWidget {

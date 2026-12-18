@@ -30,9 +30,9 @@ const List<Group> deductionGroups = [
         'إنفاق 400 شهرياً على إعلانات البحث لسنة يساوي 4800 تُخصم كاملة. أما إعادة بناء موقع بـ3000 ذات قيمة ممتدة فتُوزع على ثلاث سنوات.'),
   Group('professional', 'Professional fees', 'الأتعاب المهنية',
     exampleEn:
-        'An accountant charging 900 for the year-end and 75 a month for bookkeeping is 1,800, deductible in full, including the part that covers the personal return.',
+        'An accountant charging 900 for the business year-end and 75 a month for bookkeeping is 1,800, deductible in full. A separate fee for the personal return is not.',
     exampleAr:
-        'محاسب يتقاضى 900 لإقفال السنة و75 شهرياً لمسك الدفاتر يساوي 1800 تُخصم كاملة، بما فيها جزء الإقرار الشخصي.'),
+        'محاسب يتقاضى 900 لإقفال حسابات النشاط و75 شهرياً لمسك الدفاتر يساوي 1800 تُخصم كاملة. أما أتعاب الإقرار الشخصي المنفصلة فلا تُخصم.'),
   Group('travel', 'Business travel', 'سفر العمل',
     exampleEn:
         'Two nights at 180 and a 420 return train for a client visit is 780. Meals on the trip are counted separately at 50 percent.',
@@ -276,8 +276,8 @@ const List<Deduction> deductions = [
   Deduction('d-accountant', 'professional', 'Accountant and bookkeeping', 'المحاسب ومسك الدفاتر',
       'Filing the return, closing the books and the monthly bookkeeping.',
       'تقديم الإقرار وإقفال الحسابات ومسك الدفاتر الشهري.',
-      'Fully deductible, including the part of the fee that covers your personal return.',
-      'تُخصم كاملة، بما فيها جزء الأتعاب المتعلق بإقرارك الشخصي.',
+      'The business part is deductible in full. The part of the fee that covers your personal return is not.',
+      'جزء النشاط يُخصم كاملًا. أما جزء الأتعاب المتعلق بإقرارك الشخصي فلا يُخصم.',
       'The accountant invoice with the period it covers.',
       'فاتورة المحاسب مع الفترة التي تغطيها.'),
   Deduction('d-lawyer', 'professional', 'Legal fees', 'الأتعاب القانونية',

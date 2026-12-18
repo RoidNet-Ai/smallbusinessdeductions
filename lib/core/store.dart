@@ -69,6 +69,35 @@ class Store {
 
   Future<void> clearExpenses() => _prefs.remove('expenses');
 
+  /// Edit one logged expense in place, keeping its id and date.
+  Future<void> updateExpense(Expense expense) async {
+    final rows = [...(_prefs.getStringList('expenses') ?? const <String>[])];
+    for (var i = 0; i < rows.length; i++) {
+      try {
+        if ((jsonDecode(rows[i]) as Map<String, dynamic>)['id'] ==
+            expense.id) {
+          rows[i] = jsonEncode(expense.toJson());
+        }
+      } catch (_) {
+        // Unreadable rows are dropped on read; leave them here.
+      }
+    }
+    await _prefs.setStringList('expenses', rows);
+  }
+
+  /// Deductions opened one at a time by watching a rewarded ad.
+  List<String> get rewardedUnlocked =>
+      _prefs.getStringList('rewardedUnlocked') ?? const <String>[];
+
+  Future<void> addRewardedUnlock(String id) async {
+    final list = [...rewardedUnlocked];
+    if (!list.contains(id)) list.add(id);
+    await _prefs.setStringList('rewardedUnlocked', list);
+  }
+
+  bool get logExplained => _prefs.getBool('logExplained') ?? false;
+  Future<void> setLogExplained() => _prefs.setBool('logExplained', true);
+
   /// Totals per family, biggest first. Used by the log and by the CSV.
   Map<String, double> get totalsByGroup {
     final totals = <String, double>{};

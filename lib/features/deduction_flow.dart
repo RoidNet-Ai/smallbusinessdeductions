@@ -4,8 +4,13 @@ import '../content/caps.dart';
 import '../content/deduction_mistakes.dart';
 import '../content/family_steps.dart';
 import '../content/library.dart';
+import '../core/ads/fullscreen_ads.dart';
 import '../core/app_config.dart';
+import '../core/billing.dart';
+import '../core/store.dart';
 import '../core/strings.dart';
+import '../widgets.dart';
+import 'paywall_page.dart';
 import '../models.dart';
 import '../widgets/art.dart';
 
@@ -13,9 +18,10 @@ import '../widgets/art.dart';
 /// arithmetic worked out, what to keep, and the mistake. One idea a screen,
 /// a picture above the words.
 class DeductionFlow extends StatefulWidget {
-  const DeductionFlow({super.key, required this.deduction});
+  const DeductionFlow({super.key, required this.deduction, this.store});
 
   final Deduction deduction;
+  final Store? store;
 
   @override
   State<DeductionFlow> createState() => _DeductionFlowState();
@@ -26,6 +32,23 @@ class _DeductionFlowState extends State<DeductionFlow> {
 
   @override
   Widget build(BuildContext context) {
+    // The gate is checked here, on the content itself, not only on the
+    // tile that opened it: a locked deduction never renders its steps.
+    return ValueListenableBuilder<bool>(
+      valueListenable: Billing.isPro,
+      builder: (context, _, _) => ValueListenableBuilder<Set<String>>(
+        valueListenable: Billing.rewardedUnlocked,
+        builder: (context, _, _) {
+          if (!Billing.isOpen(widget.deduction.id, freeDeductionIds)) {
+            return _LockedGate(deduction: widget.deduction, store: widget.store);
+          }
+          return _buildSteps(context);
+        },
+      ),
+    );
+  }
+
+  Widget _buildSteps(BuildContext context) {
     final theme = Theme.of(context);
     final isAr = s.isAr;
     final d = widget.deduction;
@@ -194,6 +217,8 @@ Expanded(
                         onPressed: () {
                           if (last) {
                             Navigator.of(context).pop();
+                            // Natural break: a finished deduction.
+                            FullscreenAds.maybeShowInterstitial();
                           } else {
                             setState(() => _step++);
                           }
@@ -221,4 +246,78 @@ class _Step {
   final String body;
   final List<String> footer;
   final bool mono;
+}
+
+/// A locked deduction: what it is, the free way in (one rewarded ad opens
+/// this one for good), and the Pro way in. The content itself never shows.
+class _LockedGate extends StatefulWidget {
+  const _LockedGate({required this.deduction, required this.store});
+
+  final Deduction deduction;
+  final Store? store;
+
+  @override
+  State<_LockedGate> createState() => _LockedGateState();
+}
+
+class _LockedGateState extends State<_LockedGate> {
+  bool _watching = false;
+
+  Future<void> _watchRewarded() async {
+    setState(() => _watching = true);
+    final earned = await FullscreenAds.showRewarded();
+    if (!mounted) return;
+    setState(() => _watching = false);
+    if (earned) {
+      await widget.store?.addRewardedUnlock(widget.deduction.id);
+      Billing.rewardedUnlocked.value = {
+        ...Billing.rewardedUnlocked.value,
+        widget.deduction.id,
+      };
+    } else {
+      toast(context, s['rewardedUnavailable']);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final d = widget.deduction;
+    return Scaffold(
+      appBar: AppBar(title: Text(groupById(d.groupId).name(s.isAr))),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        children: [
+          const SceneArt(Scene.locked, height: 150, radius: 20),
+          const SizedBox(height: 18),
+          Text(d.name(s.isAr), style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 8),
+          Text(s['lockedTitle'], style: theme.textTheme.titleMedium),
+          const SizedBox(height: 6),
+          Text(
+            s['lockedBody'],
+            style: theme.textTheme.bodyLarge?.copyWith(color: AppConfig.ink),
+          ),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            onPressed: _watching ? null : _watchRewarded,
+            icon: const Icon(Icons.play_circle_outline),
+            label: Text(s['rewardedButton']),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            s['rewardedBody'],
+            style: theme.textTheme.bodyMedium?.copyWith(color: AppConfig.muted),
+          ),
+          const SizedBox(height: 18),
+          OutlinedButton(
+            onPressed: widget.store == null
+                ? null
+                : () => showPaywall(context, widget.store!),
+            child: Text(s['unlock']),
+          ),
+        ],
+      ),
+    );
+  }
 }

@@ -1,6 +1,6 @@
 import '../models.dart';
 
-/// Twenty more write-offs inside the families that already exist: the second
+/// More write-offs inside the families that already exist: the second
 /// question a reader asks once the first one is answered.
 const List<Deduction> extraDeductions = [
   Deduction('d-vehicle-lease', 'vehicle', 'Lease payments', 'أقساط الإيجار',
