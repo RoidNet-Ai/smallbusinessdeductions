@@ -177,30 +177,42 @@ class _ChecklistPageState extends State<ChecklistPage> {
                         children: [
                           TextButton(
                             onPressed: () => _mark(deduction, 'have'),
-                            child: Text(
-                              marks[deduction.id] == 'have'
-                                  ? '✓ ${s['checkHave']}'
-                                  : s['checkHave'],
-                              style: TextStyle(
-                                fontWeight: marks[deduction.id] == 'have'
-                                    ? FontWeight.w800
-                                    : null,
-                                color: AppConfig.pineMid,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (marks[deduction.id] == 'have')
+                                  const Icon(Icons.check, size: 18),
+                                Text(
+                                  s['checkHave'],
+                                  style: TextStyle(
+                                    fontWeight:
+                                        marks[deduction.id] == 'have'
+                                            ? FontWeight.w800
+                                            : null,
+                                    color: AppConfig.pineMid,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                           TextButton(
                             onPressed: () => _mark(deduction, 'dont'),
-                            child: Text(
-                              marks[deduction.id] == 'dont'
-                                  ? '✓ ${s['checkDont']}'
-                                  : s['checkDont'],
-                              style: TextStyle(
-                                fontWeight: marks[deduction.id] == 'dont'
-                                    ? FontWeight.w800
-                                    : null,
-                                color: AppConfig.muted,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (marks[deduction.id] == 'dont')
+                                  const Icon(Icons.check, size: 18),
+                                Text(
+                                  s['checkDont'],
+                                  style: TextStyle(
+                                    fontWeight:
+                                        marks[deduction.id] == 'dont'
+                                            ? FontWeight.w800
+                                            : null,
+                                    color: AppConfig.muted,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

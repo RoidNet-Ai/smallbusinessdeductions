@@ -27,21 +27,21 @@ Schedule C in the United States.
 
 WHAT IS INSIDE
 
-✅ 152 write-offs across 23 categories, from mileage and the home office to
+- 152 write-offs across 23 categories, from mileage and the home office to
 depreciation, inventory, shipping and platform fees
-✅ Every write-off in five short steps: what it covers, the cap, the worked
+- Every write-off in five short steps: what it covers, the cap, the worked
 numbers, what to keep, the mistake to avoid
-✅ Two worked examples for every family, with the dollars shown
-✅ A whole return walked line by line: 94,800 of receipts down to the
+- Two worked examples for every family, with the dollars shown
+- A whole return walked line by line: 94,800 of receipts down to the
 self-employment tax and the 20% qualified business income deduction
-✅ Three calculators: mileage at the published 2026 rates, the simplified home
+- Three calculators: mileage at the published 2026 rates, the simplified home
 office, and a quarterly set-aside that splits self-employment tax from income tax
-✅ An expense log with a receipt photo on every entry (on your phone only), and PDF and CSV exports for your accountant
-✅ A checklist for your kind of business (freelancer, driver, restaurant, online shop, trades, services): mark "I have this" or "Not for me"
-✅ The 4 IRS quarterly payment dates, next one first, with an optional reminder on your phone; the app never sends a payment
-✅ A list of what does not hold up, and the honest alternative for each one
-✅ English and Arabic, with Latin digits in both
-✅ Everything on your phone: no account, no upload
+- An expense log with a receipt photo on every entry (on your phone only), and PDF and CSV exports for your accountant
+- A checklist for your kind of business (freelancer, driver, restaurant, online shop, trades, services): mark "I have this" or "Not for me"
+- The 4 IRS quarterly payment dates, next one first, with an optional reminder on your phone; the app never sends a payment
+- A list of what does not hold up, and the honest alternative for each one
+- English and Arabic, with Latin digits in both
+- Everything on your phone: no account, no upload
 
 WHY THE NUMBERS MATTER
 
@@ -93,17 +93,17 @@ tax,writeoffs,deduction,selfemployed,1099,schedulec,mileage,homeoffice,quarterly
 
 ما يوجد داخله
 
-✅ 152 خصماً في 23 فئة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
-✅ كل خصم في خمس خطوات قصيرة: ما يغطيه، والحد، والأرقام المحسوبة، وما تحفظه، والخطأ الذي تتجنبه
-✅ مثالان محلولان لكل فئة بالأرقام
-✅ إقرار كامل بنداً ببند: من 94,800 إيراداً عبر Schedule C إلى Form 1040
-✅ ثلاث حاسبات: المسافات بأسعار 2026، والمكتب المنزلي المبسط، ومبلغ الجنّب الربع سنوي
-✅ سجل مصروفات مع صورة إيصال لكل قيد (على هاتفك فقط)، وتصدير PDF وCSV لمحاسبك
-✅ قائمة فحص لنوع نشاطك (مستقل، سائق، مطعم، متجر إلكتروني، حرفي، خدمات): علّم «عندي» أو «ما عندي»
-✅ مواعيد دفعات IRS ربع السنوية الأربع، التالي أولاً، مع تذكير اختياري على هاتفك؛ التطبيق لا يرسل أي دفعة
-✅ قائمة بما لا يصمد في التدقيق، والبديل الصادق لكل بند
-✅ الإنجليزية والعربية، بأرقام لاتينية في اللغتين
-✅ كل شيء على هاتفك: بلا حساب وبلا رفع
+- 152 خصماً في 23 فئة، من المسافات والمكتب المنزلي إلى الاستهلاك والمخزون والشحن ورسوم المنصات
+- كل خصم في خمس خطوات قصيرة: ما يغطيه، والحد، والأرقام المحسوبة، وما تحفظه، والخطأ الذي تتجنبه
+- مثالان محلولان لكل فئة بالأرقام
+- إقرار كامل بنداً ببند: من 94,800 إيراداً عبر Schedule C إلى Form 1040
+- ثلاث حاسبات: المسافات بأسعار 2026، والمكتب المنزلي المبسط، ومبلغ الجنّب الربع سنوي
+- سجل مصروفات مع صورة إيصال لكل قيد (على هاتفك فقط)، وتصدير PDF وCSV لمحاسبك
+- قائمة فحص لنوع نشاطك (مستقل، سائق، مطعم، متجر إلكتروني، حرفي، خدمات): علّم «عندي» أو «ما عندي»
+- مواعيد دفعات IRS ربع السنوية الأربع، التالي أولاً، مع تذكير اختياري على هاتفك؛ التطبيق لا يرسل أي دفعة
+- قائمة بما لا يصمد في التدقيق، والبديل الصادق لكل بند
+- الإنجليزية والعربية، بأرقام لاتينية في اللغتين
+- كل شيء على هاتفك: بلا حساب وبلا رفع
 
 تنبيه
 
