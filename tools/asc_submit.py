@@ -14,15 +14,16 @@ if "\\n" in key: key = key.replace("\\n", "\n")
 if "BEGIN" not in key:
     body = "".join(key.split())
     key = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
-now = int(time.time())
-TOK = jwt.encode({"iss": env("ASC_ISSUER_ID"), "iat": now, "exp": now + 900,
-                  "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
-                 headers={"kid": env("ASC_KEY_ID"), "typ": "JWT"})
+def mint():
+    now = int(time.time())
+    return jwt.encode({"iss": env("ASC_ISSUER_ID"), "iat": now, "exp": now + 900,
+                      "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
+                     headers={"kid": env("ASC_KEY_ID"), "typ": "JWT"})
 def asc(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path,
         data=data, method=method,
-        headers={"Authorization": "Bearer " + TOK, "Accept": "application/json",
+        headers={"Authorization": "Bearer " + mint(), "Accept": "application/json",
                  "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -44,15 +45,21 @@ for v in vers.get("data", []):
 assert version, "no editable version"
 vid = version["id"]
 want = env("BUILD_NUMBER")
-s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=20&sort=-uploadedDate")
 build = None
-for b in builds.get("data", []):
-    ba = b.get("attributes", {})
-    print("build", b["id"], ba.get("version"), ba.get("processingState"))
-    if want and ba.get("version") == want and ba.get("processingState") == "VALID":
-        build = b
+deadline = time.time() + 1500
+while True:
+    s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=20&sort=-uploadedDate")
+    for b in builds.get("data", []):
+        ba = b.get("attributes", {})
+        print("build", b["id"], ba.get("version"), ba.get("processingState"), flush=True)
+        if want and ba.get("version") == want and ba.get("processingState") == "VALID":
+            build = b
+    if build or not want or time.time() >= deadline:
+        break
+    print("waiting for build", want, "to become VALID", flush=True)
+    time.sleep(30)
 if want:
-    assert build, f"build {want} not VALID yet"
+    assert build, f"build {want} not VALID after polling"
     s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build",
                {"data": {"type": "builds", "id": build["id"]}})
     print("attach build", s, r if s >= 400 else build["id"])
@@ -62,6 +69,11 @@ s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
                      "attributes": {"releaseType": "MANUAL"}}})
 print("releaseType MANUAL", s, r if s >= 400 else "ok")
 if env("SUBMIT") != "true":
+    s, back = asc("GET", f"/v1/appStoreVersions/{vid}?include=build")
+    print("version readback", back.get("data", {}).get("attributes"),
+          "build", [(i["id"], i.get("attributes", {}).get("version"),
+                     i.get("attributes", {}).get("processingState"))
+                    for i in back.get("included", [])])
     print("PREPARE ONLY: no review submission created")
     raise SystemExit(0)
 s, sub = asc("POST", "/v1/reviewSubmissions",
