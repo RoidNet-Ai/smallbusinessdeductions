@@ -77,7 +77,7 @@ for node in re.findall(r'<node[^>]*>',xml):
     b=re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',node)
     if not b: continue
     x1,y1,x2,y2=map(int,b.groups())
-    if y1>250 and x2-x1>120 and y2-y1>120:
+    if y1>1000 and x2-x1>250 and y2-y1>250:
         cand=(y1,x1,(x1+x2)//2,(y1+y2)//2)
         if best is None or cand<best: best=cand
 if best: print(best[2],best[3])
