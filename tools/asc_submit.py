@@ -31,8 +31,8 @@ def asc(method, path, body=None):
     except urllib.error.HTTPError as e:
         raw = e.read().decode("utf-8", "replace")
         try:
-            err = json.loads(raw).get("errors", [{}])[0]
-            return e.code, {"error": err.get("code"), "detail": err.get("detail")}
+            errs = json.loads(raw).get("errors", [{}])
+            return e.code, {"errors": errs}
         except Exception:
             return e.code, {"error": raw[:300]}
 s, vers = asc("GET", f"/v1/apps/{APP_ID}/appStoreVersions?limit=10")
@@ -90,18 +90,26 @@ def add_item(rel_type, rel_id):
     print("add item", rel_type, rel_id, s, r if s >= 400 else "ok")
     return s
 add_item("appStoreVersion", vid)
+def version_id(path):
+    s, d = asc("GET", path)
+    print("versions", path, s, [(x["id"], x.get("attributes")) for x in d.get("data", [])],
+          d if s >= 400 else "")
+    return d["data"][0]["id"] if d.get("data") else None
 s, groups = asc("GET", f"/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptions&limit=50")
 for g in groups.get("data", []):
     print("group", g["id"], g.get("attributes", {}).get("referenceName"))
-    add_item("subscriptionGroup", g["id"])
+    gv = version_id(f"/v1/subscriptionGroups/{g['id']}/versions?limit=10")
+    if gv: add_item("subscriptionGroupVersion", gv)
 for inc in groups.get("included", []):
     if inc.get("type") == "subscriptions":
         print("subscription", inc["id"], inc.get("attributes", {}).get("productId"), inc.get("attributes", {}).get("state"))
-        add_item("subscription", inc["id"])
+        sv = version_id(f"/v1/subscriptions/{inc['id']}/versions?limit=10")
+        if sv: add_item("subscriptionVersion", sv)
 s, iaps = asc("GET", f"/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50")
 for iap in iaps.get("data", []):
     print("iap", iap["id"], iap.get("attributes", {}).get("productId"), iap.get("attributes", {}).get("state"))
-    add_item("inAppPurchaseV2", iap["id"])
+    iv = version_id(f"/v2/inAppPurchases/{iap['id']}/versions?limit=10")
+    if iv: add_item("inAppPurchaseVersion", iv)
 s, r = asc("PATCH", f"/v1/reviewSubmissions/{sid}",
            {"data": {"type": "reviewSubmissions", "id": sid,
                      "attributes": {"submitted": True}}})
