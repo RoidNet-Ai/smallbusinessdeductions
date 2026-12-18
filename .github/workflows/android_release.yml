@@ -51,6 +51,18 @@ jobs:
       # Public RevenueCat SDK keys (repo secrets). Empty means purchases stay off.
       RC_ANDROID_KEY: ${{ secrets.RC_ANDROID_KEY }}
       RC_IOS_KEY: ${{ secrets.RC_IOS_KEY }}
+      ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID || vars.ADMOB_APP_ID_ANDROID }}
+      ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS || vars.ADMOB_APP_ID_IOS }}
+      ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID || vars.ADMOB_BANNER_ANDROID }}
+      ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS || vars.ADMOB_BANNER_IOS }}
+      ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID || vars.ADMOB_INTERSTITIAL_ANDROID }}
+      ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS || vars.ADMOB_INTERSTITIAL_IOS }}
+      ADMOB_APP_OPEN_ANDROID: ${{ secrets.ADMOB_APP_OPEN_ANDROID || vars.ADMOB_APP_OPEN_ANDROID }}
+      ADMOB_APP_OPEN_IOS: ${{ secrets.ADMOB_APP_OPEN_IOS || vars.ADMOB_APP_OPEN_IOS }}
+      ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID || vars.ADMOB_NATIVE_ANDROID }}
+      ADMOB_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS || vars.ADMOB_NATIVE_IOS }}
+      ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID || vars.ADMOB_REWARDED_ANDROID }}
+      ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS || vars.ADMOB_REWARDED_IOS }}
       APP_NAME: ${{ github.event.repository.name }}
       GRADLE_OPTS: >-
         -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
@@ -124,13 +136,13 @@ jobs:
       # --- Build Bundle (AAB) ---
       - name: Build Release AAB
         if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
-        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build appbundle --release --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY" --dart-define=ADMOB_APP_ID_ANDROID="$ADMOB_APP_ID_ANDROID" --dart-define=ADMOB_APP_ID_IOS="$ADMOB_APP_ID_IOS" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID" --dart-define=ADMOB_BANNER_IOS="$ADMOB_BANNER_IOS" --dart-define=ADMOB_INTERSTITIAL_ANDROID="$ADMOB_INTERSTITIAL_ANDROID" --dart-define=ADMOB_INTERSTITIAL_IOS="$ADMOB_INTERSTITIAL_IOS" --dart-define=ADMOB_APP_OPEN_ANDROID="$ADMOB_APP_OPEN_ANDROID" --dart-define=ADMOB_APP_OPEN_IOS="$ADMOB_APP_OPEN_IOS" --dart-define=ADMOB_NATIVE_ANDROID="$ADMOB_NATIVE_ANDROID" --dart-define=ADMOB_NATIVE_IOS="$ADMOB_NATIVE_IOS" --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID" --dart-define=ADMOB_REWARDED_IOS="$ADMOB_REWARDED_IOS"
 
 
       # --- Build APKs ---
       - name: Build Release APK
         if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
-        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY"
+        run: flutter build apk --release --target-platform android-arm64 --no-pub --dart-define=RC_ANDROID_KEY="$RC_ANDROID_KEY" --dart-define=RC_IOS_KEY="$RC_IOS_KEY" --dart-define=ADMOB_APP_ID_ANDROID="$ADMOB_APP_ID_ANDROID" --dart-define=ADMOB_APP_ID_IOS="$ADMOB_APP_ID_IOS" --dart-define=ADMOB_BANNER_ANDROID="$ADMOB_BANNER_ANDROID" --dart-define=ADMOB_BANNER_IOS="$ADMOB_BANNER_IOS" --dart-define=ADMOB_INTERSTITIAL_ANDROID="$ADMOB_INTERSTITIAL_ANDROID" --dart-define=ADMOB_INTERSTITIAL_IOS="$ADMOB_INTERSTITIAL_IOS" --dart-define=ADMOB_APP_OPEN_ANDROID="$ADMOB_APP_OPEN_ANDROID" --dart-define=ADMOB_APP_OPEN_IOS="$ADMOB_APP_OPEN_IOS" --dart-define=ADMOB_NATIVE_ANDROID="$ADMOB_NATIVE_ANDROID" --dart-define=ADMOB_NATIVE_IOS="$ADMOB_NATIVE_IOS" --dart-define=ADMOB_REWARDED_ANDROID="$ADMOB_REWARDED_ANDROID" --dart-define=ADMOB_REWARDED_IOS="$ADMOB_REWARDED_IOS"
 
 
       # --- Create GitHub Release ---

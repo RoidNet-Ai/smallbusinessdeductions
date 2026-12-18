@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Attach the processed build to the editable ASC version, keep
+releaseType MANUAL, and (only with SUBMIT=true) create one combined
+review submission: version + subscription group products + IAPs.
+Default is prepare-only: no submission is created or sent.
+Env: BUILD_NUMBER (CFBundleVersion to attach), SUBMIT true|false.
+"""
+import json, os, time, urllib.error, urllib.request
+APP_ID = "6848825555"
+def env(n): return (os.environ.get(n) or "").strip()
+import jwt
+key = env("ASC_KEY_P8")
+if "\\n" in key: key = key.replace("\\n", "\n")
+if "BEGIN" not in key:
+    body = "".join(key.split())
+    key = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+now = int(time.time())
+TOK = jwt.encode({"iss": env("ASC_ISSUER_ID"), "iat": now, "exp": now + 900,
+                  "aud": "appstoreconnect-v1"}, key, algorithm="ES256",
+                 headers={"kid": env("ASC_KEY_ID"), "typ": "JWT"})
+def asc(method, path, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path,
+        data=data, method=method,
+        headers={"Authorization": "Bearer " + TOK, "Accept": "application/json",
+                 "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode("utf-8", "replace")
+        try:
+            err = json.loads(raw).get("errors", [{}])[0]
+            return e.code, {"error": err.get("code"), "detail": err.get("detail")}
+        except Exception:
+            return e.code, {"error": raw[:300]}
+s, vers = asc("GET", f"/v1/apps/{APP_ID}/appStoreVersions?limit=10")
+version = None
+for v in vers.get("data", []):
+    va = v.get("attributes", {})
+    print("version", v["id"], va.get("versionString"), va.get("appStoreState"), va.get("releaseType"))
+    if va.get("appStoreState") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED"):
+        version = v
+assert version, "no editable version"
+vid = version["id"]
+want = env("BUILD_NUMBER")
+s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=20&sort=-uploadedDate")
+build = None
+for b in builds.get("data", []):
+    ba = b.get("attributes", {})
+    print("build", b["id"], ba.get("version"), ba.get("processingState"))
+    if want and ba.get("version") == want and ba.get("processingState") == "VALID":
+        build = b
+if want:
+    assert build, f"build {want} not VALID yet"
+    s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build",
+               {"data": {"type": "builds", "id": build["id"]}})
+    print("attach build", s, r if s >= 400 else build["id"])
+    assert s < 400
+s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
+           {"data": {"type": "appStoreVersions", "id": vid,
+                     "attributes": {"releaseType": "MANUAL"}}})
+print("releaseType MANUAL", s, r if s >= 400 else "ok")
+if env("SUBMIT") != "true":
+    print("PREPARE ONLY: no review submission created")
+    raise SystemExit(0)
+s, sub = asc("POST", "/v1/reviewSubmissions",
+             {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                       "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})
+print("create submission", s, sub.get("data", {}).get("id") or sub)
+assert s < 400
+sid = sub["data"]["id"]
+def add_item(rel_type, rel_id):
+    body = {"data": {"type": "reviewSubmissionItems",
+                     "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+                                       rel_type: {"data": {"type": rel_type + "s" if rel_type != "appStoreVersion" else "appStoreVersions", "id": rel_id}}}}}
+    s, r = asc("POST", "/v1/reviewSubmissionItems", body)
+    print("add item", rel_type, rel_id, s, r if s >= 400 else "ok")
+    return s
+add_item("appStoreVersion", vid)
+s, groups = asc("GET", f"/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptions&limit=50")
+for inc in groups.get("included", []):
+    if inc.get("type") == "subscriptions":
+        print("subscription", inc["id"], inc.get("attributes", {}).get("productId"), inc.get("attributes", {}).get("state"))
+        add_item("subscription", inc["id"])
+s, iaps = asc("GET", f"/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50")
+for iap in iaps.get("data", []):
+    print("iap", iap["id"], iap.get("attributes", {}).get("productId"), iap.get("attributes", {}).get("state"))
+    add_item("inAppPurchaseV2", iap["id"])
+s, r = asc("PATCH", f"/v1/reviewSubmissions/{sid}",
+           {"data": {"type": "reviewSubmissions", "id": sid,
+                     "attributes": {"submitted": True}}})
+print("submit", s, r if s >= 400 else "ok")
+s, back = asc("GET", f"/v1/reviewSubmissions/{sid}")
+print("readback", s, back.get("data", {}).get("attributes"))
+s, back = asc("GET", f"/v1/appStoreVersions/{vid}")
+print("version readback", back.get("data", {}).get("attributes"))

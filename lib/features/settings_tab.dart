@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app_config.dart';
 import '../core/billing.dart';
+import '../core/review_prompt.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../widgets.dart';
@@ -109,14 +109,8 @@ class _SettingsTabState extends State<SettingsTab> {
                   ListTile(
                     leading: const Icon(Icons.star_outline),
                     title: Text(s['settingsRate']),
-                    onTap: () async {
-                      final review = InAppReview.instance;
-                      if (await review.isAvailable()) {
-                        await review.requestReview();
-                      } else {
-                        await _open(AppConfig.playStoreUrl);
-                      }
-                    },
+                    // Every tap opens the store page (final rating rule).
+                    onTap: openStoreListingForRating,
                   ),
                   const Divider(height: 1),
                   ListTile(
