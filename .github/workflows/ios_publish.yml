@@ -1,0 +1,69 @@
+name: iOS publish (App Store)
+# Uploads the IPA from an ios-build run to App Store Connect, attaches
+# the processed build to the editable version and keeps releaseType
+# MANUAL. Submits ONE combined review submission (version +
+# subscriptions + IAPs) only when submit=true. Default: prepare only.
+on:
+  workflow_dispatch:
+    inputs:
+      ios_build_run_id:
+        description: 'ios-build run id holding the ipa artifact'
+        required: true
+      build_number:
+        description: 'CFBundleVersion to attach (blank: attach none yet)'
+        required: false
+        default: '5'
+      submit:
+        description: 'Submit combined review submission (manual release)'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ios-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ipa
+          path: ipa
+          run-id: ${{ inputs.ios_build_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload IPA to App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_KEY_P8" || { echo "::error::ASC_KEY_P8 empty"; exit 1; }
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          python3 - <<'PY'
+          import os
+          raw = os.environ["ASC_KEY_P8"].strip()
+          if "BEGIN" not in raw:
+              body = "".join(raw.split())
+              raw = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+          elif "\\n" in raw:
+              raw = raw.replace("\\n", "\n")
+          path = os.path.expanduser("~/.appstoreconnect/private_keys/AuthKey_%s.p8" % os.environ["ASC_KEY_ID"])
+          open(path, "w").write(raw if raw.endswith("\n") else raw + "\n")
+          os.chmod(path, 0o600)
+          PY
+          IPA=$(ls ipa/*.ipa | head -1); echo "IPA=$IPA"; ls -la ipa/
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+      - run: pip3 install --quiet --break-system-packages pyjwt cryptography
+      - name: Attach build, MANUAL release, optional combined submit
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          SUBMIT: ${{ inputs.submit }}
+        run: python3 tools/asc_submit.py
