@@ -138,10 +138,17 @@ def check_asc():
                 print(f"ASC POST review detail -> {ps} {pd if ps >= 400 else ''}")
             s2, back = asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreReviewDetail")
             print(f"ASC readback notesLen={len(back.get('data', {}).get('attributes', {}).get('notes') or '')}")
-    s, avail = asc("GET", f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities")
-    if s >= 400: print("ASC availability error", avail)
-    terr = [i for i in avail.get("included", []) if i.get("type") == "territoryAvailabilities"]
-    print(f"ASC availability {s} territories={len(terr)} available={sum(1 for t in terr if t.get('attributes', {}).get('available'))} attrs={avail.get('data', {}).get('attributes')}")
+    s, avail = asc("GET", f"/v1/apps/{APP_ID}/appAvailabilityV2")
+    avail_id = (avail.get("data") or {}).get("id")
+    terr = []
+    if avail_id:
+        path = f"/v1/appAvailabilities/{avail_id}/territoryAvailabilities?limit=200"
+        while path:
+            s2, page = asc("GET", path)
+            terr += page.get("data", [])
+            nxt = (page.get("links") or {}).get("next")
+            path = nxt.replace("https://api.appstoreconnect.apple.com", "") if nxt else None
+    print(f"ASC availability {s} id={avail_id} territories={len(terr)} available={sum(1 for t in terr if t.get('attributes', {}).get('available'))} attrs={avail.get('data', {}).get('attributes')}")
     s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=10&sort=-uploadedDate")
     print(f"ASC builds {s} count={len(builds.get('data', []))}")
     for b in builds.get("data", []):
@@ -149,7 +156,9 @@ def check_asc():
         print(f"ASC build {b['id']} version={ba.get('version')} processing={ba.get('processingState')} expired={ba.get('expired')} uploaded={ba.get('uploadedDate')}")
     s, vb = asc("GET", f"/v1/appStoreVersions/{version_id}/build")
     print(f"ASC version build {s} id={(vb.get('data') or {}).get('id')}")
-    s, age = asc("GET", f"/v1/appStoreVersions/{version_id}/ageRatingDeclaration")
+    s, infos2 = asc("GET", f"/v1/apps/{APP_ID}/appInfos?limit=5")
+    info_id = infos2.get("data", [{}])[0].get("id")
+    s, age = asc("GET", f"/v1/appInfos/{info_id}/ageRatingDeclaration")
     print(f"ASC ageRating {s} {age.get('data', {}).get('attributes') if s == 200 else age}")
     s, subs = asc("GET", f"/v1/apps/{APP_ID}/reviewSubmissions?limit=10")
     print(f"ASC reviewSubmissions {s} {[(x['id'], x.get('attributes', {}).get('state')) for x in subs.get('data', [])]}")
@@ -275,7 +284,7 @@ def check_rc():
     print(f"RC offerings {s} {[(o.get('id'), o.get('lookup_key'), o.get('is_current')) for o in offs.get('items', [])]}")
     for o in offs.get("items", []):
         s, pkgs = rc(f"/projects/{RC_PROJECT}/offerings/{o['id']}/packages?limit=20")
-        print(f"RC offering {o.get('lookup_key')} packages {s} {[(p.get('lookup_key'), (p.get('products') or [])) for p in pkgs.get('items', [])]}")
+        print(f"RC offering {o.get('lookup_key')} packages {s} {[(p.get('lookup_key'), p.get('products') or p.get('product_ids') or sorted(p.keys())) for p in pkgs.get('items', [])]}")
 
 if __name__ == "__main__":
     print("MODE", MODE)
