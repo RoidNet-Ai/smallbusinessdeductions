@@ -6,6 +6,7 @@ import '../content/guides.dart';
 import '../content/guides_more.dart';
 import '../content/library.dart';
 import '../content/return_examples.dart';
+import '../core/ads/native_ad_card.dart';
 import '../core/app_config.dart';
 import '../core/billing.dart';
 import '../core/store.dart';
@@ -15,6 +16,7 @@ import '../widgets.dart';
 import '../widgets/art.dart';
 import 'deduction_flow.dart';
 import 'guide_page.dart';
+import 'guides_page.dart';
 
 /// The home screen: one picture, one sentence, then the families as pictures
 /// before a single line of the library is listed.
@@ -102,7 +104,15 @@ class _DeductionsTabState extends State<DeductionsTab> {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: SectionTitle(s['guideTitle'])),
+                SliverToBoxAdapter(
+                  child: SectionTitle(
+                    s['guideTitle'],
+                    trailing: s['guidesAll'],
+                    onTrailingTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const GuidesPage()),
+                    ),
+                  ),
+                ),
                 SliverToBoxAdapter(
                   child: SizedBox(
                     height: 160,
@@ -128,6 +138,30 @@ class _DeductionsTabState extends State<DeductionsTab> {
                     trailing: '${visible.length}',
                   ),
                 ),
+                if (!pro)
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                      child: _RewardedEntry(
+                        freeCount: freeDeductionIds.length,
+                        total: library.length,
+                        onTap: () {
+                          final firstLocked = library.firstWhere(
+                            (d) => !Billing.isOpen(d.id, freeDeductionIds),
+                            orElse: () => library.first,
+                          );
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => DeductionFlow(
+                                deduction: firstLocked,
+                                store: widget.store,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
                 SliverToBoxAdapter(
                   child: GroupFilter(
                     groups: groups,
@@ -153,20 +187,25 @@ class _DeductionsTabState extends State<DeductionsTab> {
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                     sliver: SliverList.separated(
-                      itemCount: visible.length,
+                      // One native ad after every 8 write-offs, labelled
+                      // as an ad by its own factory; it collapses to
+                      // nothing on no-fill or for Pro users.
+                      itemCount: visible.length + (visible.length ~/ 8),
                       separatorBuilder: (_, _) => const SizedBox(height: 10),
                       itemBuilder: (context, i) {
-                        final deduction = visible[i];
+                        if (i % 9 == 8) return const NativeAdCard();
+                        final deduction = visible[i - (i ~/ 9)];
                         final locked =
-                            !pro &&
-                            !Billing.freeGroups.contains(deduction.groupId);
+                            !Billing.isOpen(deduction.id, freeDeductionIds);
                         return _DeductionTile(
                           deduction: deduction,
                           locked: locked,
                           onTap: () => Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  DeductionFlow(deduction: deduction),
+                              builder: (_) => DeductionFlow(
+                                deduction: deduction,
+                                store: widget.store,
+                              ),
                             ),
                           ),
                         );
@@ -541,6 +580,58 @@ class _DeductionTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The rewarded entry, visible on the home screen before any free content
+/// runs out: how much is free, and the free way to open one locked item.
+class _RewardedEntry extends StatelessWidget {
+  const _RewardedEntry({
+    required this.freeCount,
+    required this.total,
+    required this.onTap,
+  });
+
+  final int freeCount;
+  final int total;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppConfig.brassSoft,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.play_circle_outline, color: AppConfig.seed),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s['lockedFreeCount']
+                      .replaceAll('{free}', '$freeCount')
+                      .replaceAll('{total}', '$total'),
+                  style: theme.textTheme.titleSmall
+                      ?.copyWith(color: AppConfig.seed),
+                ),
+                Text(
+                  s['rewardedTitle'],
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: AppConfig.ink),
+                ),
+              ],
+            ),
+          ),
+          TextButton(onPressed: onTap, child: Text(s['readLabel'])),
+        ],
       ),
     );
   }

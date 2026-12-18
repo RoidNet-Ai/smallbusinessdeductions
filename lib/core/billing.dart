@@ -19,13 +19,22 @@ class Billing {
 
   static bool get gating => !isPro.value;
 
-  /// The free slice: two whole families of deductions (vehicle and home
-  /// office) plus the guides and the log, so the app is useful before it is
-  /// paid for. Everything else needs Pro.
-  static const Set<String> freeGroups = {'vehicle', 'home'};
+  /// Deductions opened one at a time by a rewarded ad, mirrored from the
+  /// store so the gate can read them synchronously.
+  static final ValueNotifier<Set<String>> rewardedUnlocked =
+      ValueNotifier<Set<String>>(<String>{});
+
+  /// True when this deduction may be read: it is in the free slice (first
+  /// 35% of its family, see freeDeductionIds), the user is Pro, or a
+  /// rewarded ad opened it. Everything else stays locked, fail-closed.
+  static bool isOpen(String deductionId, Set<String> freeIds) =>
+      isPro.value ||
+      freeIds.contains(deductionId) ||
+      rewardedUnlocked.value.contains(deductionId);
 
   static Future<void> start(Store store) async {
     isPro.value = store.cachedPro;
+    rewardedUnlocked.value = store.rewardedUnlocked.toSet();
     final key = defaultTargetPlatform == TargetPlatform.iOS
         ? IapConfig.revenueCatApiKeyIos
         : IapConfig.revenueCatApiKeyAndroid;
@@ -60,12 +69,26 @@ class Billing {
   @visibleForTesting
   static List<Package>? debugPackages;
 
-  static Future<List<Package>> packages() async {
+  static Future<List<Package>> packages() =>
+      _packages(IapConfig.defaultOfferingId, IapConfig.productIds);
+
+  /// The real discount products shown when the first paywall is closed.
+  static Future<List<Package>> discountPackages() =>
+      _packages(IapConfig.discountOfferingId, IapConfig.discountProductIds);
+
+  static Future<List<Package>> _packages(
+    String offeringId,
+    List<String> ids,
+  ) async {
     if (debugPackages != null) return debugPackages!;
     if (!configured) return const [];
     try {
       final offerings = await Purchases.getOfferings();
-      final available = offerings.current?.availablePackages ?? const <Package>[];
+      final offering = offerings.getOffering(offeringId) ??
+          (offeringId == IapConfig.defaultOfferingId
+              ? offerings.current
+              : null);
+      final available = offering?.availablePackages ?? const <Package>[];
       Package? match(String id) {
         for (final p in available) {
           final storeId = p.storeProduct.identifier;
@@ -79,7 +102,7 @@ class Billing {
       }
 
       return [
-        for (final id in IapConfig.productIds)
+        for (final id in ids)
           if (match(id) != null) match(id)!,
       ];
     } catch (e) {

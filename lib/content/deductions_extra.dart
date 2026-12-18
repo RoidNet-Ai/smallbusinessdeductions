@@ -1,6 +1,6 @@
 import '../models.dart';
 
-/// Twenty more write-offs inside the families that already exist: the second
+/// More write-offs inside the families that already exist: the second
 /// question a reader asks once the first one is answered.
 const List<Deduction> extraDeductions = [
   Deduction('d-vehicle-lease', 'vehicle', 'Lease payments', 'أقساط الإيجار',
@@ -143,4 +143,32 @@ const List<Deduction> extraDeductions = [
       'الرسم قابل للخصم، لكن البيع المسحوب يخرج من الإيراد أيضاً، فالاسترجاع يكلفك مرتين.',
       'The dispute record with the order, the reason and the outcome.',
       'سجل النزاع مع الطلب والسبب والنتيجة.'),
+  Deduction('d-live-interpreter', 'professional', 'Interpreter for client work', 'مترجم فوري لعمل العملاء',
+      'A live interpreter you hire so a client meeting, demo or training can happen in the client language.',
+      'مترجم فوري تستأجره حتى يتم اجتماع العميل أو العرض أو التدريب بلغة العميل.',
+      'Only the business sessions. A personal interpreting session is not deductible.',
+      'جلسات العمل فقط. أما جلسة الترجمة الشخصية فلا تُخصم.',
+      'The invoice with the date, the client and what the session was for.',
+      'الفاتورة مع التاريخ والعميل وغرض الجلسة.'),
+  Deduction('d-market-booth-rent', 'marketing', 'Market and booth rent', 'إيجار جناح السوق والمعرض',
+      'Rent for a stall, booth or stand where you sell or show your products in person.',
+      'إيجار كشك أو جناح أو منصة تبيع فيها منتجاتك أو تعرضها وجهًا لوجه.',
+      'The rent is deductible. A refundable deposit is not rent until the organizer keeps it.',
+      'الإيجار يُخصم. أما التأمين القابل للرد فليس إيجارًا حتى يحتفظ به المنظم.',
+      'The organizer invoice showing rent and deposit as separate lines.',
+      'فاتورة المنظم وفيها الإيجار والتأمين في سطرين منفصلين.'),
+  Deduction('d-demo-captioning', 'digital', 'Captions for product demos', 'ترجمة نصية لعروض المنتج',
+      'Captions and transcripts you pay for so customers can watch your product demos with the sound off.',
+      'الترجمة النصية والتفريغ الذي تدفع مقابله حتى يشاهد العملاء عروض منتجك دون صوت.',
+      'Only business videos. Captioning a personal video is not deductible.',
+      'فيديوهات العمل فقط. أما الترجمة النصية لفيديو شخصي فلا تُخصم.',
+      'The invoice per file, with the video it belongs to.',
+      'الفاتورة لكل ملف، مع الفيديو الذي يخصه.'),
+  Deduction('d-test-equipment-rental', 'equipment', 'Rented test equipment', 'معدات اختبار مستأجرة',
+      'Tools and instruments you rent for a job, a test or a short project instead of buying them.',
+      'أدوات وأجهزة تستأجرها لمهمة أو اختبار أو مشروع قصير بدل شرائها.',
+      'Only the business share. A refundable security deposit is not a rental charge.',
+      'حصة العمل فقط. ومبلغ التأمين القابل للرد ليس رسم إيجار.',
+      'The rental agreement with the days, the rate and the deposit apart.',
+      'اتفاق الإيجار وفيه الأيام والسعر والتأمين منفصلًا.'),
 ];

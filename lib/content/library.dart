@@ -28,6 +28,26 @@ Group groupById(String id) => allGroups.firstWhere(
       orElse: () => allGroups.first,
     );
 
+/// The free slice (owner rule): the first 35% of every family is open,
+/// capped at 100 per family, so every category can be sampled before
+/// paying. The guides, calculators and the log are free as well; the rest
+/// needs Pro or a rewarded unlock. Fail-closed: this set is computed from
+/// the content itself, never from billing state.
+Set<String> get freeDeductionIds {
+  final byGroup = <String, List<Deduction>>{};
+  for (final d in allDeductions) {
+    byGroup.putIfAbsent(d.groupId, () => []).add(d);
+  }
+  final free = <String>{};
+  for (final family in byGroup.values) {
+    var count = (family.length * 35 / 100).ceil();
+    if (count > 100) count = 100;
+    if (count < 1) count = 1;
+    free.addAll(family.take(count).map((d) => d.id));
+  }
+  return free;
+}
+
 /// Every longer read, in the order the screens show them.
 List<Guide> get allGuides => [
       ...guides,

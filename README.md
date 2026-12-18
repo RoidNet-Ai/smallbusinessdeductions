@@ -30,8 +30,10 @@ build, the art and the copy.
   quarterly set-aside estimate (self-employment tax plus income tax at the
   user's rate).
 - An expense log with per-family totals and a CSV export for the accountant.
-- Free slice: the vehicle and home-office families, the guides and the log.
-  Pro opens the other twenty-one families and removes ads.
+- Free slice (owner rule): the first 35% of every family, all 22 guides,
+  the calculators and the log. A rewarded ad opens one locked write-off for
+  good. Pro opens everything and removes ads. Closing the first paywall
+  shows the discount offer (pro_yearly_discount / pro_lifetime_discount).
 
 ## Look
 
@@ -81,16 +83,19 @@ Store frames and shots are produced on demand:
     SHOTS=1 flutter test test/screens_golden_test.dart --update-goldens
     python3 store/art.py
 
-The two prices in the Pro frame, 19.99 and 49.99, are invented placeholders
-written into the shot test because the app has no product in either store yet.
-They must be replaced with the prices the console actually returns before any
-frame is uploaded anywhere.
+Prices (competitor study in docs/competitor-study.md): yearly 29.99,
+lifetime 59.99, discount yearly 19.99, discount lifetime 39.99. No price
+may appear in a store frame; frames show the offer without a typed price.
 
-## Not wired yet
+## Wiring
 
-- AdMob app and units: `lib/core/ads/ad_config.dart` is empty on purpose, and
-  ads are parked by the owner's decision of 14 December 2026.
-- RevenueCat: product ids are set in `lib/core/iap_config.dart`, SDK keys empty,
-  so the gate fails closed.
-- Release signing: the workflow runs analyze and test only. No CI build has
-  been dispatched.
+- Ads: all five formats are wired (banner above the slim bottom bar,
+  interstitial at natural breaks, app-open on return from background,
+  native in the list with its own MediaView factory, rewarded opens one
+  locked write-off). Real AdMob ids are injected from CI secrets
+  (ADMOB_* dart-defines); Google test ids work only in proof builds
+  (ADMOB_PROOF=true). Pro removes every format.
+- RevenueCat: product ids in `lib/core/iap_config.dart`
+  (pro_yearly, pro_lifetime, pro_yearly_discount, pro_lifetime_discount),
+  entitlement `pro`, offerings `default` and `discount`. The gate fails
+  closed when billing is unavailable.

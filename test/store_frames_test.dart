@@ -14,7 +14,7 @@ import 'package:smallbusinessdeductions/content/deductions.dart';
 import 'package:smallbusinessdeductions/content/guides.dart';
 import 'package:smallbusinessdeductions/core/store.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
-import 'package:smallbusinessdeductions/features/deduction_page.dart';
+import 'package:smallbusinessdeductions/features/deduction_flow.dart';
 import 'package:smallbusinessdeductions/features/deductions_tab.dart';
 import 'package:smallbusinessdeductions/features/guide_page.dart';
 import 'package:smallbusinessdeductions/features/log_page.dart';
@@ -122,11 +122,7 @@ void main() {
     await shot('family', DeductionsTab(store: store, initialGroup: 'gifts'));
     await shot(
       '02-deduction',
-      DeductionPage(
-        deduction: deductions.first,
-        store: store,
-        locked: false,
-      ),
+      DeductionFlow(deduction: deductions.first, store: store),
     );
     await shot('03-guide', GuidePage(guide: guides.first));
     await shot('04-tools', ToolsPage(store: store));

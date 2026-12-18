@@ -14,7 +14,18 @@ class IapConfig {
   static const String yearly = 'pro_yearly';
   static const String lifetime = 'pro_lifetime';
 
+  /// The discount offer shown when the first paywall is closed (owner rule):
+  /// real discount products with their own store prices, in the `discount`
+  /// RevenueCat offering. Closing the discount offer goes home.
+  static const String discountOfferingId = 'discount';
+  static const String yearlyDiscount = 'pro_yearly_discount';
+  static const String lifetimeDiscount = 'pro_lifetime_discount';
+
   static const List<String> productIds = [yearly, lifetime];
+  static const List<String> discountProductIds = [
+    yearlyDiscount,
+    lifetimeDiscount,
+  ];
 
   /// This app's own RevenueCat project (RoidNet, read 2026-12-17). A public
   /// SDK key is made to ship inside the app: it can only read this project's

@@ -5,10 +5,11 @@ import 'core/strings.dart';
 
 /// A section title with an optional count on the far side.
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.trailing});
+  const SectionTitle(this.text, {super.key, this.trailing, this.onTrailingTap});
 
   final String text;
   final String? trailing;
+  final VoidCallback? onTrailingTap;
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +27,22 @@ class SectionTitle extends StatelessWidget {
             ),
           ),
           if (trailing != null)
-            Text(
-              trailing!,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: const Color(0xFF7A6F5F),
-                  ),
+            InkWell(
+              onTap: onTrailingTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                child: Text(
+                  trailing!,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: onTrailingTap == null
+                            ? const Color(0xFF7A6F5F)
+                            : AppConfig.accent,
+                        fontWeight: onTrailingTap == null
+                            ? null
+                            : FontWeight.w700,
+                      ),
+                ),
+              ),
             ),
         ],
       ),
