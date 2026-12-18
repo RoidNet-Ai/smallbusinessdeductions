@@ -13,9 +13,10 @@ if (keystorePropertiesFile.exists()) {
 }
 
 // AdMob application id for the manifest placeholder. The real id arrives
-// from CI (ADMOB_APP_ID_ANDROID) once the AdMob record exists; the Google
-// test app id is only the proof-build fallback so the SDK can start.
-// Store builds must inject the real id.
+// from CI (ADMOB_APP_ID_ANDROID) once the AdMob record exists. There is no
+// fallback: with no id the placeholder is empty, ads stay off in Dart, and
+// the Ads init provider is removed from the merged manifest so the app still
+// starts. Google's test publisher is never allowed here.
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID") ?: (project.findProperty("ADMOB_APP_ID_ANDROID") as String?))
         ?.trim()
