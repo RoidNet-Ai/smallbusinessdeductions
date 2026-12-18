@@ -191,7 +191,7 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
-elif MODE == "asc": pass  # handled at end of file
+elif MODE in ("asc", "probe2"): pass
 else: print("unknown MODE", MODE); sys.exit(2)
 
 # ---------- ASC upload (appended; MODE=asc handled below) ----------
@@ -307,3 +307,42 @@ def asc_images():
 
 if MODE == "asc":
     asc_images()
+
+def probe2():
+    subs, iaps = products()
+    s, groups = asc("GET", f"/v1/apps/{APP_ID}/subscriptionGroups?limit=50")
+    for g in groups.get("data", []):
+        print("group", g["id"], g["attributes"])
+        s, d = asc("GET", f"/v1/subscriptionGroups/{g['id']}/subscriptionGroupLocalizations?limit=50")
+        print(" groupLoc", s, [(x["attributes"].get("locale"), x["attributes"].get("name"),
+              x["attributes"].get("customAppName")) for x in d.get("data", [])], d if s>=400 else "")
+    for p in subs:
+        pid = p["id"]; name = p["attributes"]["productId"]
+        for label, path in [
+            ("availability", f"/v1/subscriptions/{pid}/subscriptionAvailability?include=availableTerritories&limit[availableTerritories]=50"),
+            ("prices", f"/v1/subscriptions/{pid}/prices?limit=50&include=subscriptionPricePoint,territory"),
+            ("images", f"/v1/subscriptions/{pid}/images?limit=50"),
+            ("introOffers", f"/v1/subscriptions/{pid}/introductoryOffers?limit=50"),
+            ("versions", f"/v1/subscriptions/{pid}/versions?limit=50"),
+        ]:
+            s, d = asc("GET", path)
+            data = d.get("data")
+            if isinstance(data, list):
+                summary = [(x.get("type"), x.get("attributes")) for x in data[:5]]
+                print(name, label, s, "count", len(data), summary,
+                      "included", len(d.get("included", [])))
+            else:
+                rels = (data or {}).get("relationships", {}) if isinstance(data, dict) else {}
+                terr = rels.get("availableTerritories", {}).get("data", [])
+                print(name, label, s, (data or {}).get("attributes") if isinstance(data, dict) else d,
+                      "territoriesRel", len(terr), "included", len(d.get("included", [])))
+    for p in iaps:
+        pid = p["id"]; name = p["attributes"]["productId"]
+        s, d = asc("GET", f"/v2/inAppPurchases/{pid}/inAppPurchaseAvailability?include=availableTerritories&limit[availableTerritories]=50")
+        data = d.get("data") or {}
+        terr = data.get("relationships", {}).get("availableTerritories", {}).get("data", [])
+        print(name, "availability", s, data.get("attributes"), "territoriesRel", len(terr),
+              "included", len(d.get("included", [])))
+
+if MODE == "probe2":
+    probe2()
