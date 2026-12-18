@@ -110,8 +110,20 @@ def check_asc():
     for bad in ["home.cleaning", "budgetplanner", "walkingplan", "cleaning rotation"]:
         if bad in notes.lower(): print(f"ASC notes CONTAMINATION {bad}")
     if MODE == "apply-texts":
+        # Publish version is 1.1.0; rename the editable 1.0 version.
+        s0, vback = asc("GET", f"/v1/appStoreVersions/{version_id}")
+        if vback.get("data", {}).get("attributes", {}).get("versionString") != "1.1.0":
+            ps, pd = asc("PATCH", f"/v1/appStoreVersions/{version_id}",
+                         {"data": {"type": "appStoreVersions", "id": version_id,
+                                   "attributes": {"versionString": "1.1.0",
+                                                  "releaseType": "MANUAL"}}})
+            print(f"ASC PATCH versionString 1.1.0 -> {ps} {pd if ps >= 400 else ''}")
+            s0, vback = asc("GET", f"/v1/appStoreVersions/{version_id}")
+            print("ASC readback version", vback.get("data", {}).get("attributes"))
         wanted = open("store/app_review_notes.txt", encoding="utf-8").read().strip()
-        if notes.strip() != wanted:
+        markers = ["152", "pro_yearly", "29.99", "pro_lifetime", "59.99",
+                   "discount", "revenuecat", "admob", "no account"]
+        if not all(m in notes.lower() for m in markers):
             rid = rd.get("data", {}).get("id")
             if rid:
                 ps, pd = asc("PATCH", f"/v1/appStoreReviewDetails/{rid}",
@@ -126,7 +138,8 @@ def check_asc():
                 print(f"ASC POST review detail -> {ps} {pd if ps >= 400 else ''}")
             s2, back = asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreReviewDetail")
             print(f"ASC readback notesLen={len(back.get('data', {}).get('attributes', {}).get('notes') or '')}")
-    s, avail = asc("GET", f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities&limit[territoryAvailabilities]=200")
+    s, avail = asc("GET", f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities")
+    if s >= 400: print("ASC availability error", avail)
     terr = [i for i in avail.get("included", []) if i.get("type") == "territoryAvailabilities"]
     print(f"ASC availability {s} territories={len(terr)} available={sum(1 for t in terr if t.get('attributes', {}).get('available'))} attrs={avail.get('data', {}).get('attributes')}")
     s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=10&sort=-uploadedDate")
@@ -135,7 +148,7 @@ def check_asc():
         ba = b.get("attributes", {})
         print(f"ASC build {b['id']} version={ba.get('version')} processing={ba.get('processingState')} expired={ba.get('expired')} uploaded={ba.get('uploadedDate')}")
     s, vb = asc("GET", f"/v1/appStoreVersions/{version_id}/build")
-    print(f"ASC version build {s} id={vb.get('data', {}).get('id')}")
+    print(f"ASC version build {s} id={(vb.get('data') or {}).get('id')}")
     s, age = asc("GET", f"/v1/appStoreVersions/{version_id}/ageRatingDeclaration")
     print(f"ASC ageRating {s} {age.get('data', {}).get('attributes') if s == 200 else age}")
     s, subs = asc("GET", f"/v1/apps/{APP_ID}/reviewSubmissions?limit=10")
