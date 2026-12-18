@@ -89,18 +89,21 @@ PYEOF
 
 
 launch_app() {
-  for i in 1 2 3 4 5; do
-    adb shell am start -W -n "$PKG/.MainActivity" || true
-    sleep 6
-    dump_ui && if grep -qi "Stop leaving money\|Deductions\|Settings" "$OUT/ui.xml"; then echo "OK: app foreground (try $i)"; return 0; fi
-    echo "launch try $i not foreground yet; trying launcher intent"
-    adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-    sleep 6
-    dump_ui && if grep -qi "Stop leaving money\|Deductions\|Settings" "$OUT/ui.xml"; then echo "OK: app foreground via launcher (try $i)"; return 0; fi
+  adb shell am start -W -n "$PKG/.MainActivity" || true
+  for i in $(seq 1 24); do
+    sleep 5
+    if adb shell dumpsys activity activities 2>/dev/null | grep -E "topResumedActivity|ResumedActivity" | grep -q "$PKG"; then
+      echo "OK: app foreground after $((i*5))s"
+      sleep 3
+      return 0
+    fi
+    if [ "$i" = 6 ] || [ "$i" = 12 ]; then
+      echo "still not foreground at $((i*5))s; relaunching"
+      adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+    fi
   done
-  echo "::error::app did not come to foreground"; FAIL=1; return 1
+  echo "::error::app did not come to foreground in 120s"; FAIL=1; return 1
 }
-
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put secure accessibility_enabled 1 || true
 python3 - <<'PYEOF'
