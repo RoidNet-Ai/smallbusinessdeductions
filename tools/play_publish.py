@@ -3,11 +3,15 @@
 
 Inputs via env: AAB_PATH, TRACK (internal|production),
 RELEASE_STATUS (draft|completed), SEND_FOR_REVIEW (true|false).
-Release notes come from fastlane changelogs (en-US, ar). The edit is
-committed with changesNotSentForReview unless SEND_FOR_REVIEW=true.
+Release notes come from fastlane changelogs (en-US, ar). Sending uses
+explicit changesNotSentForReview=false. Not sending commits with no
+query parameter: a draft app rejects changesNotSentForReview=true
+("Changes are sent for review automatically... must not be set",
+run 50355873017) and the production draft release stays unsent until
+an explicit send.
 Read-back of the track is printed after commit.
 """
-import json, os, urllib.error, urllib.request
+import json, os, re, urllib.error, urllib.request
 PACKAGE = "com.roidnet.smallbusinessdeductions"
 def env(n): return (os.environ.get(n) or "").strip()
 from google.oauth2 import service_account
@@ -32,11 +36,20 @@ def call(method, url, body=None, raw=None, ctype="application/json"):
 s, edit = call("POST", BASE + "/edits", {}); assert s < 400, (s, edit)
 eid = edit["id"]; print("edit", eid)
 aab = env("AAB_PATH")
-s, bundle = call("POST", f"{UPLOAD}/edits/{eid}/bundles?uploadType=media",
-                 raw=open(aab, "rb").read(), ctype="application/octet-stream")
-print("bundle upload", s, bundle.get("versionCode") or json.dumps(bundle)[:400])
-assert s < 400
-code = bundle["versionCode"]
+want = int(re.search(r"^version:\s*\S+\+(\d+)", open("pubspec.yaml").read(), re.M).group(1))
+s, bundles = call("GET", f"{BASE}/edits/{eid}/bundles")
+existing = [b.get("versionCode") for b in bundles.get("bundles", [])]
+print("existing bundles", s, existing)
+if want in existing:
+    code = want
+    print("bundle already uploaded, reusing versionCode", code)
+else:
+    s, bundle = call("POST", f"{UPLOAD}/edits/{eid}/bundles?uploadType=media",
+                     raw=open(aab, "rb").read(), ctype="application/octet-stream")
+    print("bundle upload", s, bundle.get("versionCode") or json.dumps(bundle)[:400])
+    assert s < 400
+    code = bundle["versionCode"]
+    assert code == want, (code, want)
 notes = []
 for lang, path in [("en-US", "fastlane/metadata/android/en-US/changelogs/default.txt"),
                    ("ar", "fastlane/metadata/android/ar/changelogs/default.txt")]:
@@ -50,9 +63,9 @@ print("track put", s, json.dumps(tr)[:400]); assert s < 400
 s, val = call("POST", f"{BASE}/edits/{eid}:validate", {})
 print("validate", s, json.dumps(val)[:400] if s >= 400 else "ok")
 send = env("SEND_FOR_REVIEW") == "true"
-q = "" if send else "?changesNotSentForReview=true"
+q = "?changesNotSentForReview=false" if send else ""
 s, com = call("POST", f"{BASE}/edits/{eid}:commit{q}", {})
-print("commit", s, "sentForReview" if send else "notSentForReview", json.dumps(com)[:400])
+print("commit", s, "sentForReview(explicit false)" if send else "draftCommit(no param, unsent)", json.dumps(com)[:400])
 assert s < 400
 s, edit2 = call("POST", BASE + "/edits", {}); eid2 = edit2["id"]
 s, tracks = call("GET", f"{BASE}/edits/{eid2}/tracks/{track}")
