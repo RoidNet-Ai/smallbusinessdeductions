@@ -191,7 +191,7 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
-elif MODE in ("asc", "probe2"): pass
+elif MODE in ("asc", "probe2", "probe3"): pass
 else: print("unknown MODE", MODE); sys.exit(2)
 
 # ---------- ASC upload (appended; MODE=asc handled below) ----------
@@ -346,3 +346,30 @@ def probe2():
 
 if MODE == "probe2":
     probe2()
+
+def probe3():
+    subs, iaps = products()
+    for p in subs:
+        pid = p["id"]; name = p["attributes"]["productId"]
+        s, d = asc("GET", f"/v1/subscriptions/{pid}/prices?limit=200&include=subscriptionPricePoint,territory")
+        print(name, "prices", s, len(d.get("data", [])),
+              [(x["type"], x["id"], x.get("attributes")) for x in d.get("included", [])])
+        # availability all pages
+        terr = []
+        path = f"/v1/subscriptions/{pid}/subscriptionAvailability/availableTerritories?limit=200"
+        s, d = asc("GET", path)
+        print(name, "availTerritories direct", s, len(d.get("data", [])),
+              [x["id"] for x in d.get("data", [])][:10], d if s >= 400 else "")
+        s, d = asc("GET", f"/v1/subscriptions/{pid}/subscriptionLocalizations?limit=50")
+        for l in d.get("data", []):
+            print(name, "loc", l["attributes"])
+        # version localizations/images
+        s, vs = asc("GET", f"/v1/subscriptions/{pid}/versions?limit=10")
+        for v in vs.get("data", []):
+            s, d = asc("GET", f"/v2/subscriptionVersions/{v['id']}/localizations?limit=50")
+            print(name, "versionLoc", s, [x.get("attributes") for x in d.get("data", [])], d if s>=400 else "")
+            s, d = asc("GET", f"/v2/subscriptionVersions/{v['id']}/images?limit=50")
+            print(name, "versionImages", s, len(d.get("data", [])), d if s>=400 else "")
+
+if MODE == "probe3":
+    probe3()
