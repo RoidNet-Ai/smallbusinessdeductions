@@ -72,7 +72,7 @@ class _DeductionFlowState extends State<DeductionFlow> {
     final last = _step == steps.length - 1;
     return Scaffold(
       appBar: AppBar(title: Text(family.name(isAr))),
-      body: SafeArea(
+      body: PageBody(child: SafeArea(
         bottom: false,
         child: Column(
           children: [
@@ -232,7 +232,7 @@ Expanded(
             ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -285,7 +285,7 @@ class _LockedGateState extends State<_LockedGate> {
     final d = widget.deduction;
     return Scaffold(
       appBar: AppBar(title: Text(groupById(d.groupId).name(s.isAr))),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           const SceneArt(Scene.locked, height: 150, radius: 20),
@@ -317,7 +317,7 @@ class _LockedGateState extends State<_LockedGate> {
             child: Text(s['unlock']),
           ),
         ],
-      ),
+      )),
     );
   }
 }

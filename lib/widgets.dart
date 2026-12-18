@@ -236,3 +236,32 @@ void toast(BuildContext context, String message) {
       ),
     );
 }
+
+/// The page column on a tablet.
+///
+/// A phone lays one column out at the full width, which is right at 440 points.
+/// At 1032 points the same column stretches: lines get long, cards get wide and
+/// the screen reads like a phone layout pulled apart. So on a wide viewport the
+/// content keeps a readable column and is centred, with the page's own
+/// background either side. Below [maxWidth] nothing changes.
+class PageBody extends StatelessWidget {
+  const PageBody({super.key, required this.child, this.maxWidth = 720});
+
+  final Widget child;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth <= maxWidth) return child;
+        return Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}

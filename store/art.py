@@ -251,6 +251,38 @@ def phone(base, screen_path, left, top, width, bezel=16, radius=None):
     base.alpha_composite(body, (int(left), int(top)))
 
 
+def tablet(base, screen_path, left, top, width, bezel=22):
+    """The iPad screen in a tablet body: a thin even bezel, no island, and the
+    screen bleeding off the bottom like the phone frames.
+
+    The capture under it is the app's own tablet layout (store/frames-ipad),
+    held at a readable column on a 1032-point viewport, not a phone screen
+    stretched to fit.
+    """
+    screen = trim_to_content(Image.open(screen_path).convert("RGB"))
+    inner_w = int(width - bezel * 2)
+    inner_h = int(screen.height * inner_w / screen.width)
+    screen = screen.resize((inner_w, inner_h), Image.LANCZOS)
+    radius = int(width * 0.030)
+    body = Image.new("RGBA", (int(width), int(inner_h + bezel * 2)), (0, 0, 0, 0))
+    bdraw = ImageDraw.Draw(body)
+    bdraw.rounded_rectangle([0, 0, body.width - 1, body.height - 1],
+                            radius=radius, fill=(255, 255, 255, 255))
+    bdraw.rounded_rectangle([bezel, bezel, bezel + inner_w - 1, bezel + inner_h - 1],
+                            radius=int(radius * 0.7), fill=(12, 12, 14, 255))
+    mask = Image.new("L", (inner_w, inner_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, inner_w - 1, inner_h - 1], radius=int(radius * 0.7), fill=255)
+    body.paste(screen, (bezel, bezel), mask)
+    shadow = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(shadow)
+    sdraw.rounded_rectangle(
+        [left + 8, top + 30, left + body.width + 8, top + body.height + 30],
+        radius=radius, fill=(0, 0, 0, 110))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(40))
+    base.alpha_composite(shadow)
+    base.alpha_composite(body, (int(left), int(top)))
+
 
 
 # Counts come from store/counts.json, which the app's own test writes from the
@@ -272,7 +304,7 @@ def fill(text):
 
 
 def compose(size, cfg, screen_path, lang, headline, subline, title=None,
-            keyword=None):
+            keyword=None, device="phone"):
     headline = fill(headline)
     subline = fill(subline)
     is_ar = lang == "ar"
@@ -309,37 +341,62 @@ def compose(size, cfg, screen_path, lang, headline, subline, title=None,
     if title:
         # Header/search art: the phone sits on the right, text on the left.
         pass
-    phone_w = int(w * 0.80)
-    top = max(y + int(h * 0.035), int(h * 0.30))
-    phone(img, screen_path, (w - phone_w) / 2, top, phone_w)
+    if device == "tablet":
+        device_w = int(w * 0.88)
+        top = max(y + int(h * 0.030), int(h * 0.24))
+        tablet(img, screen_path, (w - device_w) / 2, top, device_w)
+    else:
+        phone_w = int(w * 0.80)
+        top = max(y + int(h * 0.035), int(h * 0.30))
+        phone(img, screen_path, (w - phone_w) / 2, top, phone_w)
     return img.convert("RGB")
 
 
 def compose_wide(size, cfg, screen_path, lang, title, subline, phone_side):
+    """The App Store header and search art: text in one column, the app's own
+    screen in the other, and neither ever crosses into the other.
+
+    Both strings go through fill(): this art is rendered from the same config
+    as the frames, and a {placeholder} that was never filled is what once put
+    a literal "{deductions}" into the header.
+    """
+    title = fill(title)
+    subline = fill(subline)
     is_ar = lang == "ar"
     brand = brand_colours()
     img = gradient(size, brand["top"], brand["bottom"]).convert("RGBA")
     w, h = size
-    img = glow(img, w * 0.72, h * 0.1, w * 0.5, brand["glow"], 66)
-    img = glow(img, w * 0.12, h * 0.85, w * 0.42, brand["glow"], 40)
+    img = glow(img, w * 0.75, h * 0.08, w * 0.5, brand["glow"], 64)
+    img = glow(img, w * 0.10, h * 0.90, w * 0.4, brand["glow"], 38)
     draw = ImageDraw.Draw(img)
 
-    text_cx = w * (0.72 if is_ar else 0.28)
-    head_font = font("Almarai-ExtraBold.ttf", int(h * 0.155))
-    lines = wrap(draw, title, head_font, int(w * 0.46), is_ar)
-    total_h = len(lines) * head_font.size * 1.16
-    sub_font = font("Almarai-Bold.ttf", int(h * 0.062))
-    sub_lines = wrap(draw, subline, sub_font, int(w * 0.44), is_ar)
-    block = total_h + int(h * 0.05) + len(sub_lines) * sub_font.size * 1.32
+    # Two columns with a hard boundary: 5% margin, then the text column, then
+    # the phone's column. The old version centred the text on a fraction of the
+    # canvas and dropped the phone on top of it, which is how a word ended up
+    # under the bezel and clipped at the edge.
+    if is_ar:
+        text_left, text_right = w * 0.50, w * 0.95
+    else:
+        text_left, text_right = w * 0.05, w * 0.50
+    text_w = text_right - text_left
+    text_cx = (text_left + text_right) / 2
+
+    head_font = font("Almarai-ExtraBold.ttf", int(h * 0.150))
+    lines = wrap(draw, title, head_font, int(text_w), is_ar)
+    sub_font = font("Almarai-Bold.ttf", int(h * 0.058))
+    sub_lines = wrap(draw, subline, sub_font, int(text_w), is_ar)
+    line_h = int(head_font.size * 1.14)
+    sub_h = int(sub_font.size * 1.32)
+    block = len(lines) * line_h + int(h * 0.045) + len(sub_lines) * sub_h
     y = (h - block) / 2
-    y = draw_lines(draw, lines, head_font, text_cx, y, int(head_font.size * 1.16),
+    y = draw_lines(draw, lines, head_font, text_cx, y, line_h,
                    (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
-    y += int(h * 0.05)
-    draw_lines(draw, sub_lines, sub_font, text_cx, y, int(sub_font.size * 1.32),
+    y += int(h * 0.045)
+    draw_lines(draw, sub_lines, sub_font, text_cx, y, sub_h,
                (255, 255, 255), hex_rgb(brand["accent"]), is_ar)
 
-    phone_w = int(h * 0.86)
-    left = w * (0.06 if is_ar else 0.58) if phone_side == "right" else w * 0.06
+    phone_w = int(min(w * 0.40, h * 0.95))
+    left = w * 0.05 if is_ar else w - w * 0.05 - phone_w
     phone(img, screen_path, left, int(h * 0.10), phone_w)
     return img.convert("RGB")
 
@@ -410,8 +467,14 @@ def main():
                     copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_phone, name))
             compose((1179, 2556), cfg, screen, lang, copy["headline"],
                     copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_1179, name))
-            compose((2064, 2752), cfg, screen, lang, copy["headline"],
-                    copy["subline"], keyword=copy.get("keyword")).save(os.path.join(out_ipad, name))
+            ipad_screen = os.path.join(ROOT, "store", "frames-ipad", lang,
+                                       f"{frame['file']}.png")
+            if not os.path.exists(ipad_screen):
+                sys.exit(f"missing tablet capture: {ipad_screen}")
+            ipad = compose((2064, 2752), cfg, ipad_screen, lang,
+                           copy["headline"], copy["subline"],
+                           keyword=copy.get("keyword"), device="tablet")
+            ipad.save(os.path.join(out_ipad, name))
             print("frame", locale, name, copy["headline"].replace("*", ""))
 
         header_dir = os.path.join(ROOT, "store", "ios", "header")

@@ -107,6 +107,12 @@ ThemeData buildTheme(String locale) {
       backgroundColor: AppConfig.card,
       selectedColor: AppConfig.seed,
       labelStyle: base.textTheme.labelLarge,
+      // The selected chip is the seed colour, so its label has to leave it:
+      // without this the chosen business type reads as dark-on-dark and the
+      // checklist looks broken at a glance.
+      secondaryLabelStyle:
+          base.textTheme.labelLarge?.copyWith(color: Colors.white),
+      checkmarkColor: Colors.white,
       side: const BorderSide(color: AppConfig.hair),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),

@@ -19,7 +19,7 @@
       },
       "ar": {
         "headline": "كل خصم *محسوب*",
-        "subline": "{deductions} خصماً في {families} فئة، كل منها بحدّه إن وُجد وأرقامه وإثباته.",
+        "subline": "{deductions} خصماً في {families} فئة، كل منها بحدّه وأرقامه وإثباته.",
         "keyword": "الخصومات"
       }
     },
@@ -52,14 +52,53 @@
     {
       "file": "04-tools",
       "en": {
-        "headline": "Miles, the room, *the set-aside*",
-        "subline": "Three calculators with the 2026 rates built in.",
-        "keyword": "CALCULATORS"
+        "headline": "Six tools, *one screen*",
+        "subline": "Mileage, home office and the set-aside at the 2026 rates, plus a business checklist and the IRS dates.",
+        "keyword": "TOOLS"
       },
       "ar": {
-        "headline": "المسافات والغرفة *ومبلغ الجنّب*",
-        "subline": "ثلاث حاسبات بأسعار 2026 مدمجة.",
-        "keyword": "الحاسبات"
+        "headline": "ست أدوات في *شاشة*",
+        "subline": "المسافات والمكتب المنزلي والمبلغ المجنّب بأسعار 2026، مع قائمة فحص ومواعيد الدفع.",
+        "keyword": "الأدوات"
+      }
+    },
+    {
+      "file": "07-log",
+      "en": {
+        "headline": "Log it the day you *spend it*",
+        "subline": "A receipt photo on every entry, and the whole log out as a PDF or a CSV.",
+        "keyword": "EXPENSE LOG"
+      },
+      "ar": {
+        "headline": "سجّلها يوم *تنفقها*",
+        "subline": "صورة إيصال مع كل قيد، والسجل كله PDF أو CSV.",
+        "keyword": "سجل المصروفات"
+      }
+    },
+    {
+      "file": "11-checklist",
+      "en": {
+        "headline": "A checklist for *your* business",
+        "subline": "Pick the kind of business you run, then mark the write-offs you already have.",
+        "keyword": "CHECKLIST"
+      },
+      "ar": {
+        "headline": "قائمة فحص *لنشاطك*",
+        "subline": "اختر نوع نشاطك، ثم علّم الخصومات التي عندك.",
+        "keyword": "قائمة الفحص"
+      }
+    },
+    {
+      "file": "12-quarterly-dates",
+      "en": {
+        "headline": "The four dates, *with a reminder*",
+        "subline": "The next IRS payment date, the three after it, and a reminder on this phone.",
+        "keyword": "QUARTERLY"
+      },
+      "ar": {
+        "headline": "المواعيد الأربعة *مع تذكير*",
+        "subline": "موعد الدفعة التالية، والثلاثة بعده، وتذكير على هذا الهاتف.",
+        "keyword": "الدفعات الربعية"
       }
     },
     {
@@ -76,75 +115,36 @@
       }
     },
     {
-      "file": "06-quarterly",
+      "file": "09-home-office",
       "en": {
-        "headline": "Know what to *set aside*",
-        "subline": "Self-employment tax and income tax, split apart.",
-        "keyword": "QUARTERLY"
+        "headline": "The room, *worked out*",
+        "subline": "Simplified or actual, with the cap and the arithmetic shown.",
+        "keyword": "HOME OFFICE"
       },
       "ar": {
-        "headline": "اعرف ما *تجنبه*",
-        "subline": "ضريبة العمل الحر وضريبة الدخل، مفصولتين.",
-        "keyword": "الربع سنوي"
-      }
-    },
-    {
-      "file": "07-log",
-      "en": {
-        "headline": "Log it the day you *spend it*",
-        "subline": "By category, with a CSV for your accountant.",
-        "keyword": "EXPENSE LOG"
-      },
-      "ar": {
-        "headline": "سجّلها يوم *تنفقها*",
-        "subline": "حسب الفئة، مع ملف CSV لمحاسبك.",
-        "keyword": "سجل المصروفات"
+        "headline": "الغرفة *محسوبة*",
+        "subline": "مبسّطة أو فعلية، بحدّها وحسابها ظاهراً.",
+        "keyword": "المكتب المنزلي"
       }
     },
     {
       "file": "family",
       "en": {
-        "headline": "The whole library, *unlocked*",
-        "subline": "{deductions} write-offs, with the examples and records.",
+        "headline": "The whole library, *by category*",
+        "subline": "{deductions} write-offs across {families} categories, searchable by name.",
         "keyword": "FULL LIBRARY"
       },
       "ar": {
-        "headline": "المكتبة كاملة *مفتوحة*",
-        "subline": "{deductions} خصماً، بحدودها وأرقامها.",
+        "headline": "المكتبة كاملة *بالفئات*",
+        "subline": "{deductions} خصماً في {families} فئة، قابلة للبحث بالاسم.",
         "keyword": "المكتبة كاملة"
-      }
-    },
-    {
-      "file": "09-home-office",
-      "en": {
-        "headline": "The room, *worked out*",
-        "subline": "5 dollars a square foot, capped at 300.",
-        "keyword": "HOME OFFICE"
-      },
-      "ar": {
-        "headline": "الغرفة *محسوبة*",
-        "subline": "5 دولارات للقدم، بحد 300.",
-        "keyword": "المكتب المنزلي"
-      }
-    },
-    {
-      "file": "03-flow-mistake",
-      "en": {
-        "headline": "And the *mistake* to avoid",
-        "subline": "The claim that fails, and the honest alternative.",
-        "keyword": "MISTAKE"
-      },
-      "ar": {
-        "headline": "والخطأ *الذي تتجنبه*",
-        "subline": "المطالبة التي تسقط، والبديل الصادق.",
-        "keyword": "الخطأ"
       }
     }
   ],
   "header": {
     "en": {
       "title": "Small Business *Tax Deductions*",
-      "subline": "{deductions} write-offs, each with the cap, the numbers and the proof."
+      "subline": "{deductions} write-offs, each with its limit, the numbers and the proof."
     },
     "ar": {
       "title": "خصومات *المشاريع الصغيرة*",
@@ -154,21 +154,21 @@
   "search": {
     "en": {
       "title": "Small Business *Tax Deductions*",
-      "subline": "Every write-off, worked out, with a log and three calculators."
+      "subline": "Every write-off worked out, with the log and the receipt photos."
     },
     "ar": {
       "title": "خصومات *المشاريع الصغيرة*",
-      "subline": "كل خصم محسوباً، مع سجل وثلاث حاسبات."
+      "subline": "كل خصم محسوباً، مع السجل وصور الإيصالات."
     }
   },
   "feature": {
     "en": {
-      "headline": "Every write-off, *worked out*",
-      "subline": "{deductions} write-offs, caps and proof"
+      "headline": "Small Business *Tax Deductions*",
+      "subline": "{deductions} write-offs, each with its limit and the proof"
     },
     "ar": {
-      "headline": "كل خصم *محسوب*",
-      "subline": "{deductions} خصماً بحدوده وإثباته"
+      "headline": "خصومات *المشاريع الصغيرة*",
+      "subline": "{deductions} خصماً بحدّه وإثباته"
     }
   }
 }
