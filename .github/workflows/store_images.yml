@@ -7,7 +7,7 @@ on:
         required: true
         default: 'probe'
         type: choice
-        options: [probe, probe2, probe3, fix-subs, probe3, play, play-send, asc, readback]
+        options: [probe, probe2, probe3, fix-subs, asc-submit, probe3, fix-subs, probe3, play, play-send, asc, readback]
 permissions:
   contents: read
 jobs:
