@@ -183,10 +183,18 @@ def check_asc():
             payload = {k: "NONE" for k in none_fields}
             payload.update({k: False for k in bool_fields})
             aid = age["data"]["id"]
-            ps, pd = asc("PATCH", f"/v1/ageRatingDeclarations/{aid}",
-                         {"data": {"type": "ageRatingDeclarations", "id": aid,
-                                   "attributes": payload}})
-            print(f"ASC PATCH ageRating -> {ps} {pd if ps >= 400 else ''}")
+            import re as _re
+            for attempt in range(30):
+                ps, pd = asc("PATCH", f"/v1/ageRatingDeclarations/{aid}",
+                             {"data": {"type": "ageRatingDeclarations", "id": aid,
+                                       "attributes": payload}})
+                print(f"ASC PATCH ageRating try{attempt} -> {ps} {pd if ps >= 400 else ''}")
+                if ps < 400: break
+                m = _re.search(r"attribute '([A-Za-z]+)'\. Expected a (BOOLEAN|STRING)",
+                               str(pd.get("detail") or ""))
+                if not m: break
+                field, want = m.group(1), m.group(2)
+                payload[field] = False if want == "BOOLEAN" else "NONE"
             s2, back = asc("GET", f"/v1/appInfos/{info_id}/ageRatingDeclaration")
             print("ASC ageRating readback", back.get("data", {}).get("attributes"))
     s, subs = asc("GET", f"/v1/apps/{APP_ID}/reviewSubmissions?limit=10")
@@ -319,7 +327,7 @@ def check_rc():
                           f"/projects/{RC_PROJECT}/offerings/{o['id']}/packages/{p['id']}/products?limit=20"):
                 ps, pd = rc(probe)
                 items = pd.get("items", [])
-                print(f"RC package {o.get('lookup_key')}/{p.get('lookup_key')} products probe -> {ps} {[(i.get('store_identifier') or i.get('product_id') or i.get('id')) for i in items]}")
+                print(f"RC package {o.get('lookup_key')}/{p.get('lookup_key')} products probe -> {ps} count={len(items)} {[sorted(i.keys()) for i in items]}")
                 if ps == 200: break
 
 if __name__ == "__main__":
