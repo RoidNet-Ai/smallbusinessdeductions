@@ -1,7 +1,7 @@
 name: smallbusinessdeductions
 description: "Small Business Tax Deductions: 152 write-offs, caps, worked examples, guides and tools (EN+AR)."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+3
 
 environment:
   sdk: ^3.14.0
