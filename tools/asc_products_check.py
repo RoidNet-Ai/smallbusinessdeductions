@@ -66,7 +66,7 @@ def summarize(kind, item):
             f"/v1/subscriptions/{pid}/prices?limit=200"
             "&include=subscriptionPricePoint")
         s_loc, loc = call(f"/v1/subscriptions/{pid}/subscriptionLocalizations?limit=50")
-        s_av, av = call(f"/v1/subscriptions/{pid}/subscriptionAvailability?include=availableTerritories")
+        s_av, av = call(f"/v1/subscriptions/{pid}/subscriptionAvailability?include=availableTerritories&limit[availableTerritories]=200")
         s_shot, shot = call(f"/v1/subscriptions/{pid}/appStoreReviewScreenshot")
         territories = []
         if s_av == 200:
@@ -111,7 +111,7 @@ def summarize(kind, item):
             f"/v2/inAppPurchases/{pid}/iapPriceSchedule"
             "?include=manualPrices,automaticPrices")
         s_loc, loc = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseLocalizations?limit=50")
-        s_av, av = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseAvailability?include=availableTerritories")
+        s_av, av = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseAvailability?include=availableTerritories&limit[availableTerritories]=200")
         s_shot, shot = call(f"/v2/inAppPurchases/{pid}/appStoreReviewScreenshot")
         territories = []
         if s_av == 200:
