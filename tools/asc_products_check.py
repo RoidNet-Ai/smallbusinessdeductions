@@ -91,6 +91,14 @@ def summarize(kind, item):
             "subscriptionPeriod": attrs.get("subscriptionPeriod"),
             "prices_status": s_prices, "price_rows": len(price_rows),
             "usa_price": [p for p in price_values if p["territory"] == "USA"],
+            "price_values": price_values,
+            "availability_attrs": av.get("data", {}).get("attributes") if s_av == 200 else av,
+            "availability_rels": list(av.get("data", {}).get("relationships", {}).keys()) if s_av == 200 else [],
+            "localization_detail": [
+                {"locale": l.get("attributes", {}).get("locale"),
+                 "name": bool(l.get("attributes", {}).get("name")),
+                 "description": bool(l.get("attributes", {}).get("description"))}
+                for l in loc.get("data", [])] if s_loc == 200 else s_loc,
             "localizations": [l.get("attributes", {}).get("locale")
                               for l in loc.get("data", [])] if s_loc == 200 else s_loc,
             "availability_status": s_av,
@@ -114,6 +122,13 @@ def summarize(kind, item):
             "inAppPurchaseType": attrs.get("inAppPurchaseType"),
             "price_schedule_status": s_price,
             "price_included": len(price.get("included", [])) if s_price == 200 else price,
+            "availability_attrs": av.get("data", {}).get("attributes") if s_av == 200 else av,
+            "availability_rels": list(av.get("data", {}).get("relationships", {}).keys()) if s_av == 200 else [],
+            "localization_detail": [
+                {"locale": l.get("attributes", {}).get("locale"),
+                 "name": bool(l.get("attributes", {}).get("name")),
+                 "description": bool(l.get("attributes", {}).get("description"))}
+                for l in loc.get("data", [])] if s_loc == 200 else s_loc,
             "localizations": [l.get("attributes", {}).get("locale")
                               for l in loc.get("data", [])] if s_loc == 200 else s_loc,
             "availability_status": s_av,
