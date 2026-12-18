@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Store images upload/readback for smallbusinessdeductions.
+
+MODE=probe   ASC read-only discovery (sets/placements/refdata/products)
+MODE=play    upload Play icon/feature/screenshots EN+AR, commit unsent
+MODE=play-send  validate + commit changesNotSentForReview=false
+MODE=asc     upload ASC screenshots/header/search/product review shots
+MODE=readback  Play images + ASC placements/products summary
+"""
+import hashlib, json, os, sys, time, urllib.error, urllib.request, glob
+MODE = os.environ.get("MODE", "probe")
+APP_ID = "6848825555"
+PACKAGE = "com.roidnet.smallbusinessdeductions"
+
+def env(n): return (os.environ.get(n) or "").strip()
+
+# ---------- Play ----------
+def play_client():
+    from google.oauth2 import service_account
+    import google.auth.transport.requests as gtr
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(env("PLAY_SA_JSON")),
+        scopes=["https://www.googleapis.com/auth/androidpublisher"])
+    creds.refresh(gtr.Request())
+    return creds.token
+
+def play_call(tok, method, url, body=None, raw=None, ctype="application/json"):
+    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "Authorization": "Bearer " + tok, "Content-Type": ctype, "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        rawb = e.read().decode("utf-8", "replace")
+        try: return e.code, json.loads(rawb)
+        except Exception: return e.code, {"raw": rawb[:600]}
+
+PBASE = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
+PUP = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
+
+def play_images():
+    tok = play_client()
+    s, edit = play_call(tok, "POST", PBASE + "/edits", {}); assert s < 400, (s, edit)
+    eid = edit["id"]; print("edit", eid, flush=True)
+    for lang in ["en-US", "ar"]:
+        base = f"fastlane/metadata/android/{lang}/images"
+        jobs = [("icon", [f"{base}/icon.png"]),
+                ("featureGraphic", [f"{base}/featureGraphic.png"]),
+                ("phoneScreenshots", sorted(glob.glob(f"{base}/phoneScreenshots/*.png")))]
+        for typ, files in jobs:
+            assert files, (lang, typ)
+            s, d = play_call(tok, "DELETE", f"{PBASE}/edits/{eid}/listings/{lang}/{typ}")
+            print("delete", lang, typ, s, flush=True)
+            for f in files:
+                s, d = play_call(tok, "POST",
+                    f"{PUP}/edits/{eid}/listings/{lang}/{typ}?uploadType=media",
+                    raw=open(f, "rb").read(), ctype="image/png")
+                print("upload", lang, typ, os.path.basename(f), s,
+                      d.get("image", {}).get("id", json.dumps(d)[:200]), flush=True)
+                assert s < 400, (f, d)
+    s, val = play_call(tok, "POST", f"{PBASE}/edits/{eid}:validate", {})
+    print("validate", s, "ok" if s < 400 else json.dumps(val)[:500], flush=True)
+    assert s < 400
+    s, com = play_call(tok, "POST", f"{PBASE}/edits/{eid}:commit", {})
+    print("commit unsent", s, json.dumps(com)[:300], flush=True); assert s < 400
+    play_readback(tok)
+
+def play_readback(tok=None):
+    tok = tok or play_client()
+    s, edit = play_call(tok, "POST", PBASE + "/edits", {}); eid = edit["id"]
+    for lang in ["en-US", "ar"]:
+        for typ in ["icon", "featureGraphic", "phoneScreenshots"]:
+            s, d = play_call(tok, "GET", f"{PBASE}/edits/{eid}/listings/{lang}/{typ}")
+            imgs = d.get("images", [])
+            print("readback", lang, typ, s, len(imgs),
+                  [(i.get("id"), bool(i.get("url"))) for i in imgs][:3], flush=True)
+    s, tr = play_call(tok, "GET", f"{PBASE}/edits/{eid}/tracks/production")
+    print("readback production", s, json.dumps(tr)[:900], flush=True)
+    play_call(tok, "DELETE", f"{PBASE}/edits/{eid}")
+
+def play_send():
+    tok = play_client()
+    s, edit = play_call(tok, "POST", PBASE + "/edits", {}); eid = edit["id"]
+    s, val = play_call(tok, "POST", f"{PBASE}/edits/{eid}:validate", {})
+    print("validate", s, "ok" if s < 400 else json.dumps(val)[:500]); assert s < 400
+    s, com = play_call(tok, "POST",
+        f"{PBASE}/edits/{eid}:commit?changesNotSentForReview=false", {})
+    print("commit send explicit false", s, json.dumps(com)[:400]); assert s < 400
+    play_readback(tok)
+
+# ---------- ASC ----------
+import jwt
+def asc_key():
+    key = env("ASC_KEY_P8")
+    if "\\n" in key: key = key.replace("\\n", "\n")
+    if "BEGIN" not in key:
+        body = "".join(key.split())
+        key = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(
+            body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+    return key
+
+def asc(method, path, body=None):
+    now = int(time.time())
+    tok = jwt.encode({"iss": env("ASC_ISSUER_ID"), "iat": now, "exp": now + 900,
+                      "aud": "appstoreconnect-v1"}, asc_key(), algorithm="ES256",
+                     headers={"kid": env("ASC_KEY_ID"), "typ": "JWT"})
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path,
+        data=data, method=method, headers={"Authorization": "Bearer " + tok,
+        "Accept": "application/json", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.status, json.loads(r.read().decode() or "{}")
+    except urllib.error.HTTPError as e:
+        rawb = e.read().decode("utf-8", "replace")
+        try:
+            err = json.loads(rawb).get("errors", [{}])[0]
+            return e.code, {"error": err.get("code"), "detail": err.get("detail"),
+                            "source": err.get("source")}
+        except Exception:
+            return e.code, {"error": rawb[:400]}
+
+def version_and_locs():
+    s, vers = asc("GET", f"/v1/apps/{APP_ID}/appStoreVersions?limit=10")
+    v = None
+    for x in vers.get("data", []):
+        a = x.get("attributes", {})
+        print("version", x["id"], a.get("versionString"), a.get("appStoreState"),
+              a.get("releaseType"))
+        if a.get("appStoreState") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED",
+                                      "REJECTED", "METADATA_REJECTED"):
+            v = x
+    assert v, "no editable version"
+    s, locs = asc("GET", f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations?limit=50")
+    out = {}
+    for l in locs.get("data", []):
+        out[l["attributes"]["locale"]] = l["id"]
+        print("loc", l["attributes"]["locale"], l["id"])
+    return v["id"], out
+
+def products():
+    subs, iaps = [], []
+    s, groups = asc("GET", f"/v1/apps/{APP_ID}/subscriptionGroups?include=subscriptions&limit=50")
+    for inc in groups.get("included", []):
+        if inc.get("type") == "subscriptions":
+            subs.append(inc)
+            print("sub", inc["id"], inc["attributes"].get("productId"),
+                  inc["attributes"].get("state"))
+    s, d = asc("GET", f"/v1/apps/{APP_ID}/inAppPurchasesV2?limit=50")
+    for i in d.get("data", []):
+        iaps.append(i)
+        print("iap", i["id"], i["attributes"].get("productId"), i["attributes"].get("state"))
+    return subs, iaps
+
+def probe():
+    vid, locs = version_and_locs()
+    for locale, lid in locs.items():
+        s, sets = asc("GET", f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets?limit=50")
+        print("screenshotSets", locale, s,
+              [(x["id"], x["attributes"].get("screenshotDisplayType")) for x in sets.get("data", [])],
+              sets if s >= 400 else "")
+        s, pl = asc("GET", f"/v1/appStoreVersionLocalizations/{lid}/placements?limit=200")
+        print("placements", locale, s, len(pl.get("data", [])),
+              [(x["attributes"].get("placementType"), x["attributes"].get("placementGroup"),
+                x["attributes"].get("state")) for x in pl.get("data", [])][:20],
+              pl if s >= 400 else "")
+    s, lib = asc("GET", f"/v1/apps/{APP_ID}/assetLibrary")
+    print("assetLibrary", s, json.dumps(lib)[:400])
+    s, ref = asc("GET", "/v1/appAssetLibraryRefData")
+    print("refData", s, list(ref.keys()))
+    txt = json.dumps(ref)
+    print("refData len", len(txt))
+    # print fragments around screenshot/creative placement types
+    for kw in ["APP_SCREENSHOT", "PRODUCT_PAGE_HEADER_ASSET", "APP_STORE_SEARCH_RESULTS_ASSET",
+               "1320", "1179", "2064", "CREATIVE_ASSETS"]:
+        i = 0; n = 0
+        while n < 3:
+            i = txt.find(kw, i)
+            if i < 0: break
+            print("REF", kw, txt[max(0, i-250):i+350]); i += len(kw); n += 1
+    subs, iaps = products()
+    for p in subs:
+        s, d = asc("GET", f"/v1/subscriptions/{p['id']}/appStoreReviewScreenshot")
+        print("sub reviewShot", p["attributes"].get("productId"), s, bool(d.get("data")))
+    for p in iaps:
+        s, d = asc("GET", f"/v2/inAppPurchases/{p['id']}/appStoreReviewScreenshot")
+        print("iap reviewShot", p["attributes"].get("productId"), s, bool(d.get("data")))
+
+if MODE == "probe": probe()
+elif MODE == "play": play_images()
+elif MODE == "play-send": play_send()
+elif MODE == "readback": play_readback(); probe()
+else: print("unknown MODE", MODE); sys.exit(2)
