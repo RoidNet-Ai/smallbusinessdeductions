@@ -21,7 +21,6 @@ import 'package:smallbusinessdeductions/features/log_page.dart';
 import 'package:smallbusinessdeductions/features/paywall_page.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
 import 'package:smallbusinessdeductions/main.dart';
-import 'package:smallbusinessdeductions/features/deduction_flow.dart';
 
 Future<void> _fonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];

@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smallbusinessdeductions/content/library.dart';
 import 'package:smallbusinessdeductions/content/not_deductible.dart';
-import 'package:smallbusinessdeductions/core/billing.dart';
 
 /// Every number a person can read has to agree with what the app holds.
 void main() {
