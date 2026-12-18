@@ -66,13 +66,13 @@ def summarize(kind, item):
             f"/v1/subscriptions/{pid}/prices?limit=200"
             "&include=subscriptionPricePoint")
         s_loc, loc = call(f"/v1/subscriptions/{pid}/subscriptionLocalizations?limit=50")
-        s_av, av = call(f"/v1/subscriptions/{pid}/subscriptionAvailability")
+        s_av, av = call(f"/v1/subscriptions/{pid}/subscriptionAvailability?include=availableTerritories")
         s_shot, shot = call(f"/v1/subscriptions/{pid}/appStoreReviewScreenshot")
         territories = []
         if s_av == 200:
             rel = (av.get("data", {}).get("relationships", {})
                    .get("availableTerritories", {}).get("data", []))
-            territories = rel
+            territories = rel or av.get("included", [])
         price_rows = prices.get("data", []) if s_prices == 200 else []
         included = {i["id"]: i for i in prices.get("included", [])} \
             if s_prices == 200 else {}
@@ -111,12 +111,13 @@ def summarize(kind, item):
             f"/v2/inAppPurchases/{pid}/iapPriceSchedule"
             "?include=manualPrices,automaticPrices")
         s_loc, loc = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseLocalizations?limit=50")
-        s_av, av = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseAvailability")
+        s_av, av = call(f"/v2/inAppPurchases/{pid}/inAppPurchaseAvailability?include=availableTerritories")
         s_shot, shot = call(f"/v2/inAppPurchases/{pid}/appStoreReviewScreenshot")
         territories = []
         if s_av == 200:
             territories = (av.get("data", {}).get("relationships", {})
-                           .get("availableTerritories", {}).get("data", []))
+                           .get("availableTerritories", {}).get("data", [])
+                           or av.get("included", []))
         print(json.dumps({
             "kind": kind, "id": pid, "productId": product_id, "state": state,
             "inAppPurchaseType": attrs.get("inAppPurchaseType"),
