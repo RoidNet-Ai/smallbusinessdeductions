@@ -31,7 +31,7 @@ void main() {
 
   setUpAll(() async {
     await _loadFont('MaterialIcons', [
-      '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      '${Platform.environment['FLUTTER_ROOT'] ?? '/tmp/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     ]);
     await _loadFont('Fraunces', ['assets/fonts/Fraunces-Variable.ttf']);
     await _loadFont('Almarai', [

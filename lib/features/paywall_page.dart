@@ -218,8 +218,8 @@ class _PaywallPageState extends State<PaywallPage> {
               height: 1.5,
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          Wrap(
+            alignment: WrapAlignment.center,
             children: [
               TextButton(
                 onPressed: () => launchUrl(
