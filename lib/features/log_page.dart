@@ -9,6 +9,7 @@ import '../content/library.dart';
 import '../core/app_config.dart';
 import '../core/pdf_export.dart';
 import '../core/receipts.dart';
+import '../core/review_prompt.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../models.dart';
@@ -373,16 +374,22 @@ class _LogPageState extends State<LogPage> {
               if (expenses.isNotEmpty) ...[
                 const SizedBox(width: 10),
                 OutlinedButton.icon(
-                  onPressed: () => SharePlus.instance.share(
-                    ShareParams(
-                      text: expensesToCsv(
+                  onPressed: () async {
+                    final result = await SharePlus.instance.share(
+                      ShareParams(
+                        text: expensesToCsv(
                         expenses,
                         allGroups,
                         s.isAr,
                       ),
-                      subject: 'expenses.csv',
-                    ),
-                  ),
+                        subject: 'expenses.csv',
+                      ),
+                    );
+                    // Value moment: the export for the accountant is done.
+                    if (result.status == ShareResultStatus.success) {
+                      await maybeAskReviewAfterValueMoment();
+                    }
+                  },
                   icon: const Icon(Icons.ios_share, size: 20),
                   label: Text(s['exportCsv']),
                 ),
@@ -392,8 +399,9 @@ class _LogPageState extends State<LogPage> {
           if (expenses.isNotEmpty) ...[
             const SizedBox(height: 10),
             OutlinedButton.icon(
-              onPressed: () => SharePlus.instance.share(
-                ShareParams(
+              onPressed: () async {
+                final result = await SharePlus.instance.share(
+                  ShareParams(
                   files: [
                     XFile.fromData(
                       expensesToPdf(expenses, allGroups),
@@ -401,9 +409,14 @@ class _LogPageState extends State<LogPage> {
                       mimeType: 'application/pdf',
                     ),
                   ],
-                  subject: 'expenses.pdf',
-                ),
-              ),
+                    subject: 'expenses.pdf',
+                  ),
+                );
+                // Value moment: the export for the accountant is done.
+                if (result.status == ShareResultStatus.success) {
+                  await maybeAskReviewAfterValueMoment();
+                }
+              },
               icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
               label: Text(s['exportPdf']),
             ),
