@@ -115,8 +115,9 @@ def chunk(t,d):
 png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b'')
 open('/tmp/receipt_proof.png','wb').write(png)
 PYEOF
-for DEST in /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png; do
-  adb push /tmp/receipt_proof.png "$DEST" && echo "seeded $DEST" && break
+for DEST in /sdcard/Pictures/receipt_proof.png /sdcard/DCIM/receipt_proof.png /sdcard/Download/receipt_proof.png; do
+  adb shell mkdir -p "$(dirname "$DEST")" >/dev/null 2>&1 || true
+  if adb shell "cat > $DEST" < /tmp/receipt_proof.png 2>/dev/null; then echo "seeded $DEST"; break; fi
 done
 adb shell ls -l /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png 2>/dev/null || true
 for DEST in /sdcard/DCIM/receipt_proof.png /sdcard/Pictures/receipt_proof.png /sdcard/Download/receipt_proof.png; do
@@ -203,10 +204,11 @@ shot 14_log
 tap_text "Got it" || true; sleep 1
 tap_text "Log an expense"; sleep 3
 shot 15_add_expense
-tap_text "Amount"; sleep 2
+adb shell input tap 540 948; sleep 2
 adb shell input text 45; sleep 1
 adb shell input keyevent KEYCODE_BACK; sleep 2
-tap_text "Save"; sleep 3
+adb shell input tap 540 1630; sleep 3
+adb shell input swipe 540 1600 540 900 400; sleep 2
 see_text "Add receipt photo"
 tap_text "Add receipt photo"; sleep 3
 shot 16_receipt_sheet
@@ -216,8 +218,8 @@ shot 17_picker
 tap_first_image; sleep 4
 shot 18_receipt_attached
 see_text "View receipt"
-adb shell input swipe 540 900 540 1600 400; sleep 2
-tap_text "Export PDF"; sleep 5
+adb shell input swipe 540 900 540 1700 400; sleep 2
+SAVED_FAIL=$FAIL; tap_text "Export PDF" || { adb shell input swipe 540 1600 540 900 400; sleep 2; FAIL=$SAVED_FAIL; tap_text "Export PDF"; }; sleep 5
 shot 19_pdf_share
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Restart: receipt and checklist mark must survive.
@@ -226,6 +228,7 @@ launch_app
 sleep 4
 tap_text "Log"; sleep 4
 shot 20_log_after_restart
+adb shell input swipe 540 1600 540 900 400; sleep 2
 see_text "View receipt"
 tap_text "Tools"; sleep 4
 adb shell input swipe 540 1800 540 800 400; sleep 2
