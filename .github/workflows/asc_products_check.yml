@@ -3,6 +3,9 @@ name: ASC products check (manual)
 # Live read of the four Apple products (state, prices, localizations,
 # availability, review screenshot presence). Summary only in the log.
 on:
+  push:
+    branches: [feat/practical-tools-1.1.0]
+    paths: ['.github/workflows/asc_products_check.yml', 'tools/asc_products_check.py']
   workflow_dispatch:
 
 permissions:
