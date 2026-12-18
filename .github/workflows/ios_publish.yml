@@ -18,6 +18,11 @@ on:
         required: true
         default: false
         type: boolean
+      upload_ipa:
+        description: 'Upload IPA first (false when build already uploaded)'
+        required: false
+        default: true
+        type: boolean
 permissions:
   contents: read
   actions: read
@@ -40,6 +45,7 @@ jobs:
           run-id: ${{ inputs.ios_build_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload IPA to App Store Connect
+        if: inputs.upload_ipa
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
