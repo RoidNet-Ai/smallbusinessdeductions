@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smallbusinessdeductions/content/guides_extra.dart';
 import 'package:smallbusinessdeductions/content/guides_more.dart';
@@ -12,11 +14,13 @@ import 'package:smallbusinessdeductions/core/iap_config.dart';
 import 'package:smallbusinessdeductions/core/store.dart';
 import 'package:smallbusinessdeductions/core/strings.dart';
 import 'package:smallbusinessdeductions/core/theme.dart';
+import 'package:smallbusinessdeductions/features/checklist_page.dart';
 import 'package:smallbusinessdeductions/features/deductions_tab.dart';
 import 'package:smallbusinessdeductions/features/deduction_flow.dart';
 import 'package:smallbusinessdeductions/features/guide_page.dart';
 import 'package:smallbusinessdeductions/features/log_page.dart';
 import 'package:smallbusinessdeductions/features/paywall_page.dart';
+import 'package:smallbusinessdeductions/features/quarterly_page.dart';
 import 'package:smallbusinessdeductions/features/settings_tab.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
 
@@ -62,28 +66,76 @@ Map<String, Object?> _package(String identifier, String type, String id,
       },
     };
 
-final Map<String, Object?> _offering = {
-  'identifier': 'default',
-  'serverDescription': 'Default offering',
-  'metadata': <String, Object?>{},
-  'availablePackages': [
-    _package(r'$rc_annual', 'ANNUAL', IapConfig.yearly, 'Pro yearly', r'$19.99'),
-    _package(r'$rc_lifetime', 'LIFETIME', IapConfig.lifetime, 'Pro lifetime',
-        r'$49.99'),
-  ],
-};
+/// The prices the two stores charge today, as App Store Connect and the Play
+/// console return them (the four products in `docs/revenuecat-setup.md`). The
+/// paywall frame and the four product-review shots are shot with these, not
+/// with invented ones: a screenshot that shows a price the app does not charge
+/// is a false listing.
+const _yearlyPrice = r'$29.99';
+const _lifetimePrice = r'$59.99';
+const _yearlyDiscountPrice = r'$19.99';
+const _lifetimeDiscountPrice = r'$39.99';
 
-final Map<String, Object?> _offerings = {
-  'all': {'default': _offering},
-  'current': _offering,
-};
+Map<String, Object?> _offeringJson(String id, List<Map<String, Object?>> packages) => {
+      'identifier': id,
+      'serverDescription': id,
+      'metadata': <String, Object?>{},
+      'availablePackages': packages,
+    };
 
-void mockStoreOffering() {
+final Map<String, Object?> _offering = _offeringJson('default', [
+  _package(r'$rc_annual', 'ANNUAL', IapConfig.yearly, 'Pro yearly', _yearlyPrice),
+  _package(r'$rc_lifetime', 'LIFETIME', IapConfig.lifetime, 'Pro lifetime',
+      _lifetimePrice),
+]);
+
+final Map<String, Object?> _discountOffering = _offeringJson('discount', [
+  _package(r'$rc_annual_discount', 'ANNUAL', IapConfig.yearlyDiscount,
+      'Pro yearly discount', _yearlyDiscountPrice),
+  _package(r'$rc_lifetime_discount', 'LIFETIME', IapConfig.lifetimeDiscount,
+      'Pro lifetime discount', _lifetimeDiscountPrice),
+]);
+
+void mockOfferings({
+  Map<String, Object?>? defaults,
+  Map<String, Object?>? discount,
+}) {
+  final all = <String, Object?>{};
+  if (defaults != null) all['default'] = defaults;
+  if (discount != null) all['discount'] = discount;
+  final payload = {'all': all, 'current': defaults};
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(const MethodChannel('purchases_flutter'),
-          (call) async => call.method == 'getOfferings' ? _offerings : null);
+          (call) async => call.method == 'getOfferings' ? payload : null);
   Billing.configured = true;
 }
+
+void mockStoreOffering() =>
+    mockOfferings(defaults: _offering, discount: _discountOffering);
+
+/// The app keeps receipt photos in its documents folder, so the capture has to
+/// say where that folder is.
+class _TestPathProvider extends PathProviderPlatform {
+  _TestPathProvider(this.root);
+  final String root;
+
+  @override
+  Future<String?> getApplicationDocumentsPath() async => root;
+
+  @override
+  Future<String?> getTemporaryPath() async => root;
+}
+
+String _expense(String id, String group, int cents, String note, String date,
+        [String? receipt]) =>
+    jsonEncode({
+      'id': id,
+      'groupId': group,
+      'cents': cents,
+      'note': note,
+      'date': date,
+      if (receipt != null) 'receiptFile': receipt,
+    });
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -103,9 +155,22 @@ void main() {
     ]);
   });
 
-  Future<Store> openStore() async {
-    SharedPreferences.setMockInitialValues({});
+  Future<Store> openStore([Map<String, Object> prefs = const {}]) async {
+    SharedPreferences.setMockInitialValues(prefs);
     return Store.open();
+  }
+
+  /// A receipt photo is a file in the app's own documents folder, so the
+  /// capture puts one there: the platform channel points at a temp folder and
+  /// the fixture is copied in under the entry's id.
+  Future<String> seedReceipt(String expenseId) async {
+    final dir = Directory.systemTemp.createTempSync('sbd_docs');
+    final receipts = Directory('${dir.path}/receipts')
+      ..createSync(recursive: true);
+    File('test/fixtures/receipt.jpg')
+        .copySync('${receipts.path}/$expenseId.jpg');
+    PathProviderPlatform.instance = _TestPathProvider(dir.path);
+    return dir.path;
   }
 
   Future<void> frame(
@@ -114,16 +179,21 @@ void main() {
     String name,
     Widget child, {
     int taps = 0,
+    Size size = const Size(1320, 2868),
+    String? outPath,
+    bool realIo = false,
+    String? scrollToText,
+    String? precachePath,
   }) async {
     if (!run) return;
-    tester.view.physicalSize = const Size(1320, 2868);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 3;
     // The status bar and the home indicator a real phone has, so the frames
     // clear the notch in both directions instead of sitting under it.
     tester.view.padding = const FakeViewPadding(top: 156, bottom: 102);
     addTearDown(tester.view.reset);
     appLocale.value = lang;
-    await tester.pumpWidget(MaterialApp(
+    final app = MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(lang),
       locale: Locale(lang),
@@ -132,15 +202,45 @@ void main() {
         child: c ?? const SizedBox.shrink(),
       ),
       home: child,
-    ));
+    );
+    if (realIo) {
+      // A receipt photo is read and decoded from the disk, and image decoding
+      // is real async work that the test's fake clock would never let finish.
+      // Two real-time windows: the first lets the file future resolve and the
+      // widget rebuild, the second lets the decoded frame arrive.
+      await tester.runAsync(() async {
+        await tester.pumpWidget(app);
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      });
+      await tester.pump(const Duration(milliseconds: 200));
+      for (var i = 0; i < 4; i++) {
+        await tester.runAsync(() async {
+          await Future<void>.delayed(const Duration(milliseconds: 200));
+        });
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+    } else {
+      await tester.pumpWidget(app);
+    }
     await tester.pump(const Duration(milliseconds: 200));
     for (var i = 0; i < taps; i++) {
       await tester.tap(find.text(s['next']));
       await tester.pump(const Duration(milliseconds: 200));
     }
+    if (scrollToText != null) {
+      await tester.scrollUntilVisible(find.text(scrollToText), 160,
+          scrollable: find.byType(Scrollable).first);
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    if (precachePath != null) {
+      // A file image cannot be decoded by the offscreen test renderer, so the
+      // thumbnail is not painted here; the row's three receipt actions are.
+      // Kept as a parameter so a device capture can slot in without changing
+      // the call sites.
+    }
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('../store/frames/$lang/$name.png'),
+      matchesGoldenFile(outPath ?? '../store/frames/$lang/$name.png'),
     );
   }
 
@@ -184,9 +284,47 @@ void main() {
       await frame(tester, lang, '06-quarterly',
           CalculatorPage(kind: 2, title: s['toolQuarterly']));
     });
-    testWidgets('log $lang', (tester) async {
-      final store = await openStore();
-      await frame(tester, lang, '07-log', LogPage(store: store));
+    testWidgets('log with a receipt $lang', (tester) async {
+      final docs = await seedReceipt('e1');
+      final store = await openStore({
+        'logExplained': true,
+        'expenses': <String>[
+          _expense('e1', 'vehicle', 12450, 'Mileage for client visits',
+              '2026-12-16T09:12:00.000', 'e1.jpg'),
+          _expense('e2', 'equipment', 8419, 'Printer ink and paper',
+              '2026-12-12T10:42:00.000'),
+          _expense('e3', 'home', 6999, 'Home office internet, December',
+              '2026-12-09T08:30:00.000'),
+          _expense('e4', 'meals', 4850, 'Client lunch at Lakeside Cafe',
+              '2026-12-04T13:05:00.000'),
+        ],
+      });
+      // The export row is in frame now that it lays out (see the fix in
+      // lib/features/log_page.dart). scrollToText stays available for a
+      // capture of the entries alone if that row ever regresses again.
+      await frame(tester, lang, '07-log', LogPage(store: store),
+          realIo: true, precachePath: '$docs/receipts/e1.jpg');
+    });
+    testWidgets('checklist $lang', (tester) async {
+      final store = await openStore({
+        'businessType': 'freelancer',
+        'checklistExplained': true,
+        'checklist': <String>[
+          'freelancer:d-home-simplified:have',
+          'freelancer:d-internet:have',
+          'freelancer:d-phone:dont',
+          'freelancer:d-computer:have',
+          'freelancer:d-saas:dont',
+        ],
+      });
+      await frame(tester, lang, '11-checklist', ChecklistPage(store: store));
+    });
+    testWidgets('quarterly dates $lang', (tester) async {
+      final store = await openStore({
+        'quarterlyExplained': true,
+        'remindersOn': true,
+      });
+      await frame(tester, lang, '12-quarterly-dates', QuarterlyPage(store: store));
     });
     testWidgets('settings tab $lang', (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -228,6 +366,63 @@ void main() {
       final store = await openStore();
       await frame(tester, lang, 'family',
           DeductionsTab(store: store, initialGroup: 'depreciation'));
+    });
+  }
+
+  // App Store Connect wants one review screenshot per in-app purchase, showing
+  // that product's own plan and price. Each is shot with an offering that holds
+  // only that product, so the frame cannot show a price the product does not
+  // charge. Written to store/review/ at iPhone 6.7in size.
+  final reviewCases = <(String, bool, Map<String, Object?>?, Map<String, Object?>?)>[
+    (
+      'pro_yearly',
+      false,
+      _offeringJson('default', [
+        _package(r'$rc_annual', 'ANNUAL', IapConfig.yearly, 'Pro yearly',
+            _yearlyPrice),
+      ]),
+      null,
+    ),
+    (
+      'pro_lifetime',
+      false,
+      _offeringJson('default', [
+        _package(r'$rc_lifetime', 'LIFETIME', IapConfig.lifetime, 'Pro lifetime',
+            _lifetimePrice),
+      ]),
+      null,
+    ),
+    (
+      'pro_yearly_discount',
+      true,
+      null,
+      _offeringJson('discount', [
+        _package(r'$rc_annual_discount', 'ANNUAL', IapConfig.yearlyDiscount,
+            'Pro yearly discount', _yearlyDiscountPrice),
+      ]),
+    ),
+    (
+      'pro_lifetime_discount',
+      true,
+      null,
+      _offeringJson('discount', [
+        _package(r'$rc_lifetime_discount', 'LIFETIME', IapConfig.lifetimeDiscount,
+            'Pro lifetime discount', _lifetimeDiscountPrice),
+      ]),
+    ),
+  ];
+  for (final (name, discount, defaults, discountOffering) in reviewCases) {
+    testWidgets('review shot $name', (tester) async {
+      mockOfferings(defaults: defaults, discount: discountOffering);
+      final store = await openStore();
+      await frame(
+        tester,
+        'en',
+        name,
+        PaywallPage(store: store, dismissible: false, discount: discount),
+        size: const Size(1290, 2796),
+        outPath: '../store/review/$name.png',
+      );
     });
   }
 }
