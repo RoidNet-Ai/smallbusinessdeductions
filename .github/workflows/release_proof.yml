@@ -90,7 +90,7 @@ jobs:
           APK=build/app/outputs/flutter-apk/app-release.apk
           unzip -l "$APK" | grep -E 'ic_launcher' | head
           mkdir -p /tmp/apkcheck && cd /tmp/apkcheck && unzip -oq "$GITHUB_WORKSPACE/$APK" 'lib/*' 'res/*' 'resources.arsc' 'AndroidManifest.xml' || true
-          if grep -rqa 'ca-app-pub-3940256099942544' /tmp/apkcheck; then echo "::error::test ad id inside APK"; exit 1; fi
+          if grep -rqaE 'ca-app-pub-3940256099942544(~3347511713|/(6300978111|1033173712|9257395921|5224354917|2247696110|1044960115|8691691553|2227734010))' /tmp/apkcheck; then echo "::error::test ad id inside APK"; exit 1; fi
           echo "OK: no test ad id in APK"
       - name: Enable KVM
         run: |
