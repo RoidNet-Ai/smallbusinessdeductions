@@ -191,7 +191,7 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
-elif MODE in ("asc", "probe2", "probe3", "fix-subs", "asc-submit"): pass
+elif MODE in ("asc", "probe2", "probe3", "fix-subs", "asc-submit", "fix-version"): pass
 else: print("unknown MODE", MODE); sys.exit(2)
 
 # ---------- ASC upload (appended; MODE=asc handled below) ----------
@@ -440,3 +440,47 @@ if MODE == "asc-submit":
     os.environ["BUILD_NUMBER"] = "6"
     exec(compile(open("tools/asc_submit.py").read(), "tools/asc_submit.py", "exec"),
          {"__name__": "__main__"})
+
+def fix_version():
+    vid, locs = version_and_locs()
+    for label, path in [
+        ("appDataUsages", f"/v1/apps/{APP_ID}/appDataUsages?limit=50"),
+        ("appPriceSchedule", f"/v1/apps/{APP_ID}/appPriceSchedule?include=baseTerritory,manualPrices,automaticPrices"),
+        ("appInfos", f"/v1/apps/{APP_ID}/appInfos?limit=10"),
+        ("compliance", f"/v1/apps/{APP_ID}/complianceForms?limit=50"),
+        ("builds", f"/v1/builds?filter[app]={APP_ID}&limit=10&sort=-uploadedDate"),
+    ]:
+        s, d = asc("GET", path)
+        print(label, s, json.dumps(d)[:900], flush=True)
+    # encryption declaration on build 6
+    s, builds = asc("GET", f"/v1/builds?filter[app]={APP_ID}&limit=10&sort=-uploadedDate")
+    for b in builds.get("data", []):
+        if b["attributes"].get("version") == "6":
+            s, d = asc("PATCH", f"/v1/builds/{b['id']}",
+                {"data": {"type": "builds", "id": b["id"],
+                          "attributes": {"usesNonExemptEncryption": False}}})
+            print("build encryption PATCH", s, json.dumps(d)[:400], flush=True)
+    # free app pricing
+    s, pts = asc("GET", f"/v1/apps/{APP_ID}/appPricePoints?filter[territory]=USA&limit=200")
+    free = None
+    for p in pts.get("data", []):
+        if str(p["attributes"].get("customerPrice")) in ("0", "0.0", "0.00"):
+            free = p["id"]
+    print("free price point", s, free, "points", len(pts.get("data", [])))
+    if free:
+        body = {"data": {"type": "appPriceSchedules",
+            "relationships": {
+                "app": {"data": {"type": "apps", "id": APP_ID}},
+                "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+                "manualPrices": {"data": [{"type": "appPrices", "id": "${new-price}"}]}}},
+            "included": [{"type": "appPrices", "id": "${new-price}",
+                "attributes": {"startDate": None},
+                "relationships": {"appPricePoint": {"data": {
+                    "type": "appPricePoints", "id": free}}}}]}
+        s, d = asc("POST", "/v1/appPriceSchedules", body)
+        print("appPriceSchedule POST", s, json.dumps(d)[:600], flush=True)
+    s, d = asc("GET", f"/v1/apps/{APP_ID}/appPriceSchedule?include=baseTerritory,manualPrices")
+    print("appPriceSchedule readback", s, json.dumps(d)[:600])
+
+if MODE == "fix-version":
+    fix_version()
