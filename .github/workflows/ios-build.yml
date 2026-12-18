@@ -8,7 +8,7 @@ name: iOS build
 #   * AdMob ids arrive from repo secrets/vars as dart-defines; the
 #     ADMOB_APP_ID build setting (Google test id in the project) is
 #     replaced with the real iOS app id and the build fails without it.
-#   * Marketing version 1.1.0, build 5 (pubspec 1.1.0+5).
+#   * Marketing version 1.1.0, build 6 (pubspec 1.1.0+6).
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '5'
+        default: '6'
 
 permissions:
   contents: read
