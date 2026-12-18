@@ -50,7 +50,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
       for (final g in allGroups) (g.id, g.name(isAr)),
     ];
     return Scaffold(
-      body: SafeArea(
+      body: PageBody(child: SafeArea(
         bottom: false,
         child: ValueListenableBuilder<bool>(
           valueListenable: Billing.isPro,
@@ -222,7 +222,7 @@ class _DeductionsTabState extends State<DeductionsTab> {
             );
           },
         ),
-      ),
+      )),
     );
   }
 }

@@ -55,7 +55,7 @@ class _ChecklistPageState extends State<ChecklistPage> {
     final answered = items.where((d) => marks.containsKey(d.id)).length;
     return Scaffold(
       appBar: AppBar(title: Text(s['toolChecklist'])),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           Text(
@@ -213,7 +213,7 @@ class _ChecklistPageState extends State<ChecklistPage> {
           const SizedBox(height: 10),
           NoteBox(s.disclaimerText),
         ],
-      ),
+      )),
     );
   }
 }

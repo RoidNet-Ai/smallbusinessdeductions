@@ -25,6 +25,9 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # The store-capture tests point the app's documents folder at a temp
+  # directory, so the platform interface is a direct test dependency.
+  path_provider_platform_interface: ^2.1.2
 
 flutter:
   uses-material-design: true

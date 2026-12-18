@@ -46,7 +46,7 @@ class _QuarterlyPageState extends State<QuarterlyPage> {
     final next = upcoming.first;
     return Scaffold(
       appBar: AppBar(title: Text(s['toolQuarterlyDates'])),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           Text(
@@ -151,7 +151,7 @@ class _QuarterlyPageState extends State<QuarterlyPage> {
           const SizedBox(height: 16),
           NoteBox(s.disclaimerText),
         ],
-      ),
+      )),
     );
   }
 }

@@ -294,7 +294,7 @@ class _LogPageState extends State<LogPage> {
     final totals = widget.store.totalsByGroup;
     return Scaffold(
       appBar: AppBar(title: Text(s['homeLetters'])),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           SceneArt(Scene.log, height: 150, radius: 20),
@@ -538,7 +538,7 @@ class _LogPageState extends State<LogPage> {
           const SizedBox(height: 10),
           NoteBox(s.disclaimerText),
         ],
-      ),
+      )),
     );
   }
 }

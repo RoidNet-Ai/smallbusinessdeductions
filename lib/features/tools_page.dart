@@ -29,7 +29,7 @@ class ToolsPage extends StatelessWidget {
       (5, s['toolQuarterlyDates'], Scene.taxes),
     ];
     return Scaffold(
-      body: SafeArea(
+      body: PageBody(child: SafeArea(
         bottom: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
@@ -121,7 +121,7 @@ class ToolsPage extends StatelessWidget {
             NoteBox(s.disclaimerText),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -238,7 +238,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     }
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
         children: [
           ...fields,
@@ -279,7 +279,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
           const SizedBox(height: 18),
           NoteBox(s.disclaimerText),
         ],
-      ),
+      )),
     );
   }
 

@@ -35,7 +35,7 @@ class GuidePage extends StatelessWidget {
         : (paragraphs.length > 5 ? 3 : paragraphs.length - 1);
     return Scaffold(
       appBar: AppBar(title: Text(s['guideTitle'])),
-      body: ListView(
+      body: PageBody(child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
         children: [
           SceneArt(sceneForGuide(guide.id), height: 168, radius: 20),
@@ -84,7 +84,7 @@ class GuidePage extends StatelessWidget {
           const SizedBox(height: 6),
           NoteBox(s.disclaimerText),
         ],
-      ),
+      )),
     );
   }
 }
