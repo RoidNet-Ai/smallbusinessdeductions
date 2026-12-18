@@ -191,7 +191,7 @@ if MODE == "probe": probe()
 elif MODE == "play": play_images()
 elif MODE == "play-send": play_send()
 elif MODE == "readback": play_readback(); probe()
-elif MODE in ("asc", "probe2", "probe3", "fix-subs"): pass
+elif MODE in ("asc", "probe2", "probe3", "fix-subs", "asc-submit"): pass
 else: print("unknown MODE", MODE); sys.exit(2)
 
 # ---------- ASC upload (appended; MODE=asc handled below) ----------
@@ -434,3 +434,9 @@ def fix_subs():
 
 if MODE == "fix-subs":
     fix_subs()
+
+if MODE == "asc-submit":
+    os.environ["SUBMIT"] = "true"
+    os.environ["BUILD_NUMBER"] = "6"
+    exec(compile(open("tools/asc_submit.py").read(), "tools/asc_submit.py", "exec"),
+         {"__name__": "__main__"})
