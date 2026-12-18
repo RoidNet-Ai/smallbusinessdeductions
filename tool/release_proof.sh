@@ -68,13 +68,17 @@ see_text "lower price"
 tap_text "Not now"; sleep 4
 shot 05_home
 see_text "Deductions"
-see_text "152"
 adb shell input swipe 540 1800 540 700 400; sleep 2
 shot 06_home_scroll
 see_text "Open one locked"
 adb shell input swipe 540 700 540 1800 400; sleep 2
-# Open a free deduction from the top of the list.
-tap_text "Free"; sleep 4
+# Open a free deduction: filter to the first category, scroll to its
+# list and tap the first tile (free slice of every family is open).
+tap_text "Vehicle and mileage"; sleep 3
+adb shell input swipe 540 1900 540 600 400; sleep 2
+adb shell input swipe 540 1900 540 600 400; sleep 2
+shot 06b_category_list
+adb shell input tap 540 1100; sleep 4
 shot 07_free_deduction
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Settings tab (bottom bar, last destination).

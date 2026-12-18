@@ -27,9 +27,11 @@ Future<void> showPaywall(
       builder: (_) => PaywallPage(store: store, dismissible: true),
     ),
   );
-  if (Billing.isPro.value) return;
-  final discount = await Billing.discountPackages();
-  if (discount.isEmpty || !context.mounted) return;
+  if (Billing.isPro.value || !context.mounted) return;
+  // Owner rule: closing the first paywall always shows the discount
+  // offer. Its real discount products/prices load from the store; when
+  // the store is unreachable the page says so, like the first paywall,
+  // instead of silently skipping the offer.
   await navigator.push(
     MaterialPageRoute(
       fullscreenDialog: true,
