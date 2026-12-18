@@ -154,7 +154,8 @@ adb shell input tap 540 1100; sleep 4
 shot 07_free_deduction
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Tools tab: checklist by business type.
-adb shell input tap 405 2260; sleep 4
+launch_app
+tap_text "Tools"; sleep 4
 shot 08_tools
 adb shell input swipe 540 1800 540 800 400; sleep 2
 tap_text "Checklist for your business"; sleep 4
@@ -193,7 +194,8 @@ if grep -q 'checked="true"' "$OUT/ui.xml"; then echo "OK: reminder switch on"; e
 shot 13_reminder_on
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Log tab: add an expense, attach a receipt photo from the gallery.
-adb shell input tap 675 2260; sleep 4
+launch_app
+tap_text "Log"; sleep 4
 shot 14_log
 tap_text "Got it" || true; sleep 1
 tap_text "Log an expense"; sleep 3
@@ -219,17 +221,18 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell am force-stop "$PKG"; sleep 2
 launch_app
 sleep 4
-adb shell input tap 675 2260; sleep 4
+tap_text "Log"; sleep 4
 shot 20_log_after_restart
 see_text "View receipt"
-adb shell input tap 405 2260; sleep 4
+tap_text "Tools"; sleep 4
 adb shell input swipe 540 1800 540 800 400; sleep 2
 tap_text "Checklist for your business"; sleep 4
 see_text "1 of 14 answered"
 shot 21_checklist_after_restart
 adb shell input keyevent KEYCODE_BACK; sleep 3
 # Settings tab: email first in English.
-adb shell input tap 945 2260; sleep 4
+launch_app
+tap_text "Settings"; sleep 4
 shot 22_settings
 see_text "Settings"
 adb shell input swipe 540 1800 540 800 400; sleep 2
