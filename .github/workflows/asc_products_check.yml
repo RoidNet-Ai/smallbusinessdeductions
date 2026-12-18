@@ -1,0 +1,23 @@
+name: ASC products check (manual)
+
+# Live read of the four Apple products (state, prices, localizations,
+# availability, review screenshot presence). Summary only in the log.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography
+      - name: Check Apple products
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: XNCL6YSP92
+          ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+          ASC_APP_ID: "6848825555"
+        run: python3 tools/asc_products_check.py
