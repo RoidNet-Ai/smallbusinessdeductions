@@ -142,7 +142,14 @@ def check_asc():
     avail_id = (avail.get("data") or {}).get("id")
     terr = []
     if avail_id:
-        path = f"/v1/appAvailabilities/{avail_id}/territoryAvailabilities?limit=200"
+        for probe in (f"/v1/appAvailabilities/{avail_id}/territoryAvailabilities?limit=200",
+                      f"/v2/appAvailabilities/{avail_id}/territoryAvailabilities?limit=200",
+                      f"/v1/apps/{APP_ID}/appAvailabilityV2/territoryAvailabilities?limit=200"):
+            ps, pd = asc("GET", probe)
+            print(f"ASC availability probe {probe.split('?')[0]} -> {ps} count={len(pd.get('data', []))} {pd if ps >= 400 else ''}")
+            if ps == 200 and pd.get("data"):
+                terr = pd["data"]; break
+        path = None
         while path:
             s2, page = asc("GET", path)
             terr += page.get("data", [])
@@ -160,6 +167,28 @@ def check_asc():
     info_id = infos2.get("data", [{}])[0].get("id")
     s, age = asc("GET", f"/v1/appInfos/{info_id}/ageRatingDeclaration")
     print(f"ASC ageRating {s} {age.get('data', {}).get('attributes') if s == 200 else age}")
+    if MODE == "apply-texts" and s == 200:
+        attrs = age.get("data", {}).get("attributes", {})
+        if any(v is None for k, v in attrs.items() if k not in ("kidsAgeBand", "gracRatingClassificationNumber", "developerAgeRatingInfoUrl")):
+            none_fields = ["alcoholTobaccoOrDrugUseOrReferences", "contests",
+                "datingAndRelationships", "gamblingSimulated", "gunsOrOtherWeapons",
+                "healthOrWellnessTopics", "medicalOrTreatmentInformation",
+                "messagingAndChat", "parentalControls", "profanityOrCrudeHumor",
+                "sexualContentGraphicAndNudity", "sexualContentOrNudity",
+                "horrorOrFearThemes", "matureOrSuggestiveThemes",
+                "violenceCartoonOrFantasy", "violenceRealisticProlongedGraphicOrSadistic",
+                "violenceRealistic", "advertising", "ageAssurance", "sharedLocation",
+                "socialMedia", "socialMediaAgeRestricted", "userGeneratedContent"]
+            bool_fields = ["gambling", "lootBox", "unrestrictedWebAccess"]
+            payload = {k: "NONE" for k in none_fields}
+            payload.update({k: False for k in bool_fields})
+            aid = age["data"]["id"]
+            ps, pd = asc("PATCH", f"/v1/ageRatingDeclarations/{aid}",
+                         {"data": {"type": "ageRatingDeclarations", "id": aid,
+                                   "attributes": payload}})
+            print(f"ASC PATCH ageRating -> {ps} {pd if ps >= 400 else ''}")
+            s2, back = asc("GET", f"/v1/appInfos/{info_id}/ageRatingDeclaration")
+            print("ASC ageRating readback", back.get("data", {}).get("attributes"))
     s, subs = asc("GET", f"/v1/apps/{APP_ID}/reviewSubmissions?limit=10")
     print(f"ASC reviewSubmissions {s} {[(x['id'], x.get('attributes', {}).get('state')) for x in subs.get('data', [])]}")
     # App Privacy questionnaire has no public ASC API; probe and report honestly.
@@ -284,7 +313,14 @@ def check_rc():
     print(f"RC offerings {s} {[(o.get('id'), o.get('lookup_key'), o.get('is_current')) for o in offs.get('items', [])]}")
     for o in offs.get("items", []):
         s, pkgs = rc(f"/projects/{RC_PROJECT}/offerings/{o['id']}/packages?limit=20")
-        print(f"RC offering {o.get('lookup_key')} packages {s} {[(p.get('lookup_key'), p.get('products') or p.get('product_ids') or sorted(p.keys())) for p in pkgs.get('items', [])]}")
+        print(f"RC offering {o.get('lookup_key')} packages {s} {[(p.get('lookup_key'), p.get('id')) for p in pkgs.get('items', [])]}")
+        for p in pkgs.get("items", []):
+            for probe in (f"/projects/{RC_PROJECT}/packages/{p['id']}/products?limit=20",
+                          f"/projects/{RC_PROJECT}/offerings/{o['id']}/packages/{p['id']}/products?limit=20"):
+                ps, pd = rc(probe)
+                items = pd.get("items", [])
+                print(f"RC package {o.get('lookup_key')}/{p.get('lookup_key')} products probe -> {ps} {[(i.get('store_identifier') or i.get('product_id') or i.get('id')) for i in items]}")
+                if ps == 200: break
 
 if __name__ == "__main__":
     print("MODE", MODE)
