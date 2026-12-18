@@ -44,3 +44,6 @@ April: the quarterly estimate shows what to set aside before the deadline.
 IMPORTANT
 
 This app is general guidance, not tax advice. Rules, caps and rates differ by country and change every year. Check the current figure with the IRS or your accountant before you file. Figures are US federal rules for the 2026 tax year.
+
+Terms of Use (EULA): https://roidnet.com/links/app-terms.html
+Privacy Policy: https://roidnet.com/links/app-privacy.html
