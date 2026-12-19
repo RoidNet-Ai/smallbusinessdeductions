@@ -43,7 +43,7 @@ class FullscreenAds {
     }
     await InterstitialAd.load(
       adUnitId: AdConfig.interstitialUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
           _interstitial = ad;
@@ -59,7 +59,7 @@ class FullscreenAds {
     if (_appOpen != null || !AdConfig.isUsable(AdConfig.appOpenUnitId)) return;
     await AppOpenAd.load(
       adUnitId: AdConfig.appOpenUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;
@@ -78,7 +78,7 @@ class FullscreenAds {
     }
     await RewardedAd.load(
       adUnitId: AdConfig.rewardedUnitId,
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
           _rewarded = ad;

@@ -45,7 +45,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
     final ad = NativeAd(
       adUnitId: AdConfig.nativeUnitId,
       factoryId: 'listTile',
-      request: const AdRequest(),
+      request: const AdRequest(nonPersonalizedAds: true),
       listener: NativeAdListener(
         onAdLoaded: (_) {
           debugPrint('Ads: native loaded');
