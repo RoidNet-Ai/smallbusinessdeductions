@@ -6,9 +6,7 @@
 	<string>Take a photo of a receipt to keep with an expense. The photo stays on this phone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a receipt photo to keep with an expense. The photo stays on this phone.</string>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier is used to show you more relevant ads. You can say no and still use the app with non-personalised ads.</string>
-	<key>GADApplicationIdentifier</key>
+<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<key>SKAdNetworkItems</key>
 	<array>
