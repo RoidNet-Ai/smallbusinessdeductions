@@ -92,9 +92,16 @@ void main() {
       }
     }
 
-    final plist = File('ios/Runner/Info.plist');
-    if (plist.existsSync() && plist.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
-      offenders.add('ios/Runner/Info.plist: NSUserTrackingUsageDescription');
+    for (final path in [
+      'ios/Runner/Info.plist',
+      'ios/Runner/en.lproj/InfoPlist.strings',
+      'ios/Runner/ar.lproj/InfoPlist.strings',
+    ]) {
+      final f = File(path);
+      if (f.existsSync() &&
+          f.readAsStringSync().contains('NSUserTrackingUsageDescription')) {
+        offenders.add('$path: NSUserTrackingUsageDescription');
+      }
     }
 
     final manifest = File('ios/Runner/PrivacyInfo.xcprivacy');
@@ -105,6 +112,42 @@ void main() {
       }
       if (m.contains('NSPrivacyAccessedAPICategoryFileTimestamp')) {
         offenders.add('PrivacyInfo.xcprivacy: FileTimestamp declared, no app reads timestamps');
+      }
+      // Non-personalised ads + RevenueCat = 9 types, all Not Linked,
+      // Tracking No, and no tracking domains (a non-empty domain list
+      // makes Apple report the binary as tracking users).
+      if (!RegExp(r'<key>NSPrivacyTracking</key>\s*<false\s*/>').hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: NSPrivacyTracking is not false');
+      }
+      if (!m.contains('<key>NSPrivacyTrackingDomains</key>') ||
+          !RegExp(r'<key>NSPrivacyTrackingDomains</key>\s*<array\s*/>')
+              .hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: tracking domains not empty');
+      }
+      const expectedTypes = [
+        'NSPrivacyCollectedDataTypeDeviceID',
+        'NSPrivacyCollectedDataTypeAdvertisingData',
+        'NSPrivacyCollectedDataTypeProductInteraction',
+        'NSPrivacyCollectedDataTypeCoarseLocation',
+        'NSPrivacyCollectedDataTypePerformanceData',
+        'NSPrivacyCollectedDataTypeCrashData',
+        'NSPrivacyCollectedDataTypeOtherDiagnosticData',
+        'NSPrivacyCollectedDataTypeUserID',
+        'NSPrivacyCollectedDataTypePurchaseHistory',
+      ];
+      for (final type in expectedTypes) {
+        if (!m.contains('<string>$type</string>')) {
+          offenders.add('PrivacyInfo.xcprivacy: missing $type');
+        }
+      }
+      final collected =
+          RegExp(r'<key>NSPrivacyCollectedDataType</key>').allMatches(m).length;
+      if (collected != 9) {
+        offenders.add('PrivacyInfo.xcprivacy: $collected collected types, want 9');
+      }
+      if (RegExp(r'<key>NSPrivacyCollectedDataType(?:Linked|Tracking)</key>\s*<true\s*/>')
+          .hasMatch(m)) {
+        offenders.add('PrivacyInfo.xcprivacy: a type is Linked or Tracking');
       }
     }
 
