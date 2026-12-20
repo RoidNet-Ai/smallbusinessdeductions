@@ -12,7 +12,7 @@ on:
       build_number:
         description: 'CFBundleVersion to attach (blank: attach none yet)'
         required: false
-        default: '5'
+        default: '7'
       submit:
         description: 'Submit combined review submission (manual release)'
         required: true

@@ -20,7 +20,7 @@ on:
       build_number:
         description: 'CFBundleVersion (build number)'
         required: false
-        default: '6'
+        default: '7'
 
 permissions:
   contents: read
@@ -295,6 +295,24 @@ jobs:
           GAD=$(/usr/libexec/PlistBuddy -c 'Print :GADApplicationIdentifier' "$APP/Info.plist")
           echo "GADApplicationIdentifier=$GAD"
           case "$GAD" in ca-app-pub-3940256099942544*) echo "::error::test AdMob app id in IPA"; exit 1;; ca-app-pub-*) ;; *) echo "::error::bad GADApplicationIdentifier"; exit 1;; esac
+          # No-tracking proof on the exact IPA: no ATT usage string in
+          # Info.plist or localized strings, PrivacyInfo tracking false,
+          # empty tracking domains, exactly 9 Not Linked / Tracking No types.
+          if /usr/libexec/PlistBuddy -c 'Print :NSUserTrackingUsageDescription' "$APP/Info.plist" >/dev/null 2>&1; then echo "::error::NSUserTrackingUsageDescription in IPA Info.plist"; exit 1; fi
+          if grep -rqs 'NSUserTrackingUsageDescription' "$APP"/*.lproj/InfoPlist.strings 2>/dev/null; then echo "::error::NSUserTrackingUsageDescription in IPA localized strings"; exit 1; fi
+          python3 - "$APP/PrivacyInfo.xcprivacy" <<'PYEOF'
+          import plistlib,sys
+          d=plistlib.load(open(sys.argv[1],'rb'))
+          assert d.get('NSPrivacyTracking') is False, d.get('NSPrivacyTracking')
+          assert not d.get('NSPrivacyTrackingDomains'), d.get('NSPrivacyTrackingDomains')
+          types=d.get('NSPrivacyCollectedDataTypes') or []
+          names=sorted(x['NSPrivacyCollectedDataType'] for x in types)
+          print('PrivacyInfo NSPrivacyTracking=false domains=[] types=%d' % len(types))
+          for x in types: print(' ',x['NSPrivacyCollectedDataType'],'linked',x['NSPrivacyCollectedDataTypeLinked'],'tracking',x['NSPrivacyCollectedDataTypeTracking'],x['NSPrivacyCollectedDataTypePurposes'])
+          assert len(types)==9, names
+          assert all(x['NSPrivacyCollectedDataTypeLinked'] is False and x['NSPrivacyCollectedDataTypeTracking'] is False for x in types)
+          print('IPA no-tracking proof OK: no NSUserTrackingUsageDescription, 9 types Not Linked Tracking No')
+          PYEOF
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier|Identifier' || true
           COUNT=$(strings "$APP/Frameworks/App.framework/App" | grep -c 'appl_' || true)
           echo "appl_ occurrences in App binary: $COUNT"
