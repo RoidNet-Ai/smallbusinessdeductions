@@ -64,6 +64,14 @@ if want:
                {"data": {"type": "builds", "id": build["id"]}})
     print("attach build", s, r if s >= 400 else build["id"])
     assert s < 400
+    # Export compliance: no non-exempt encryption. Set on the build via
+    # API (Info.plist carries ITSAppUsesNonExemptEncryption=false too);
+    # without it Apple blocks review with ENTITY_ERROR.ATTRIBUTE.REQUIRED.
+    s, r = asc("PATCH", f"/v1/builds/{build['id']}",
+               {"data": {"type": "builds", "id": build["id"],
+                         "attributes": {"usesNonExemptEncryption": False}}})
+    print("usesNonExemptEncryption false", s, r if s >= 400 else "ok")
+    assert s < 400, r
 s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
            {"data": {"type": "appStoreVersions", "id": vid,
                      "attributes": {"releaseType": "MANUAL"}}})

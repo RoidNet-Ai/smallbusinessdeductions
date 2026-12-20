@@ -6,6 +6,8 @@
 	<string>Take a photo of a receipt to keep with an expense. The photo stays on this phone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a receipt photo to keep with an expense. The photo stays on this phone.</string>
+<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 <key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<key>SKAdNetworkItems</key>
