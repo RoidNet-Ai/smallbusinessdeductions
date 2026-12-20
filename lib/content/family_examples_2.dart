@@ -43,7 +43,7 @@ const Map<String, List<String>> familyExample2 = {
   ],
   'retirement': [
     'Profit of 60,000 with a SEP contribution at 20 percent is 12,000 avoided and deducted, inside the annual cap. The same 12,000 in a personal account would be paid from taxed income, so the order matters: contribute before the tax is worked out.',
-    'ربح 60,000 بمساهمة SEP نسبتها 20 بالمئة يعني 12,000 تُجنب وتُخصم، ضمن السقف السنوي. والمبلغ نفسه في حساب شخصي يُدفع من دخل بعد الضريبة، فالترتيب مهم: ساهم قبل حساب الضريبة.',
+    'ربح 60,000 بمساهمة SEP نسبتها 20 بالمئة يعني 12,000 تُعزل جانباً وتُخصم، ضمن السقف السنوي. والمبلغ نفسه في حساب شخصي يُدفع من دخل بعد الضريبة، فالترتيب مهم: ساهم قبل حساب الضريبة.',
   ],
   'financial': [
     'A 3,000 equipment loan at 9 percent costs about 270 in interest in the first year, and that 270 is the deductible part; the 3,000 itself is the asset. Merchant fees of 2.9 percent on 20,000 of card sales are 580, also deductible, and they are the fee most often left out of the books.',

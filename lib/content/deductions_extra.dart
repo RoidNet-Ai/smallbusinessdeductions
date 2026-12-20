@@ -16,7 +16,7 @@ const List<Deduction> extraDeductions = [
       'Use the business share of eligible registration charges only. Keep penalties and fines out.',
       'احتسب حصة النشاط من رسوم التسجيل المؤهلة فقط. لا تدخل الغرامات أو مخالفات الوقوف.',
       'The registration renewal and the inspection certificate, with the business percentage written on them.',
-      'تجديد التسجيل وشهادة الفحص، ونسبة العمل مكتوبة عليهما.'),
+      'تجديد التسجيل وشهادة الفحص، ونسبة النشاط مكتوبة عليهما.'),
   Deduction('d-equipment-rental', 'equipment', 'Renting equipment', 'استئجار المعدات',
       'A cement mixer, a camera lens, a scissor lift or a projector hired for a job rather than bought.',
       'خلاطة أو عدسة كاميرا أو رافعة أو جهاز عرض يُستأجر لمشروع بدل شرائه.',

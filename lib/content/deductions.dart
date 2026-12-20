@@ -57,7 +57,7 @@ const List<Group> deductionGroups = [
     exampleEn:
         'Profit of 40,000 with a 20 percent SEP contribution is 8,000 set aside and deducted, subject to the annual cap for that year.',
     exampleAr:
-        'ربح 40,000 بمساهمة SEP نسبتها 20 بالمئة يعني 8000 تُجنب وتُخصم، ضمن السقف السنوي لتلك السنة.'),
+        'ربح 40,000 بمساهمة SEP نسبتها 20 بالمئة يعني 8000 تُعزل جانباً وتُخصم، ضمن السقف السنوي لتلك السنة.'),
   Group('financial', 'Bank and finance', 'البنك والتمويل',
     exampleEn:
         'Card processing at 2.4 percent on 80,000 of sales is 1,920 a year, deductible, and usually the largest cost a small business never looks at.',
@@ -142,14 +142,14 @@ const List<Deduction> deductions = [
       'الفواتير وعقد الإيجار أو كشف الرهن وحساب المساحة.'),
   Deduction('d-internet', 'home', 'Business internet', 'الإنترنت التجاري',
       'The work share of the home internet bill.',
-      'حصة العمل من فاتورة الإنترنت المنزلي.',
+      'حصة النشاط من فاتورة الإنترنت المنزلي.',
       'Business percentage only; a second line used only for work can be claimed in full.',
       'بنسبة الاستخدام التجاري فقط؛ والخط الثاني المخصص للعمل يُخصم كاملاً.',
       'Monthly bills and a note of how the percentage was worked out.',
       'الفواتير الشهرية وملاحظة بكيفية احتساب النسبة.'),
   Deduction('d-phone', 'home', 'Business phone', 'الهاتف التجاري',
       'The work share of a mobile or landline bill.',
-      'حصة العمل من فاتورة الهاتف المحمول أو الأرضي.',
+      'حصة النشاط من فاتورة الهاتف المحمول أو الأرضي.',
       'The business percentage; the first line into a home is usually personal.',
       'نسبة الاستخدام التجاري؛ والخط الأول في المنزل يُعد شخصياً عادة.',
       'Bills and a reasonable split, written down once and applied consistently.',

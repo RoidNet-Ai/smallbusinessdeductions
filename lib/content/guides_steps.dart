@@ -11,7 +11,7 @@ const List<Guide> stepGuides = [
     'One purchase, two lives: how to split it',
     'شراء واحد وحياتان: كيف تقسمه',
     'A phone, a car, a room, a laptop: most of what a small business buys is also used by the person who bought it, and only the work share is deductible.',
-    'الهاتف والسيارة والغرفة والحاسوب: معظم ما تشتريه منشأة صغيرة يستخدمه صاحبه أيضاً، والحصة التي تُخصم هي حصة العمل وحدها.',
+    'الهاتف والسيارة والغرفة والحاسوب: معظم ما تشتريه منشأة صغيرة يستخدمه صاحبه أيضاً، والحصة التي تُخصم هي حصة النشاط وحدها.',
     '''Almost nothing a one-person business buys is used only for the business. The phone takes personal calls, the car does the school run, the laptop holds the family photos. The deduction is not the item. It is the share of the item that did the work.
 
 Write the share down before you look at the receipt, and keep the reasoning in the same line as the amount.

@@ -175,7 +175,7 @@ const Map<String, List<String>> deductionMistakes = {
   ],
   'd-bookkeeping': [
     'The mistake: claiming a bookkeeper hired to repair old personal years. The fix: the current business books, and the share of the work that is business.',
-    'الخطأ: خصم محاسب استُؤجر لتصحيح سنوات شخصية قديمة. الصواب: دفاتر النشاط الحالية، وحصة العمل التي تخص النشاط.',
+    'الخطأ: خصم محاسب استُؤجر لتصحيح سنوات شخصية قديمة. الصواب: دفاتر النشاط الحالية، وحصة النشاط التي تخص النشاط.',
   ],
   'd-archive': [
     'The mistake: claiming storage for records kept in a room you already claim as a home office. The fix: only money actually paid out, and not the same space twice.',

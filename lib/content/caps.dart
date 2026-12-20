@@ -16,7 +16,7 @@ class Cap {
 const Map<String, Cap> caps = {
   'd-live-interpreter': Cap(
     'Use the business portion only and check contractor reporting separately for the correct year.',
-    'احتسب حصة العمل فقط، وراجع متطلبات الإبلاغ عن المتعاقدين منفصلةً للسنة الصحيحة.',
+    'احتسب حصة النشاط فقط، وراجع متطلبات الإبلاغ عن المتعاقدين منفصلةً للسنة الصحيحة.',
     'Two business demo sessions at 175 each = 350. A separate 90 personal interpreting session is excluded.',
     'جلستا عرض للعمل بسعر 175 لكل منهما = 350. لا تدخل جلسة ترجمة شخصية منفصلة بقيمة 90.',
   ),
@@ -28,13 +28,13 @@ const Map<String, Cap> caps = {
   ),
   'd-demo-captioning': Cap(
     'Count only business deliverables and any business-use portion you can support with records.',
-    'احتسب مخرجات العمل والأجزاء التجارية التي تستطيع إثباتها بالسجلات فقط.',
+    'احتسب مخرجات العمل والأجزاء المخصصة للنشاط التي تستطيع إثباتها بالسجلات فقط.',
     'Three customer-demo files at 80 each = 240; a 60 transcript for a personal event is left out.',
     '3 ملفات لعروض العملاء بسعر 80 للملف = 240. لا يدخل تفريغ فعالية شخصية بقيمة 60.',
   ),
   'd-test-equipment-rental': Cap(
     'Use the business share only. A refundable security deposit is not a rental charge.',
-    'احتسب حصة العمل فقط. مبلغ التأمين القابل للرد ليس رسم إيجار.',
+    'احتسب حصة النشاط فقط. مبلغ التأمين القابل للرد ليس رسم إيجار.',
     'A sensor rented for 3 business days at 95 per day = 285, excluding a refundable 150 deposit.',
     'استئجار جهاز استشعار لمدة 3 أيام عمل بسعر 95 لليوم = 285، دون تأمين قابل للرد قدره 150.',
   ),
@@ -155,7 +155,7 @@ const Map<String, Cap> caps = {
   ),
   'd-cloud': Cap(
     'No cap, provided the storage holds business files rather than personal photos.',
-    'لا سقف، بشرط أن يخزن الملفات التجارية لا الصور الشخصية.',
+    'لا سقف، بشرط أن يخزن ملفات النشاط لا الصور الشخصية.',
     '2 TB of cloud storage at 10 a month = 120 for the year.',
     'مساحة سحابية 2 تيرابايت بـ10 شهرياً = 120 في السنة.',
   ),
@@ -848,7 +848,7 @@ const Map<String, Cap> caps = {
   ),
   'd-business-visa': Cap(
     'The business part only; a holiday visa or the personal part of a trip is not deductible.',
-    'الجزء التجاري فقط؛ وتأشيرة السياحة أو الجزء الشخصي من الرحلة لا يُخصم.',
+    'حصة النشاط فقط؛ وتأشيرة السياحة أو الجزء الشخصي من الرحلة لا يُخصم.',
     'A 190 business visa and 40 of courier = 230.',
     'تأشيرة عمل 190 و40 ناقلاً = 230.',
   ),
