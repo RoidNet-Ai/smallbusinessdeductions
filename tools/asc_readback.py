@@ -36,13 +36,18 @@ for inc in vers.get("included", []):
     if inc.get("type") == "builds":
         ba = inc.get("attributes", {})
         print("attached build", inc["id"], ba.get("version"), ba.get("processingState"), "usesNonExemptEncryption", ba.get("usesNonExemptEncryption"), "expired", ba.get("expired"))
-for path in (f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities&limit=200",
-             f"/v2/appAvailabilities/{APP_ID}?include=territoryAvailabilities&limit=200"):
-    s, av = asc(path)
-    terr = [i for i in av.get("included", []) if i.get("type") == "territoryAvailabilities"]
-    avail = [t for t in terr if t.get("attributes", {}).get("available")]
-    print("availability", path.split("?")[0], s, "territories", len(terr), "available", len(avail))
-    if s < 400 and terr: break
+s, av = asc(f"/v1/apps/{APP_ID}/appAvailabilityV2")
+av_id = av.get("data", {}).get("id")
+print("availability", s, "id", av_id, av.get("data", {}).get("attributes"))
+terr, path = [], f"/v1/appAvailabilityV2/{av_id}/territoryAvailabilities?limit=200" if av_id else None
+while path:
+    s, page = asc(path)
+    terr += page.get("data", [])
+    nxt = (page.get("links") or {}).get("next") or ""
+    path = nxt.split("appstoreconnect.apple.com", 1)[-1] if nxt else None
+    if s >= 400: print("territory page error", s, page); break
+avail = [t for t in terr if t.get("attributes", {}).get("available")]
+print("territories", len(terr), "available", len(avail))
 s, locs = asc(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations?limit=50")
 for loc in locs.get("data", []):
     la = loc.get("attributes", {})
