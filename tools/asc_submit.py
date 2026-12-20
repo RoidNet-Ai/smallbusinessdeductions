@@ -71,7 +71,8 @@ if want:
                {"data": {"type": "builds", "id": build["id"],
                          "attributes": {"usesNonExemptEncryption": False}}})
     print("usesNonExemptEncryption false", s, r if s >= 400 else "ok")
-    assert s < 400, r
+    # Idempotent: Apple 409s when the value is already set.
+    assert s < 400 or "already set" in str(r), r
 s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
            {"data": {"type": "appStoreVersions", "id": vid,
                      "attributes": {"releaseType": "MANUAL"}}})
