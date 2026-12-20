@@ -36,18 +36,24 @@ for inc in vers.get("included", []):
     if inc.get("type") == "builds":
         ba = inc.get("attributes", {})
         print("attached build", inc["id"], ba.get("version"), ba.get("processingState"), "usesNonExemptEncryption", ba.get("usesNonExemptEncryption"), "expired", ba.get("expired"))
-s, av = asc(f"/v1/apps/{APP_ID}/appAvailabilityV2")
-av_id = av.get("data", {}).get("id")
-print("availability", s, "id", av_id, av.get("data", {}).get("attributes"))
-terr, path = [], f"/v1/appAvailabilityV2/{av_id}/territoryAvailabilities?limit=200" if av_id else None
-while path:
-    s, page = asc(path)
-    terr += page.get("data", [])
-    nxt = (page.get("links") or {}).get("next") or ""
-    path = nxt.split("appstoreconnect.apple.com", 1)[-1] if nxt else None
-    if s >= 400: print("territory page error", s, page); break
-avail = [t for t in terr if t.get("attributes", {}).get("available")]
-print("territories", len(terr), "available", len(avail))
+for path in (f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities",
+             f"/v1/appAvailabilityV2/{APP_ID}?include=territoryAvailabilities",
+             f"/v1/appAvailabilities/{APP_ID}/territoryAvailabilities?limit=200",
+             f"/v1/appAvailabilityV2/{APP_ID}/territoryAvailabilities?limit=200"):
+    s, av = asc(path)
+    terr = [i for i in av.get("included", []) if i.get("type") == "territoryAvailabilities"] or av.get("data", []) if isinstance(av.get("data"), list) else [i for i in av.get("included", []) if i.get("type") == "territoryAvailabilities"]
+    avail = [x for x in terr if x.get("attributes", {}).get("available")]
+    print("availability try", path, s, "territories", len(terr), "available", len(avail), "next", bool((av.get("links") or {}).get("next")))
+    if terr:
+        nxt = (av.get("links") or {}).get("next") or ""
+        while nxt:
+            s, page = asc(nxt.split("appstoreconnect.apple.com", 1)[-1])
+            more = [i for i in page.get("included", []) if i.get("type") == "territoryAvailabilities"] or (page.get("data") if isinstance(page.get("data"), list) else [])
+            terr += more
+            nxt = (page.get("links") or {}).get("next") or ""
+        avail = [x for x in terr if x.get("attributes", {}).get("available")]
+        print("territories total", len(terr), "available", len(avail))
+        break
 s, locs = asc(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations?limit=50")
 for loc in locs.get("data", []):
     la = loc.get("attributes", {})
