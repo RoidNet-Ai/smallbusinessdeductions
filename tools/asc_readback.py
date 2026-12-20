@@ -36,7 +36,7 @@ for inc in vers.get("included", []):
     if inc.get("type") == "builds":
         ba = inc.get("attributes", {})
         print("attached build", inc["id"], ba.get("version"), ba.get("processingState"), "usesNonExemptEncryption", ba.get("usesNonExemptEncryption"), "expired", ba.get("expired"))
-for path in (f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities&limit[territoryAvailabilities]=200",
+for path in (f"/v1/apps/{APP_ID}/appAvailabilityV2?include=territoryAvailabilities&limit%5BterritoryAvailabilities%5D=200",
              f"/v1/appAvailabilityV2/{APP_ID}?include=territoryAvailabilities",
              f"/v1/appAvailabilities/{APP_ID}/territoryAvailabilities?limit=200",
              f"/v1/appAvailabilityV2/{APP_ID}/territoryAvailabilities?limit=200"):
