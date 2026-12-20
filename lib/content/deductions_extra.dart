@@ -49,7 +49,7 @@ const List<Deduction> extraDeductions = [
       'A visa fee, an ESTA, a business passport renewal or the courier that carries the application.',
       'رسم تأشيرة أو تصريح سفر أو تجديد جواز عمل أو الناقل الذي يحمل الطلب.',
       'The business part only. A holiday visa, or the personal part of a trip, is not deductible.',
-      'الجزء التجاري فقط. أما تأشيرة سياحة أو الجزء الشخصي من الرحلة فلا يُخصم.',
+      'حصة النشاط فقط. أما تأشيرة سياحة أو الجزء الشخصي من الرحلة فلا يُخصم.',
       'The visa receipt, the trip it was for, and the client or event it served.',
       'إيصال التأشيرة والرحلة التي كانت لها والعميل أو الفعالية التي خدمتها.'),
   Deduction('d-staff-training', 'payroll', 'Training your staff', 'تدريب موظفيك',
