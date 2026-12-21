@@ -249,8 +249,8 @@ class _LogPageState extends State<LogPage> {
         ],
       );
     }
-    return FutureBuilder<File?>(
-      future: ReceiptStore.fileFor(expense.receiptFile),
+    return _ReceiptFileFutureBuilder(
+      receiptFile: expense.receiptFile,
       builder: (context, snapshot) {
         final file = snapshot.data;
         return Wrap(
@@ -541,4 +541,43 @@ class _LogPageState extends State<LogPage> {
       )),
     );
   }
+}
+
+class _ReceiptFileFutureBuilder extends StatefulWidget {
+  const _ReceiptFileFutureBuilder({
+    required this.receiptFile,
+    required this.builder,
+  });
+
+  final String? receiptFile;
+  final Widget Function(BuildContext, AsyncSnapshot<File?>) builder;
+
+  @override
+  State<_ReceiptFileFutureBuilder> createState() =>
+      _ReceiptFileFutureBuilderState();
+}
+
+class _ReceiptFileFutureBuilderState
+    extends State<_ReceiptFileFutureBuilder> {
+  late Future<File?> _fileFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _fileFuture = ReceiptStore.fileFor(widget.receiptFile);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ReceiptFileFutureBuilder oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.receiptFile != widget.receiptFile) {
+      _fileFuture = ReceiptStore.fileFor(widget.receiptFile);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<File?>(
+        future: _fileFuture,
+        builder: widget.builder,
+      );
 }
