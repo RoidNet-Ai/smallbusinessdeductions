@@ -75,7 +75,7 @@ if want:
     assert s < 400 or "already set" in str(r), r
 s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
            {"data": {"type": "appStoreVersions", "id": vid,
-                     "attributes": {"releaseType": "MANUAL"}}})
+                     "attributes": {"releaseType": "AFTER_APPROVAL"}}})
 print("releaseType MANUAL", s, r if s >= 400 else "ok")
 if env("SUBMIT") != "true":
     s, back = asc("GET", f"/v1/appStoreVersions/{vid}?include=build")
