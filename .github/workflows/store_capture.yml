@@ -24,5 +24,5 @@ jobs:
       artifact_dirs: store/frames
       compose_command: python3 store/art.py
       frame_dirs: fastlane/screenshots
-      expected_captures: '20'
+      expected_captures: '26'
       python_packages: pillow numpy
