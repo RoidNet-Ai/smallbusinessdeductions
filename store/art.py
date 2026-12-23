@@ -434,6 +434,17 @@ def main():
 
     # The four gates, before a single pixel is drawn.
     frames = cfg["frames"]
+    # The capture set this compositor reads: every frame in the config, in both
+    # languages the app ships. Named and counted, so a language that lost its
+    # captures fails saying which file is gone rather than drawing a blank frame.
+    owed = len(frames) * len(("en", "ar"))
+    missing = [f"{lang}/{frame['file']}.png" for frame in frames
+               for lang in ("en", "ar")
+               if not os.path.exists(os.path.join(ROOT, "store", "frames", lang,
+                                                  f"{frame['file']}.png"))]
+    if missing:
+        sys.exit("capture set shrank: %d of %d captures missing from store/frames: %s"
+                 % (len(missing), owed, ", ".join(missing[:8])))
     G.store_limits(frames)
     G.captures_are_showable(ROOT, [f"{frame['file']}.png" for frame in frames])
     for gate_lang in ("en", "ar"):

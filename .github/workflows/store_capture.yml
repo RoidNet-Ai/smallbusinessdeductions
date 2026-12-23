@@ -26,3 +26,6 @@ jobs:
       frame_dirs: fastlane/screenshots
       expected_captures: '26'
       python_packages: pillow numpy
+      # store/art.py imports the shared store kit; the workflow checks it out and
+      # points STORE_SHEET_PATH at it.
+      kit_checkout: RoidNet-Ai/roidnet-workflows
