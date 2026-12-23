@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 /// One named group of deductions, in both languages.
 class Group {
   const Group(
@@ -118,7 +119,7 @@ class Expense {
         groupId: json['groupId'] as String? ?? 'other',
         cents: (json['cents'] as num?)?.toInt() ?? 0,
         note: json['note'] as String? ?? '',
-        date: DateTime.tryParse(json['date'] as String? ?? '') ?? DateTime.now(),
+        date: DateTime.tryParse(json['date'] as String? ?? '') ?? clock.now(),
         receiptFile: json['receiptFile'] as String?,
       );
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../models.dart';
+import 'package:clock/clock.dart';
 
 /// A tidy one-file PDF of the expense log for the accountant, built by
 /// hand (no PDF library): totals by category first, then every entry with
@@ -40,7 +41,7 @@ Uint8List expensesToPdf(List<Expense> expenses, List<Group> groups) {
 
   final lines = <(String, bool)>[
     ('Small Business Tax Deductions - expense log', true),
-    ('Generated ${dateText(DateTime.now())} - ${expenses.length} entries', false),
+    ('Generated ${dateText(clock.now())} - ${expenses.length} entries', false),
     ('', false),
     ('Totals by category', true),
     for (final entry in sortedTotals)

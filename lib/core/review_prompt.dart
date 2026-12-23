@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:clock/clock.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -30,7 +31,7 @@ bool reviewPromptEligible({
 Future<void> maybeAskReviewAfterValueMoment() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final nowMs = clock.now().millisecondsSinceEpoch;
     final eligible = reviewPromptEligible(
       shownCount: prefs.getInt('review_prompt_count') ?? 0,
       lastShownMs: prefs.getInt('review_prompt_last_ms') ?? 0,

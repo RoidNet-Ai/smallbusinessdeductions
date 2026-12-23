@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 
 import 'quarterly.dart';
@@ -26,7 +27,7 @@ class Reminders {
   /// Schedule reminders for the next four due dates in the current
   /// language. Safe to call again; the old set is replaced.
   static Future<void> schedule() async {
-    final now = DateTime.now();
+    final now = clock.now();
     final items = <Map<String, Object>>[];
     var id = 4100;
     for (final due in upcomingDueDates(now)) {

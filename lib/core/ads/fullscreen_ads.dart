@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -27,7 +28,7 @@ class FullscreenAds {
       _showing ||
       !AdsInit.adsReady.value ||
       (_lastDismissed != null &&
-          DateTime.now().difference(_lastDismissed!) <
+          clock.now().difference(_lastDismissed!) <
               const Duration(seconds: 30));
 
   static Future<void> preloadAll() async {
@@ -63,7 +64,7 @@ class FullscreenAds {
       adLoadCallback: AppOpenAdLoadCallback(
         onAdLoaded: (ad) {
           _appOpen = ad;
-          _appOpenLoadedAt = DateTime.now();
+          _appOpenLoadedAt = clock.now();
           debugPrint('Ads: app-open loaded');
         },
         onAdFailedToLoad: (e) =>
@@ -100,13 +101,13 @@ class FullscreenAds {
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         _showing = false;
-        _lastDismissed = DateTime.now();
+        _lastDismissed = clock.now();
         reload();
       },
       onAdFailedToShowFullScreenContent: (ad, e) {
         ad.dispose();
         _showing = false;
-        _lastDismissed = DateTime.now();
+        _lastDismissed = clock.now();
         debugPrint('Ads: fullscreen failed to show ${e.code}');
         reload();
       },
@@ -117,7 +118,7 @@ class FullscreenAds {
   /// every three minutes.
   static Future<void> maybeShowInterstitial() async {
     if (_blocked) return;
-    final now = DateTime.now();
+    final now = clock.now();
     if (_lastShown != null &&
         now.difference(_lastShown!) < const Duration(minutes: 3)) {
       return;
@@ -141,7 +142,7 @@ class FullscreenAds {
     final loadedAt = _appOpenLoadedAt;
     if (ad == null ||
         loadedAt == null ||
-        DateTime.now().difference(loadedAt) > const Duration(hours: 4)) {
+        clock.now().difference(loadedAt) > const Duration(hours: 4)) {
       _appOpen?.dispose();
       _appOpen = null;
       await _loadAppOpen();
@@ -169,14 +170,14 @@ class FullscreenAds {
       onAdDismissedFullScreenContent: (ad) {
         ad.dispose();
         _showing = false;
-        _lastDismissed = DateTime.now();
+        _lastDismissed = clock.now();
         if (!earned.isCompleted) earned.complete(false);
         _loadRewarded();
       },
       onAdFailedToShowFullScreenContent: (ad, e) {
         ad.dispose();
         _showing = false;
-        _lastDismissed = DateTime.now();
+        _lastDismissed = clock.now();
         if (!earned.isCompleted) earned.complete(false);
         _loadRewarded();
       },

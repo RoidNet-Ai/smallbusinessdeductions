@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:image_picker/image_picker.dart';
@@ -102,11 +103,11 @@ class _LogPageState extends State<LogPage> {
     if (value <= 0) return;
     final expense = Expense(
       id: existing?.id ??
-          DateTime.now().microsecondsSinceEpoch.toString(),
+          clock.now().microsecondsSinceEpoch.toString(),
       groupId: groupId,
       cents: (value * 100).round(),
       note: note.text.trim(),
-      date: existing?.date ?? DateTime.now(),
+      date: existing?.date ?? clock.now(),
       receiptFile: existing?.receiptFile,
     );
     if (existing == null) {

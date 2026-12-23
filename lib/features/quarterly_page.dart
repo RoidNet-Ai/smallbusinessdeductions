@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_config.dart';
@@ -42,7 +43,7 @@ class _QuarterlyPageState extends State<QuarterlyPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final upcoming = upcomingDueDates(DateTime.now());
+    final upcoming = upcomingDueDates(clock.now());
     final next = upcoming.first;
     return Scaffold(
       appBar: AppBar(title: Text(s['toolQuarterlyDates'])),
