@@ -22,6 +22,23 @@ import 'package:smallbusinessdeductions/features/paywall_page.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
 import 'package:smallbusinessdeductions/main.dart';
 
+import 'package:clock/clock.dart';
+
+/// The instant every frame is drawn at: the day the set was shot. These screens
+/// print dates and countdowns, so a capture taken on the wall clock asserts that
+/// day - a countdown moves a day per day and the frame goes red with no commit
+/// to blame. The harness pins the clock here; lib/ reads it through clock.now().
+final DateTime kShotAt = DateTime.utc(2026, 12, 21, 9, 30);
+
+/// A capture test with the clock frozen at [kShotAt] for the whole body, so
+/// every date on every frame comes from the pin and not from the runner.
+void shotTest(String description, Future<void> Function(WidgetTester tester) body,
+    {dynamic skip, Timeout? timeout}) {
+  testWidgets(description,
+      (tester) => withClock(Clock.fixed(kShotAt), () => body(tester)),
+      skip: skip, timeout: timeout);
+}
+
 Future<void> _fonts() async {
   final root = Platform.environment['FLUTTER_ROOT'];
   if (root == null) {
@@ -59,7 +76,7 @@ Future<void> _write(WidgetTester tester, GlobalKey key, String lang,
 }
 
 void main() {
-  testWidgets('store frames', (tester) async {
+  shotTest('store frames', (tester) async {
     if (Platform.environment['STORE_FRAMES'] != '1') {
       markTestSkipped('needs STORE_FRAMES=1; the frames are taken locally');
       return;
