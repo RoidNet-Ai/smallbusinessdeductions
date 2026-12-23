@@ -28,7 +28,7 @@ jobs:
       # The two frames that gained writers today are new files in the tree; the
       # run that adds them declares them, and they are committed from its
       # artifact.
-      allow_new: en/11-checklist.png,ar/11-checklist.png,en/12-quarterly-dates.png,ar/12-quarterly-dates.png
+      allow_new: en/11-checklist.png,ar/11-checklist.png,en/12-quarterly-dates.png,ar/12-quarterly-dates.png,en/02-deduction.png,ar/02-deduction.png,en/10-search.png,ar/10-search.png
       python_packages: pillow numpy
       # store/art.py imports the shared store kit; the workflow checks it out and
       # points STORE_SHEET_PATH at it.
