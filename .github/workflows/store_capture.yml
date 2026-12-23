@@ -1,0 +1,28 @@
+name: Store capture
+
+# The capture this repo never had a workflow for: twelve workflows, and none of
+# them ran test/store_frames_test.dart. store_images.yml uploads to Play and ASC,
+# store_preflight.yml reads the listings back, and the frames themselves were
+# taken by hand.
+#
+# Two passes because the test takes one language at a time (FRAME_LANG), and the
+# compositor needs both before it can draw a set.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
+    with:
+      capture_command: >-
+        STORE_FRAMES=1 FRAME_LANG=en flutter test test/store_frames_test.dart &&
+        STORE_FRAMES=1 FRAME_LANG=ar flutter test test/store_frames_test.dart
+      artifact_dirs: store/frames
+      compose_command: python3 store/art.py
+      frame_dirs: fastlane/screenshots
+      expected_captures: '20'
+      python_packages: pillow numpy
