@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent ASC read-back (read-only): version, build, MANUAL,
+"""Independent ASC read-back (read-only): version, build, releaseType,
 availability count, screenshots, review notes, products, submission."""
 import json, os, time, urllib.error, urllib.request
 APP_ID = "6848825555"

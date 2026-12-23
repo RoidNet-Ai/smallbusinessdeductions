@@ -116,7 +116,7 @@ def check_asc():
             ps, pd = asc("PATCH", f"/v1/appStoreVersions/{version_id}",
                          {"data": {"type": "appStoreVersions", "id": version_id,
                                    "attributes": {"versionString": "1.1.0",
-                                                  "releaseType": "MANUAL"}}})
+                                                  "releaseType": "AFTER_APPROVAL"}}})
             print(f"ASC PATCH versionString 1.1.0 -> {ps} {pd if ps >= 400 else ''}")
             s0, vback = asc("GET", f"/v1/appStoreVersions/{version_id}")
             print("ASC readback version", vback.get("data", {}).get("attributes"))

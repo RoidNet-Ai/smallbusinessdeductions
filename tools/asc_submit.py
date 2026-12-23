@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Attach the processed build to the editable ASC version, keep
-releaseType MANUAL, and (only with SUBMIT=true) create one combined
+releaseType AFTER_APPROVAL, and (only with SUBMIT=true) create one combined
 review submission: version + subscription group products + IAPs.
 Default is prepare-only: no submission is created or sent.
 Env: BUILD_NUMBER (CFBundleVersion to attach), SUBMIT true|false.
@@ -76,7 +76,7 @@ if want:
 s, r = asc("PATCH", f"/v1/appStoreVersions/{vid}",
            {"data": {"type": "appStoreVersions", "id": vid,
                      "attributes": {"releaseType": "AFTER_APPROVAL"}}})
-print("releaseType MANUAL", s, r if s >= 400 else "ok")
+print("releaseType AFTER_APPROVAL", s, r if s >= 400 else "ok")
 if env("SUBMIT") != "true":
     s, back = asc("GET", f"/v1/appStoreVersions/{vid}?include=build")
     print("version readback", back.get("data", {}).get("attributes"),
