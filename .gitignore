@@ -10,3 +10,5 @@ android/key.properties
 ios/Pods/
 ios/.symlinks/
 .DS_Store
+
+test/failures/
