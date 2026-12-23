@@ -445,6 +445,29 @@ def main():
     if missing:
         sys.exit("capture set shrank: %d of %d captures missing from store/frames: %s"
                  % (len(missing), owed, ", ".join(missing[:8])))
+
+    # The reverse check, which the existence test above cannot make: a capture
+    # that no test writes is a picture from a walk that no longer exists. It
+    # passes any existence check and ships a frame the app cannot produce - four
+    # of this repo's ten were exactly that. store/captures.json is the manifest
+    # of what the capture test writes; both the compositor's request and the
+    # tree have to agree with it.
+    with open(os.path.join(ROOT, "store", "captures.json")) as fh:
+        manifest = {(n[:-4] if n.endswith(".png") else n) for n in json.load(fh)}
+    unrequested = [frame["file"] for frame in frames if frame["file"] not in manifest]
+    if unrequested:
+        sys.exit("compositor asks for frames no capture writes: %s"
+                 % ", ".join(unrequested))
+    orphans = []
+    for lang in ("en", "ar"):
+        d = os.path.join(ROOT, "store", "frames", lang)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".png") and f[:-4] not in manifest:
+                orphans.append(f"{lang}/{f}")
+    if orphans:
+        sys.exit("captures no test writes: %s" % ", ".join(orphans[:10]))
     G.store_limits(frames)
     G.captures_are_showable(ROOT, [f"{frame['file']}.png" for frame in frames])
     for gate_lang in ("en", "ar"):

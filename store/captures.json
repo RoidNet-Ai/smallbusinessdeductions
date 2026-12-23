@@ -1,6 +1,8 @@
 {
  "01-deductions.png": "ok",
+ "02-deduction.png": "ok",
  "02-flow.png": "ok",
+ "03-flow-mistake.png": "ok",
  "03-guide.png": "ok",
  "04-tools.png": "ok",
  "05-mileage.png": "ok",
@@ -8,9 +10,8 @@
  "07-log.png": "ok",
  "08-pro.png": "ok",
  "09-home-office.png": "ok",
- "03-flow-mistake.png": "ok",
- "family.png": "ok",
+ "10-search.png": "ok",
  "11-checklist.png": "ok",
  "12-quarterly-dates.png": "ok",
- "16-settings.png": "ok"
+ "family.png": "ok"
 }

@@ -20,6 +20,8 @@ import 'package:smallbusinessdeductions/features/guide_page.dart';
 import 'package:smallbusinessdeductions/features/log_page.dart';
 import 'package:smallbusinessdeductions/features/paywall_page.dart';
 import 'package:smallbusinessdeductions/features/tools_page.dart';
+import 'package:smallbusinessdeductions/features/checklist_page.dart';
+import 'package:smallbusinessdeductions/features/quarterly_page.dart';
 import 'package:smallbusinessdeductions/main.dart';
 
 import 'package:clock/clock.dart';
@@ -151,6 +153,10 @@ void main() {
       CalculatorPage(kind: 2, title: s['toolQuarterly']),
     );
     await shot('07-log', LogPage(store: store));
+    // Two frames the compositor composes and the walk did not shoot, so they
+    // were shipping from captures an older walk had left in the tree.
+    await shot('11-checklist', ChecklistPage(store: store));
+    await shot('12-quarterly-dates', QuarterlyPage(store: store));
     await shot(
       '09-home-office',
       const CalculatorPage(kind: 1, title: 'Home office'),
