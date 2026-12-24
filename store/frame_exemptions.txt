@@ -3,5 +3,3 @@
 # An exemption whose pair no longer exists fails the run - delete it, do not silence it.
 store/frames/ar/01-deductions.png	store/frames/ar/10-search.png	kept: the query is typed over the category list, which is not filtered; lib/features/deductions_tab.dart:40 is the filter that makes search a different screen
 store/frames/en/01-deductions.png	store/frames/en/10-search.png	kept: the same pair in English; lib/features/deductions_tab.dart:40
-store/frames/ar/01-deductions.png	store/frames/ar/family.png	SUSPECT kept, recorded not resolved: 0.00% different, the same screen, so the slot owes a screen the capture test never draws - the same defect as the STALLED 02-deduction/02-flow pair
-store/frames/en/01-deductions.png	store/frames/en/family.png	SUSPECT kept, recorded not resolved: the same pair in English, 0.00% different

@@ -104,7 +104,13 @@ void main() {
     final store = await Store.open();
     final key = GlobalKey();
 
-    Future<void> shot(String name, Widget page, {int taps = 0}) async {
+    // `scroll` exists because two slots can be the same picture for a reason that
+    // is not a defect in the capture: the difference is below the fold. family.png
+    // was byte-identical to 01-deductions.png because the group filter changes the
+    // list under the chips, not the chips themselves, so the frame has to be moved
+    // to show what the slot is for.
+    Future<void> shot(String name, Widget page,
+        {int taps = 0, double scroll = 0}) async {
       await tester.pumpWidget(
         DeductionsApp(
           store: store,
@@ -133,11 +139,23 @@ void main() {
           await tester.pump(const Duration(milliseconds: 220));
         }
       }
+      if (scroll != 0) {
+        final scrollable = find.byType(Scrollable);
+        if (scrollable.evaluate().isEmpty) {
+          fail('shot $name asked to scroll ${scroll}px but the page has no Scrollable, '
+              'so the frame would be the top of the page again');
+        }
+        await tester.drag(scrollable.first, Offset(0, scroll));
+        for (var i = 0; i < 5; i++) {
+          await tester.pump(const Duration(milliseconds: 220));
+        }
+      }
       await _write(tester, key, lang, name);
     }
 
     await shot('01-deductions', DeductionsTab(store: store));
-    await shot('family', DeductionsTab(store: store, initialGroup: 'gifts'));
+    await shot('family', DeductionsTab(store: store, initialGroup: 'gifts'),
+        scroll: -260);
     await shot(
       '02-deduction',
       DeductionFlow(deduction: deductions.first, store: store),
@@ -189,7 +207,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await _write(tester, key, lang, '10-search');
     await shot('08-pro', PaywallPage(store: store));
-    await shot('02-flow', SizedBox(width: 440, height: 956, child: DeductionFlow(deduction: deductions.first)));
+    // The second step of the flow, not a second copy of the first: 02-flow was the
+    // same widget as 02-deduction with no store, which rendered the same bytes.
+    await shot('02-flow', SizedBox(width: 440, height: 956, child: DeductionFlow(deduction: deductions.first)), taps: 1);
     await shot('03-flow-mistake',
         SizedBox(width: 440, height: 956, child: DeductionFlow(deduction: deductions.first)),
         taps: 3);
