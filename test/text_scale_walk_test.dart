@@ -43,7 +43,6 @@ void main() {
   for (final lang in ['en', 'ar']) {
     for (final scale in [1.0, 1.3]) {
       testWidgets('every family flow, $lang at ${scale}x', (tester) async {
-        if (!run) return;
         tester.view.physicalSize = const Size(1320, 2868);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
@@ -88,14 +87,13 @@ void main() {
           expect(visited, greaterThanOrEqualTo(3),
               reason: '${group.id} $lang ${scale}x visited $visited steps');
         }
-      });
+      }, skip: !run);
     }
   }
 
   for (final lang in ['en', 'ar']) {
     for (final scale in [1.0, 1.3]) {
       testWidgets('every family panel, $lang at ${scale}x', (tester) async {
-        if (!run) return;
         tester.view.physicalSize = const Size(1320, 2868);
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
@@ -129,7 +127,7 @@ void main() {
           expect(tester.takeException(), isNull,
               reason: '${group.id} $lang ${scale}x panel scrolled');
         }
-      });
+      }, skip: !run);
     }
   }
 }

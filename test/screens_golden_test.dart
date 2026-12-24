@@ -72,45 +72,38 @@ void main() {
   }
 
   testWidgets('home en', (tester) async {
-    if (!run) return;
     final store = await openStore();
     await shot(tester, 'home_en', DeductionsTab(store: store));
-  });
+  }, skip: !run);
 
   testWidgets('home ar', (tester) async {
-    if (!run) return;
     final store = await openStore();
     await shot(tester, 'home_ar', DeductionsTab(store: store), locale: 'ar');
-  });
+  }, skip: !run);
 
   testWidgets('flow en', (tester) async {
-    if (!run) return;
     await openStore();
     await shot(tester, 'flow_en', DeductionFlow(deduction: deductions.first));
-  });
+  }, skip: !run);
 
   testWidgets('guide en', (tester) async {
-    if (!run) return;
     await openStore();
     await shot(tester, 'guide_en', GuidePage(guide: guides.first));
-  });
+  }, skip: !run);
 
   testWidgets('tools en', (tester) async {
-    if (!run) return;
     final store = await openStore();
     await shot(tester, 'tools_en', ToolsPage(store: store));
-  });
+  }, skip: !run);
 
   testWidgets('log en', (tester) async {
-    if (!run) return;
     final store = await openStore();
     await shot(tester, 'log_en', LogPage(store: store));
-  });
+  }, skip: !run);
 
 
   testWidgets('onboarding en', (tester) async {
-    if (!run) return;
     await openStore();
     await shot(tester, 'onboarding_en', OnboardingPage(onDone: () {}));
-  });
+  }, skip: !run);
 }

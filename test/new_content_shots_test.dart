@@ -40,7 +40,6 @@ void main() {
 
   Future<void> shot(WidgetTester tester, String lang, String name, Widget home,
       {int taps = 0}) async {
-    if (!run) return;
     tester.view.physicalSize = const Size(1320, 2868);
     tester.view.devicePixelRatio = 3;
     tester.view.padding = const FakeViewPadding(top: 156, bottom: 102);
@@ -75,9 +74,9 @@ void main() {
       final d = allDeductions.firstWhere((d) => d.id == 'd-market-booth-rent');
       await shot(tester, lang, '19-booth-numbers', DeductionFlow(deduction: d),
           taps: 2);
-    });
+    }, skip: !run);
     testWidgets('not deductible $lang', (tester) async {
       await shot(tester, lang, '20-cannot-claim', const NotDeductiblePage());
-    });
+    }, skip: !run);
   }
 }

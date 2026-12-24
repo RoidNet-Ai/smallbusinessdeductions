@@ -39,7 +39,6 @@ void main() {
 
   Future<void> shot(WidgetTester tester, String lang, String name,
       {required ReturnExample example, int taps = 0}) async {
-    if (!run) return;
     tester.view.physicalSize = const Size(1320, 2868);
     tester.view.devicePixelRatio = 3;
     tester.view.padding = const FakeViewPadding(top: 156, bottom: 102);
@@ -72,14 +71,14 @@ void main() {
   for (final lang in ['en', 'ar']) {
     testWidgets('return first step $lang', (tester) async {
       await shot(tester, lang, '16-return-step-1', example: photographyReturn);
-    });
+    }, skip: !run);
     testWidgets('return last step $lang', (tester) async {
       await shot(tester, lang, '17-return-last',
           example: photographyReturn, taps: 5);
-    });
+    }, skip: !run);
     testWidgets('product return inventory $lang', (tester) async {
       await shot(tester, lang, '18-return-inventory',
           example: productReturn, taps: 1);
-    });
+    }, skip: !run);
   }
 }

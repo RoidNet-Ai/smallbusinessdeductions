@@ -42,7 +42,6 @@ void main() {
   });
 
   testWidgets('longest Arabic step at 1.3x', (tester) async {
-    if (!run) return;
     // Same step list the flow builds, so the taps land on the longest screen.
     final worst = <(Deduction, int, int)>[];
     for (final d in allDeductions) {
@@ -97,5 +96,5 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('../store/frames/ar/12-longest-13x.png'),
     );
-  });
+  }, skip: !run);
 }

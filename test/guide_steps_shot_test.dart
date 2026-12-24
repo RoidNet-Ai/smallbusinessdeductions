@@ -93,10 +93,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.takeException(), isNull, reason: g.id);
     }
-  });
+  }, skip: !run);
 
   testWidgets('numbered guide shots', (tester) async {
-    if (!run) return;
     Guide byId(String id) => allGuides.firstWhere((g) => g.id == id);
     await shot(tester, byId('g-mixed-use'), 'en', 1.0,
         '../store/frames/en/guide-steps-en.png');
@@ -104,5 +103,5 @@ void main() {
         '../store/frames/ar/guide-steps-ar.png');
     await shot(tester, byId('g-mixed-use'), 'ar', 1.3,
         '../store/frames/ar/guide-steps-pills.png', scroll: 900);
-  });
+  }, skip: !run);
 }

@@ -39,7 +39,6 @@ void main() {
 
   Future<void> shot(WidgetTester tester, String name, String id,
       {double scroll = 900}) async {
-    if (!run) return;
     tester.view.physicalSize = const Size(1320, 2868);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -66,11 +65,11 @@ void main() {
 
   testWidgets('mileage second picture', (tester) async {
     await shot(tester, '13-guide-mileage-second', 'g-mileage-lock');
-  });
+  }, skip: !run);
   testWidgets('mileage log second picture', (tester) async {
     await shot(tester, '15-guide-mileage-log-second', 'g-mileage', scroll: 780);
-  });
+  }, skip: !run);
   testWidgets('employee second picture', (tester) async {
     await shot(tester, '14-guide-employee-second', 'g-first-employee');
-  });
+  }, skip: !run);
 }

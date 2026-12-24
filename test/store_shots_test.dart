@@ -185,7 +185,6 @@ void main() {
     String? scrollToText,
     String? precachePath,
   }) async {
-    if (!run) return;
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 3;
     // The status bar and the home indicator a real phone has, so the frames
@@ -260,42 +259,42 @@ void main() {
     testWidgets('home $lang', (tester) async {
       final store = await openStore();
       await frame(tester, lang, '01-deductions', DeductionsTab(store: store));
-    });
+    }, skip: !run);
     testWidgets('flow $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '02-flow',
           DeductionFlow(deduction: allDeductions.first));
-    });
+    }, skip: !run);
     testWidgets('flow numbers $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '03-flow-numbers',
           DeductionFlow(deduction: allDeductions.first),
           taps: 2);
-    });
+    }, skip: !run);
     testWidgets('flow mistake $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '03-flow-mistake',
           DeductionFlow(deduction: allDeductions.first),
           taps: 4);
-    });
+    }, skip: !run);
     testWidgets('guide $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '03-guide', GuidePage(guide: moreGuides.first));
-    });
+    }, skip: !run);
     testWidgets('tools $lang', (tester) async {
       final store = await openStore();
       await frame(tester, lang, '04-tools', ToolsPage(store: store));
-    });
+    }, skip: !run);
     testWidgets('mileage $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '05-mileage',
           CalculatorPage(kind: 0, title: s['toolMileage']));
-    });
+    }, skip: !run);
     testWidgets('quarterly $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '06-quarterly',
           CalculatorPage(kind: 2, title: s['toolQuarterly']));
-    });
+    }, skip: !run);
     testWidgets('log with a receipt $lang', (tester) async {
       final docs = await seedReceipt('e1');
       final store = await openStore({
@@ -316,7 +315,7 @@ void main() {
       // capture of the entries alone if that row ever regresses again.
       await frame(tester, lang, '07-log', LogPage(store: store),
           realIo: true, precachePath: '$docs/receipts/e1.jpg');
-    });
+    }, skip: !run);
     testWidgets('checklist $lang', (tester) async {
       final store = await openStore({
         'businessType': 'freelancer',
@@ -330,14 +329,14 @@ void main() {
         ],
       });
       await frame(tester, lang, '11-checklist', ChecklistPage(store: store));
-    });
+    }, skip: !run);
     testWidgets('quarterly dates $lang', (tester) async {
       final store = await openStore({
         'quarterlyExplained': true,
         'remindersOn': true,
       });
       await frame(tester, lang, '12-quarterly-dates', QuarterlyPage(store: store));
-    });
+    }, skip: !run);
     testWidgets('settings tab $lang', (tester) async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
@@ -351,34 +350,34 @@ void main() {
       );
       final store = await openStore();
       await frame(tester, lang, '16-settings', SettingsTab(store: store));
-    });
+    }, skip: !run);
     testWidgets('pro $lang', (tester) async {
       final store = await openStore();
       await frame(tester, lang, '08-pro',
           PaywallPage(store: store, dismissible: false));
-    });
+    }, skip: !run);
     testWidgets('home office $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '09-home-office',
           CalculatorPage(kind: 1, title: s['toolHomeOffice']));
-    });
+    }, skip: !run);
     testWidgets('guide mileage $lang', (tester) async {
       await openStore();
       await frame(tester, lang, '11-guide-mileage',
           GuidePage(guide: extraGuides.first));
-    });
+    }, skip: !run);
     testWidgets('flow inventory $lang', (tester) async {
       await openStore();
       final cogs = allDeductions.firstWhere((d) => d.id == 'd-cogs');
       await frame(tester, lang, '10-flow-inventory',
           DeductionFlow(deduction: cogs),
           taps: 4);
-    });
+    }, skip: !run);
     testWidgets('family $lang', (tester) async {
       final store = await openStore();
       await frame(tester, lang, 'family',
           DeductionsTab(store: store, initialGroup: 'depreciation'));
-    });
+    }, skip: !run);
   }
 
   // App Store Connect wants one review screenshot per in-app purchase, showing
@@ -435,6 +434,6 @@ void main() {
         size: const Size(1290, 2796),
         outPath: '../store/review/$name.png',
       );
-    });
+    }, skip: !run);
   }
 }
