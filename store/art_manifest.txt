@@ -1,5 +1,6 @@
 # Shipping graphics the store uploads, and the sha256 of each.
-# Written by scripts/art_manifest.py --write; checked by --check.
+# Written by RoidNet-Ai/roidnet-workflows .github/scripts/art_manifest.py --write; checked by --check.
+# The script lives in the kit, not in this repo: an app has no scripts/art_manifest.py.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
 fastlane/metadata/android/ar/images/featureGraphic.png	3260ba8311815c6abe3af51c7a64510fe99979e7f96e1167dff5e205abe266ef
@@ -119,7 +120,6 @@ store/frames-ipad/en/12-quarterly-dates.png	0f62b9a52c3c296ee9089288d0706a3a9fb9
 store/frames-ipad/en/16-settings.png	6d8e5664f786ce1356ea3c36a069428d7dc6c6e487d0450208ea3de3480c5ab3
 store/frames-ipad/en/family.png	45590a8135f82e53c23673ca5c7d3b564e826121a3ff25df5156edc7706f91c7
 store/frames/ar/01-deductions.png	ee5fbaaf643c12848b6939e3c65701e717eda92fdf398927abb609cc5d721813
-store/frames/ar/02-deduction.png	1cf9e99ff1608d5a3fa16713284f730792031e14bd5423f806f8ac9d2d4f169b
 store/frames/ar/02-flow.png	1cf9e99ff1608d5a3fa16713284f730792031e14bd5423f806f8ac9d2d4f169b
 store/frames/ar/03-flow-mistake.png	c0347563b9b69ed1177981c513b1218c733c7c60b9278a4706c938e6e196a22a
 store/frames/ar/03-guide.png	8aa451be93eb63968c7f78074c2d13f54c79f50bbfea6d2b990fd01b03e3e7ff
@@ -132,9 +132,7 @@ store/frames/ar/09-home-office.png	badfb2c163b84eca45d3ecfebd7112234d285786e0d3c
 store/frames/ar/10-search.png	b80c15a27021d89ed5b50fc483681fae890e29751036b386a97e840dc91a66aa
 store/frames/ar/11-checklist.png	091e1370ad1d5a5552d8e0223b2268ffb6f246c8df662952ba8e1e4348fea59b
 store/frames/ar/12-quarterly-dates.png	3502c003fdce76cf67ca90d143c03e97391a484efb5518c510e1e4eb2a7b814c
-store/frames/ar/family.png	923cd6068bff15ca8c1a5accaacaf0586a8b9b469964786c5b50d427d31ea872
 store/frames/en/01-deductions.png	81f28fc63e820347a11d8a4b98b1c6d973532d04a73ebca4224b9100ed193cf0
-store/frames/en/02-deduction.png	8ce3fb30e429e73acc7cd7afecd39a7273d470397d4bcc9fd0165060091a7231
 store/frames/en/02-flow.png	8ce3fb30e429e73acc7cd7afecd39a7273d470397d4bcc9fd0165060091a7231
 store/frames/en/03-flow-mistake.png	f5d833ab1cc18dcdd5de3ff0550f516eb18d5a07545db95cee3d5ff0a8c9ef78
 store/frames/en/03-guide.png	723fb524f6663209901a3e4e050528b67779150d7b979384119167cbc6ee9e74
@@ -147,7 +145,6 @@ store/frames/en/09-home-office.png	afd2a57b04289729723be2d56c14265e2517a9e700c54
 store/frames/en/10-search.png	bed10abf78e3649ffdcd9e7f044f47044493e2c58d24f4eb0f71e3563c8c9109
 store/frames/en/11-checklist.png	830288db9144c2f797c496fa65e5c46b1126e8f51ca53bdcb66570a153fa2a4f
 store/frames/en/12-quarterly-dates.png	773fa275e62b2f0cd8842652b98d040f6a9d4ef5c0396835ae1364bf09d0984f
-store/frames/en/family.png	e584a4a92fe315ed897f981066f966eef0337d2e94cc4dfdd7fcd66eadeacf51
 store/ios/header/header_ar.png	21c797d20bc4766e7ca8f903ce04ba4834137e2e780eca5b52c5bdb72984b93e
 store/ios/header/header_en.png	4cc1eae67f7fe099c4167025bd7d4f1d9478324aad6aaf088c2b3407d25f350d
 store/ios/search/search_ar.png	524a8952127cb340ab21fc8300b55346ffa253e362b9c3317e67a7837504e947
