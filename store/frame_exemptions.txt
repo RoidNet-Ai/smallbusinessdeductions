@@ -1,0 +1,5 @@
+# Pairs kept on purpose. One pair per line: both filenames, a tab, then the reason and the
+# evidence that makes it true. Every exemption prints on every run and the summary counts it.
+# An exemption whose pair no longer exists fails the run - delete it, do not silence it.
+store/frames/ar/01-deductions.png	store/frames/ar/10-search.png	kept: the query is typed over the category list, which is not filtered; lib/features/deductions_tab.dart:40 is the filter that makes search a different screen
+store/frames/en/01-deductions.png	store/frames/en/10-search.png	kept: the same pair in English; lib/features/deductions_tab.dart:40
