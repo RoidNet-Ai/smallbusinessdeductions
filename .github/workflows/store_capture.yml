@@ -33,3 +33,44 @@ jobs:
       # store/art.py imports the shared store kit; the workflow checks it out and
       # points STORE_SHEET_PATH at it.
       kit_checkout: RoidNet-Ai/roidnet-workflows
+
+  # The lane that renders the set is the lane that commits it. Until this job
+  # existed, a green capture was a picture of work that never landed: the committed
+  # tree was whatever somebody pushed by hand, and the artifact expired. Gated on a
+  # dispatch of the default branch, refuses if the commit it captured from is no
+  # longer the head, and commits last.
+  commit:
+    needs: capture
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frames
+          path: /tmp/frames
+      - name: Say what the artifact holds
+        run: find /tmp/frames -type f | head -40; find /tmp/frames -type f | wc -l
+      - name: Put the frames where the tree keeps them
+        run: |
+          mkdir -p fastlane/screenshots
+          cp -a /tmp/frames/. fastlane/screenshots/
+          git status --porcelain fastlane/screenshots | head -40
+      - name: The frames are built from the head
+        run: |
+          git fetch -q origin main
+          head=$(git rev-parse HEAD)
+          upstream=$(git rev-parse origin/main)
+          if [ "$head" != "$upstream" ]; then
+            echo "::error::this set was rendered from $head, which is not the head of main ($upstream) - committing it would ship pictures of an app that has changed since"
+            exit 1
+          fi
+      - name: Commit the store frames
+        run: |
+          git config user.name "Instinct"
+          git config user.email "agent@roidnet.ai"
+          git add fastlane/screenshots
+          git commit -m "store: the lane writes fastlane/screenshots, rendered from $(git rev-parse --short HEAD)" || echo "nothing to commit"
+          git push
