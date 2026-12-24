@@ -20,3 +20,8 @@ screen properly. So the ar-SA pass failed the same way the store/frames capture 
 One re-shoot of the family screen fixes both: store/frames family.png comes back, and fastlane slot
 10 stops being the home screen. Until then the frame check is red on the fastlane pair, deliberately
 and with the reason recorded here rather than exempted.
+
+## Head-check probe, 2026-12-24
+
+This line exists so main moves while a capture run is in flight, which is the only way to prove the
+lane refuses art captured from a commit that is no longer the head.
