@@ -27,6 +27,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import palette as P  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def guard_output(path, planned, force, what):
+    """Refuse to delete files this run would not write.
+
+    These scripts empty a destination folder and then write their own set. On
+    25 December travel.packinglist would have deleted four frames that ship and
+    written two different ones in their place, and nothing about running it
+    looked dangerous. So: name what this run writes, and stop if the folder
+    holds anything else. --force is the only way past it.
+    """
+    if force or not os.path.isdir(path):
+        return
+    extra = sorted(set(os.listdir(path)) - set(planned))
+    if extra:
+        sys.exit(
+            "refusing to run: %s (%s) holds %d file(s) this run would not "
+            "write, and this script deletes before it writes:\n  %s\n"
+            "Re-run with --force if deleting them is what you mean."
+            % (path, what, len(extra), "\n  ".join(extra)))
+
 FONT_DIR = os.path.join(ROOT, "assets", "fonts")
 # Play's locale code for Arabic is "ar"; Apple's is "ar-SA". The two
 # stores are fed from different folders, so the split is deliberate.
@@ -427,6 +447,8 @@ def main():
     load_counts()
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default=None, help="en or ar")
+    parser.add_argument("--force", action="store_true",
+                        help="delete shipping files this run would not write")
     args = parser.parse_args()
 
     with open(os.path.join(ROOT, "store", "art_config.json")) as fh:
@@ -486,8 +508,10 @@ def main():
         out_1179 = os.path.join(ROOT, "fastlane", "screenshots", locale,
                                 "designed-1179x2556")
         out_ipad = os.path.join(ROOT, "fastlane", "screenshots", locale, "ipad13")
+        designed = {f"{i:02d}.png" for i in range(1, len(cfg["frames"]) + 1)}
         for d in (out_phone, out_1179, out_ipad):
             os.makedirs(d, exist_ok=True)
+            guard_output(d, designed, args.force, "designed frames")
             for old in os.listdir(d):
                 os.remove(os.path.join(d, old))
 
@@ -527,10 +551,12 @@ def main():
         play_dir = os.path.join(ROOT, "fastlane", "metadata", "android",
                                 play_locale, "images", "phoneScreenshots")
         os.makedirs(play_dir, exist_ok=True)
-        for old in os.listdir(play_dir):
-            os.remove(os.path.join(play_dir, old))
         published = [(i, f) for i, f in enumerate(cfg["frames"], start=1)
                      if f["file"] not in PLAY_SKIP]
+        guard_output(play_dir, {f"{i:02d}.png" for i in range(1, len(published) + 1)},
+                     args.force, "Play phone screenshots")
+        for old in os.listdir(play_dir):
+            os.remove(os.path.join(play_dir, old))
         for play_index, (index, _frame) in enumerate(published, start=1):
             shot = Image.open(os.path.join(out_phone, f"{index:02d}.png"))
             canvas = gradient((1080, 1920), cfg["brand"]["top"],
