@@ -1,8 +1,8 @@
 name: Play publish (AAB upload)
 # Builds the signed release AAB with real AdMob ids (fails if empty),
 # uploads it and sets the track release. Defaults are safe:
-# internal + draft + not sent for review. Production/completed/send
-# are explicit dispatch choices (Muhammad's publish order).
+# internal + draft only. Production, completed and send-for-review are
+# not reachable from here: publishing is a human decision (2026-12-26).
 on:
   workflow_dispatch:
     inputs:
@@ -11,18 +11,13 @@ on:
         required: true
         default: 'internal'
         type: choice
-        options: [internal, production]
+        options: [internal]
       release_status:
         description: 'Release status (draft mandatory for first production release)'
         required: true
         default: 'draft'
         type: choice
-        options: [draft, completed]
-      send_for_review:
-        description: 'Commit sends changes for review'
-        required: true
-        default: false
-        type: boolean
+        options: [draft]
 permissions:
   contents: read
 concurrency:
@@ -92,5 +87,5 @@ jobs:
           AAB_PATH: build/app/outputs/bundle/release/app-release.aab
           TRACK: ${{ inputs.track }}
           RELEASE_STATUS: ${{ inputs.release_status }}
-          SEND_FOR_REVIEW: ${{ inputs.send_for_review }}
+          SEND_FOR_REVIEW: "false"
         run: python3 tools/play_publish.py
