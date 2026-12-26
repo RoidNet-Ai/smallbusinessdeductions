@@ -2,7 +2,8 @@ name: iOS publish (App Store)
 # Uploads the IPA from an ios-build run to App Store Connect, attaches
 # the processed build to the editable version and keeps releaseType
 # MANUAL. Submits ONE combined review submission (version +
-# subscriptions + IAPs) only when submit=true. Default: prepare only.
+# subscriptions + IAPs) is not reachable here: submission is a human decision
+# (2026-12-26). This workflow prepares and attaches only.
 on:
   workflow_dispatch:
     inputs:
@@ -13,11 +14,6 @@ on:
         description: 'CFBundleVersion to attach (blank: attach none yet)'
         required: false
         default: '7'
-      submit:
-        description: 'Submit combined review submission (manual release)'
-        required: true
-        default: false
-        type: boolean
       upload_ipa:
         description: 'Upload IPA first (false when build already uploaded)'
         required: false
@@ -67,15 +63,9 @@ jobs:
           xcrun altool --upload-app --type ios --file "$IPA" \
             --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
       - run: pip3 install --quiet --break-system-packages pyjwt cryptography
-      - name: Release type gate (releaseType must be AFTER_APPROVAL)
-        if: inputs.submit == 'true'
-        env:
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: python3 tools/asc_release_type_gate.py "com.roidnet.smallbusinessdeductions" "*"
-
       - name: Attach build, automatic release after approval, optional combined submit
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           BUILD_NUMBER: ${{ inputs.build_number }}
-          SUBMIT: ${{ inputs.submit }}
+          SUBMIT: "false"
         run: python3 tools/asc_submit.py
